@@ -146,6 +146,12 @@ aft:
       summary: amplify_face_liveness
       packages:
         - amplify_face_liveness
+    - name: Event Enrichment
+      summary: amplify_event_enrichment
+      propagate: none
+      packages:
+        - amplify_event_enrichment
+        - amplify_event_enrichment_dart
     - name: AWS Common
       summary: aws_common
       propagate: none
