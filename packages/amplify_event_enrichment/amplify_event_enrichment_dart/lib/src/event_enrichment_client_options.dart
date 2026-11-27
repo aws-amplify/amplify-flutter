@@ -4,8 +4,7 @@
 import 'package:aws_common/aws_common.dart';
 
 /// {@template amplify_event_enrichment.event_enrichment_client_options}
-/// Session behavior for `EventEnrichmentClient`. Every field has a default, so
-/// `const EventEnrichmentClientOptions()` gives the documented defaults.
+/// Configures session behavior for `EventEnrichmentClient`.
 /// {@endtemplate}
 final class EventEnrichmentClientOptions
     with AWSEquatable<EventEnrichmentClientOptions>, AWSDebuggable {
@@ -16,13 +15,11 @@ final class EventEnrichmentClientOptions
     this.emitSessionEvents = true,
   });
 
-  /// Whether to automatically start a session at construction and drive it
-  /// from the app lifecycle.
+  /// Whether to start a session at construction.
   ///
-  /// When `false`, no session is started at construction and no lifecycle
-  /// observer is installed. This does not disable session creation: the first
-  /// `record()` call lazily starts one, and manual session and lifecycle calls
-  /// still work.
+  /// The Flutter wrapper also uses this to install its lifecycle observer.
+  /// When `false`, the first `record()` starts a session lazily; manual session
+  /// and lifecycle calls still work.
   ///
   /// Defaults to `true`.
   final bool autoSessionTracking;

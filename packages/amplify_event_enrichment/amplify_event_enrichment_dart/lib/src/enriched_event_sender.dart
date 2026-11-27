@@ -17,8 +17,7 @@ abstract interface class EnrichedEventSender {
   /// fails. `EventEnrichmentClient.record` converts a failure into an error
   /// `Result`; a failed session event send is logged.
   ///
-  /// Sends run one at a time, so this should return promptly. It must not
-  /// call back into the client and await the result: that call waits behind
-  /// this send.
+  /// Each client invokes sends sequentially. Do not await a callback into the
+  /// same client because that call waits behind this send.
   Future<void> send(EnrichedEvent event);
 }

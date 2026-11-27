@@ -37,6 +37,6 @@ final class FlutterLifecycleObserver with WidgetsBindingObserver {
   /// Forwards a return to the foreground.
   void onResume() => _client.handleAppResumed();
 
-  /// Stops observing, so no further [onPause] or [onResume] calls are made.
+  /// Stops receiving lifecycle callbacks from [WidgetsBinding].
   void dispose() => WidgetsBinding.instance.removeObserver(this);
 }

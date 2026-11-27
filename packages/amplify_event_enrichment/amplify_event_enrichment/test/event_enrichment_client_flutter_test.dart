@@ -374,10 +374,8 @@ void main() {
         expect(second.session.stopTimestamp, isNull);
       },
     );
-    // Note: that a resume does not itself resurrect the stopped session is
-    // asserted in flutter_lifecycle_observer_test.dart, which can observe
-    // SessionManager state. The wrapper deliberately does not expose it, so
-    // both outcomes look the same through record() alone.
+    // flutter_lifecycle_observer_test.dart verifies that resume does not
+    // resurrect a stopped session because this wrapper hides session state.
 
     test('records with autoSessionTracking disabled', () async {
       // No session is started up front and no lifecycle observer is installed,
