@@ -119,11 +119,10 @@ class TransformingClient extends AWSBaseHttpClient {
   }
 }
 
-typedef Deserialize<Output> =
-    Future<Output> Function(
-      HttpProtocol<Unit, Unit, Unit, Unit> protocol,
-      AWSBaseHttpResponse response,
-    );
+typedef Deserialize<Output> = Future<Output> Function(
+  HttpProtocol<Unit, Unit, Unit, Unit> protocol,
+  AWSBaseHttpResponse response,
+);
 
 class TestOp extends HttpOperation<Unit, Unit, Unit, Unit> {
   TestOp([this._deserializeOutput]);

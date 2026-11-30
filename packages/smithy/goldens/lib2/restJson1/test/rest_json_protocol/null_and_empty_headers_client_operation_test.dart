@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v2.rest_json_protocol.test.null_and_empty_headers_client_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -21,8 +21,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'RestJsonNullAndEmptyHeaders',
-        documentation:
-            'Do not send null values, empty strings, or empty lists over the wire in headers',
+        documentation: 'Do not send null values, empty strings, or empty lists over the wire in headers',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '',
@@ -78,28 +77,21 @@ class NullAndEmptyHeadersIoRestJson1Serializer
       }
       switch (key) {
         case 'a':
-          result.a =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.a = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'b':
-          result.b =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.b = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'c':
           result.c.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
       }
     }

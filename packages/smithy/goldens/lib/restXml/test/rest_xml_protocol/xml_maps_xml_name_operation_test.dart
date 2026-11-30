@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v1.rest_xml_protocol.test.xml_maps_xml_name_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -25,8 +25,7 @@ void main() {
         documentation: 'Serializes XML maps that have xmlName on members',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlMapsXmlNameInputOutput>\n    <myMap>\n        <entry>\n            <Attribute>foo</Attribute>\n            <Setting>\n                <hi>there</hi>\n            </Setting>\n        </entry>\n        <entry>\n            <Attribute>baz</Attribute>\n            <Setting>\n                <hi>bye</hi>\n            </Setting>\n        </entry>\n    </myMap>\n</XmlMapsXmlNameInputOutput>\n',
+        body: '<XmlMapsXmlNameInputOutput>\n    <myMap>\n        <entry>\n            <Attribute>foo</Attribute>\n            <Setting>\n                <hi>there</hi>\n            </Setting>\n        </entry>\n        <entry>\n            <Attribute>baz</Attribute>\n            <Setting>\n                <hi>bye</hi>\n            </Setting>\n        </entry>\n    </myMap>\n</XmlMapsXmlNameInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'myMap': {
@@ -66,8 +65,7 @@ void main() {
         documentation: 'Serializes XML lists',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlMapsXmlNameInputOutput>\n    <myMap>\n        <entry>\n            <Attribute>foo</Attribute>\n            <Setting>\n                <hi>there</hi>\n            </Setting>\n        </entry>\n        <entry>\n            <Attribute>baz</Attribute>\n            <Setting>\n                <hi>bye</hi>\n            </Setting>\n        </entry>\n    </myMap>\n</XmlMapsXmlNameInputOutput>\n',
+        body: '<XmlMapsXmlNameInputOutput>\n    <myMap>\n        <entry>\n            <Attribute>foo</Attribute>\n            <Setting>\n                <hi>there</hi>\n            </Setting>\n        </entry>\n        <entry>\n            <Attribute>baz</Attribute>\n            <Setting>\n                <hi>bye</hi>\n            </Setting>\n        </entry>\n    </myMap>\n</XmlMapsXmlNameInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'myMap': {
@@ -124,13 +122,12 @@ class XmlMapsXmlNameInputOutputRestXmlSerializer
         case 'myMap':
           result.myMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType(GreetingStruct),
-                  ]),
-                )
-                as _i4.BuiltMap<String, GreetingStruct>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType(GreetingStruct),
+              ]),
+            ) as _i4.BuiltMap<String, GreetingStruct>),
           );
       }
     }
@@ -177,12 +174,10 @@ class GreetingStructRestXmlSerializer
       }
       switch (key) {
         case 'hi':
-          result.hi =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.hi = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

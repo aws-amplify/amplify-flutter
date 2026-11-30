@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.json_lists_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -26,8 +26,7 @@ void main() {
         documentation: 'Serializes JSON lists',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "stringList": [\n        "foo",\n        "bar"\n    ],\n    "stringSet": [\n        "foo",\n        "bar"\n    ],\n    "integerList": [\n        1,\n        2\n    ],\n    "booleanList": [\n        true,\n        false\n    ],\n    "timestampList": [\n        1398796238,\n        1398796238\n    ],\n    "enumList": [\n        "Foo",\n        "0"\n    ],\n    "intEnumList": [\n        1,\n        2\n    ],\n    "nestedStringList": [\n        [\n            "foo",\n            "bar"\n        ],\n        [\n            "baz",\n            "qux"\n        ]\n    ],\n    "myStructureList": [\n        {\n            "value": "1",\n            "other": "2"\n        },\n        {\n            "value": "3",\n            "other": "4"\n        }\n    ]\n}',
+        body: '{\n    "stringList": [\n        "foo",\n        "bar"\n    ],\n    "stringSet": [\n        "foo",\n        "bar"\n    ],\n    "integerList": [\n        1,\n        2\n    ],\n    "booleanList": [\n        true,\n        false\n    ],\n    "timestampList": [\n        1398796238,\n        1398796238\n    ],\n    "enumList": [\n        "Foo",\n        "0"\n    ],\n    "intEnumList": [\n        1,\n        2\n    ],\n    "nestedStringList": [\n        [\n            "foo",\n            "bar"\n        ],\n        [\n            "baz",\n            "qux"\n        ]\n    ],\n    "myStructureList": [\n        {\n            "value": "1",\n            "other": "2"\n        },\n        {\n            "value": "3",\n            "other": "4"\n        }\n    ]\n}',
         bodyMediaType: 'application/json',
         params: {
           'stringList': ['foo', 'bar'],
@@ -113,8 +112,7 @@ void main() {
         documentation: 'Serializes null values in lists',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "sparseStringList": [\n        null,\n        "hi"\n    ]\n}',
+        body: '{\n    "sparseStringList": [\n        null,\n        "hi"\n    ]\n}',
         bodyMediaType: 'application/json',
         params: {
           'sparseStringList': [null, 'hi'],
@@ -151,8 +149,7 @@ void main() {
         documentation: 'Serializes JSON lists',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "stringList": [\n        "foo",\n        "bar"\n    ],\n    "stringSet": [\n        "foo",\n        "bar"\n    ],\n    "integerList": [\n        1,\n        2\n    ],\n    "booleanList": [\n        true,\n        false\n    ],\n    "timestampList": [\n        1398796238,\n        1398796238\n    ],\n    "enumList": [\n        "Foo",\n        "0"\n    ],\n    "intEnumList": [\n        1,\n        2\n    ],\n    "nestedStringList": [\n        [\n            "foo",\n            "bar"\n        ],\n        [\n            "baz",\n            "qux"\n        ]\n    ],\n    "myStructureList": [\n        {\n            "value": "1",\n            "other": "2"\n        },\n        {\n            "value": "3",\n            "other": "4"\n        }\n    ]\n}',
+        body: '{\n    "stringList": [\n        "foo",\n        "bar"\n    ],\n    "stringSet": [\n        "foo",\n        "bar"\n    ],\n    "integerList": [\n        1,\n        2\n    ],\n    "booleanList": [\n        true,\n        false\n    ],\n    "timestampList": [\n        1398796238,\n        1398796238\n    ],\n    "enumList": [\n        "Foo",\n        "0"\n    ],\n    "intEnumList": [\n        1,\n        2\n    ],\n    "nestedStringList": [\n        [\n            "foo",\n            "bar"\n        ],\n        [\n            "baz",\n            "qux"\n        ]\n    ],\n    "myStructureList": [\n        {\n            "value": "1",\n            "other": "2"\n        },\n        {\n            "value": "3",\n            "other": "4"\n        }\n    ]\n}',
         bodyMediaType: 'application/json',
         params: {
           'stringList': ['foo', 'bar'],
@@ -226,8 +223,7 @@ void main() {
         documentation: 'Serializes null values in sparse lists',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "sparseStringList": [\n        null,\n        "hi"\n    ]\n}',
+        body: '{\n    "sparseStringList": [\n        null,\n        "hi"\n    ]\n}',
         bodyMediaType: 'application/json',
         params: {
           'sparseStringList': [null, 'hi'],
@@ -281,98 +277,80 @@ class JsonListsInputOutputRestJson1Serializer
         case 'stringList':
           result.stringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'sparseStringList':
           result.sparseStringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType.nullable(String),
-                  ]),
-                )
-                as _i4.BuiltList<String?>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType.nullable(String),
+              ]),
+            ) as _i4.BuiltList<String?>),
           );
         case 'stringSet':
           result.stringSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltSet, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltSet<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltSet, [FullType(String)]),
+            ) as _i4.BuiltSet<String>),
           );
         case 'integerList':
           result.integerList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
-                )
-                as _i4.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
+            ) as _i4.BuiltList<int>),
           );
         case 'booleanList':
           result.booleanList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(bool),
-                  ]),
-                )
-                as _i4.BuiltList<bool>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(bool)]),
+            ) as _i4.BuiltList<bool>),
           );
         case 'timestampList':
           result.timestampList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i4.BuiltList<DateTime>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(DateTime),
+              ]),
+            ) as _i4.BuiltList<DateTime>),
           );
         case 'enumList':
           result.enumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i4.BuiltList<FooEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(FooEnum)]),
+            ) as _i4.BuiltList<FooEnum>),
           );
         case 'intEnumList':
           result.intEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
-                )
-                as _i4.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
+            ) as _i4.BuiltList<int>),
           );
         case 'nestedStringList':
           result.nestedStringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(_i4.BuiltList, [FullType(String)]),
-                  ]),
-                )
-                as _i4.BuiltList<_i4.BuiltList<String>>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(_i4.BuiltList, [FullType(String)]),
+              ]),
+            ) as _i4.BuiltList<_i4.BuiltList<String>>),
           );
         case 'structureList':
           result.structureList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(StructureListMember),
-                  ]),
-                )
-                as _i4.BuiltList<StructureListMember>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(StructureListMember),
+              ]),
+            ) as _i4.BuiltList<StructureListMember>),
           );
       }
     }
@@ -419,19 +397,15 @@ class StructureListMemberRestJson1Serializer
       }
       switch (key) {
         case 'a':
-          result.a =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.a = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'b':
-          result.b =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.b = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

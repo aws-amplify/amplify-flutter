@@ -74,58 +74,52 @@ void main() {
       ).thenAnswer((_) async => testGetUrlResult);
     });
 
-    test(
-      'should invoke StorageS3Service.getUrl with converted S3DownloadFilePluginOptions',
-      () async {
-        final operation = downloadFile(
-          path: const StoragePath.fromString('public/$testKey'),
-          localFile: AWSFile.fromPath('file_name.jpg'),
-          // The plugin always sets pluginOptions before calling this; a null
-          // never reaches here.
-          options: const StorageDownloadFileOptions(
-            pluginOptions: S3DownloadFilePluginOptions(),
-          ),
-          storageOutputs: testStorageOutputs,
-          storageS3Service: storageS3Service,
-          appPathProvider: const DummyPathProvider(),
-        );
+    test('should invoke StorageS3Service.getUrl with converted S3DownloadFilePluginOptions', () async {
+      final operation = downloadFile(
+        path: const StoragePath.fromString('public/$testKey'),
+        localFile: AWSFile.fromPath('file_name.jpg'),
+        // The plugin always sets pluginOptions before calling this; a null
+        // never reaches here.
+        options: const StorageDownloadFileOptions(
+          pluginOptions: S3DownloadFilePluginOptions(),
+        ),
+        storageOutputs: testStorageOutputs,
+        storageS3Service: storageS3Service,
+        appPathProvider: const DummyPathProvider(),
+      );
 
-        await operation.result;
-        verify(
-          () => storageS3Service.getProperties(
-            path: any<StoragePath>(named: 'path'),
-            options: captureAny<StorageGetPropertiesOptions>(named: 'options'),
-          ),
-        ).captured.last;
+      await operation.result;
+      verify(
+        () => storageS3Service.getProperties(
+          path: any<StoragePath>(named: 'path'),
+          options: captureAny<StorageGetPropertiesOptions>(named: 'options'),
+        ),
+      ).captured.last;
 
-        verify(
-          () => storageS3Service.getUrl(
-            path: any<StoragePath>(named: 'path'),
-            options: captureAny<StorageGetUrlOptions>(named: 'options'),
-          ),
-        ).captured.last;
-      },
-    );
+      verify(
+        () => storageS3Service.getUrl(
+          path: any<StoragePath>(named: 'path'),
+          options: captureAny<StorageGetUrlOptions>(named: 'options'),
+        ),
+      ).captured.last;
+    });
 
-    test(
-      'download result should include metadata when options.getProperties is set to true',
-      () async {
-        const options = StorageDownloadFileOptions(
-          pluginOptions: S3DownloadFilePluginOptions(getProperties: true),
-        );
-        final result = await downloadFile(
-          path: StoragePath.fromIdentityId(
-            (identityId) => 'private/$identityId/$testKey',
-          ),
-          localFile: AWSFile.fromPath('download.jpg'),
-          options: options,
-          storageOutputs: testStorageOutputs,
-          storageS3Service: storageS3Service,
-          appPathProvider: const DummyPathProvider(),
-        ).result;
+    test('download result should include metadata when options.getProperties is set to true', () async {
+      const options = StorageDownloadFileOptions(
+        pluginOptions: S3DownloadFilePluginOptions(getProperties: true),
+      );
+      final result = await downloadFile(
+        path: StoragePath.fromIdentityId(
+          (identityId) => 'private/$identityId/$testKey',
+        ),
+        localFile: AWSFile.fromPath('download.jpg'),
+        options: options,
+        storageOutputs: testStorageOutputs,
+        storageS3Service: storageS3Service,
+        appPathProvider: const DummyPathProvider(),
+      ).result;
 
-        expect(result.downloadedItem.metadata, testItem.metadata);
-      },
-    );
+      expect(result.downloadedItem.metadata, testItem.metadata);
+    });
   });
 }

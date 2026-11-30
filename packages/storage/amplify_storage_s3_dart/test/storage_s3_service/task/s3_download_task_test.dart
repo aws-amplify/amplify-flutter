@@ -40,206 +40,184 @@ void main() {
     });
 
     group('start() API', () {
-      test(
-        'it should ripple exception thrown from `preStart` to the result Future',
-        () {
-          const testException = UnknownException('test exception');
-          Future<void> testPreStart() async {
-            throw testException;
-          }
+      test('it should ripple exception thrown from `preStart` to the result Future', () {
+        const testException = UnknownException('test exception');
+        Future<void> testPreStart() async {
+          throw testException;
+        }
 
-          final downloadTask = S3DownloadTask(
-            s3Client: s3Client,
-            defaultS3ClientConfig: defaultS3ClientConfig,
-            bucket: testBucket,
-            path: const StoragePath.fromString(testKey),
-            pathResolver: TestPathResolver(),
-            options: defaultTestOptions,
-            preStart: testPreStart,
-          );
+        final downloadTask = S3DownloadTask(
+          s3Client: s3Client,
+          defaultS3ClientConfig: defaultS3ClientConfig,
+          bucket: testBucket,
+          path: const StoragePath.fromString(testKey),
+          pathResolver: TestPathResolver(),
+          options: defaultTestOptions,
+          preStart: testPreStart,
+        );
 
-          unawaited(downloadTask.start());
+        unawaited(downloadTask.start());
 
-          expect(downloadTask.result, throwsA(testException));
-        },
-      );
+        expect(downloadTask.result, throwsA(testException));
+      });
 
-      test(
-        'it should invoke S3Client.getObject API with correct parameters and default access level',
-        () async {
-          const testBodyBytes = [101, 102];
-          final testGetObjectOutput = GetObjectOutput(
-            contentLength: Int64(testBodyBytes.length),
-            body: Stream.value(testBodyBytes),
-          );
-          final smithyOperation = MockSmithyOperation<GetObjectOutput>();
-          late StorageTransferState finalState;
+      test('it should invoke S3Client.getObject API with correct parameters and default access level', () async {
+        const testBodyBytes = [101, 102];
+        final testGetObjectOutput = GetObjectOutput(
+          contentLength: Int64(testBodyBytes.length),
+          body: Stream.value(testBodyBytes),
+        );
+        final smithyOperation = MockSmithyOperation<GetObjectOutput>();
+        late StorageTransferState finalState;
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testGetObjectOutput);
+        when(() => smithyOperation.result)
+            .thenAnswer((_) async => testGetObjectOutput);
 
-          when(
-            () => s3Client.getObject(
-              any(),
-              s3ClientConfig: any(named: 's3ClientConfig'),
-            ),
-          ).thenAnswer((_) => smithyOperation);
+        when(
+          () => s3Client.getObject(
+            any(),
+            s3ClientConfig: any(named: 's3ClientConfig'),
+          ),
+        ).thenAnswer((_) => smithyOperation);
 
-          final downloadTask = S3DownloadTask(
-            s3Client: s3Client,
-            defaultS3ClientConfig: defaultS3ClientConfig,
-            bucket: testBucket,
-            path: const StoragePath.fromString(testKey),
-            pathResolver: TestPathResolver(),
-            options: const StorageDownloadDataOptions(),
-            onProgress: (progress) {
-              finalState = progress.state;
-            },
-          );
+        final downloadTask = S3DownloadTask(
+          s3Client: s3Client,
+          defaultS3ClientConfig: defaultS3ClientConfig,
+          bucket: testBucket,
+          path: const StoragePath.fromString(testKey),
+          pathResolver: TestPathResolver(),
+          options: const StorageDownloadDataOptions(),
+          onProgress: (progress) {
+            finalState = progress.state;
+          },
+        );
 
-          await downloadTask.start();
+        await downloadTask.start();
 
-          final capturedRequest = verify(
-            () => s3Client.getObject(
-              captureAny<GetObjectRequest>(),
-              s3ClientConfig: any(named: 's3ClientConfig'),
-            ),
-          ).captured.last;
+        final capturedRequest = verify(
+          () => s3Client.getObject(
+            captureAny<GetObjectRequest>(),
+            s3ClientConfig: any(named: 's3ClientConfig'),
+          ),
+        ).captured.last;
 
-          expect(capturedRequest is GetObjectRequest, isTrue);
+        expect(capturedRequest is GetObjectRequest, isTrue);
 
-          final request = capturedRequest as GetObjectRequest;
-          expect(request.bucket, testBucket);
-          expect(request.key, TestPathResolver.path);
-          expect(request.checksumMode, ChecksumMode.enabled);
+        final request = capturedRequest as GetObjectRequest;
+        expect(request.bucket, testBucket);
+        expect(request.key, TestPathResolver.path);
+        expect(request.checksumMode, ChecksumMode.enabled);
 
-          await downloadTask.result;
-          expect(finalState, StorageTransferState.success);
-        },
-      );
+        await downloadTask.result;
+        expect(finalState, StorageTransferState.success);
+      });
 
-      test(
-        'it should invoke S3Client.getObject API with correct useAcceleration parameter',
-        () async {
-          const testUseAccelerateEndpoint = true;
-          const testOptions = StorageDownloadDataOptions(
+      test('it should invoke S3Client.getObject API with correct useAcceleration parameter', () async {
+        const testUseAccelerateEndpoint = true;
+        const testOptions = StorageDownloadDataOptions(
+          pluginOptions: S3DownloadDataPluginOptions(
+            useAccelerateEndpoint: testUseAccelerateEndpoint,
+          ),
+        );
+        const testBodyBytes = [101, 102];
+        final testGetObjectOutput = GetObjectOutput(
+          contentLength: Int64(testBodyBytes.length),
+          body: Stream.value(testBodyBytes),
+        );
+        final smithyOperation = MockSmithyOperation<GetObjectOutput>();
+
+        when(() => smithyOperation.result)
+            .thenAnswer((_) async => testGetObjectOutput);
+
+        when(
+          () => s3Client.getObject(
+            any(),
+            s3ClientConfig: any(named: 's3ClientConfig'),
+          ),
+        ).thenAnswer((_) => smithyOperation);
+
+        final downloadTask = S3DownloadTask(
+          s3Client: s3Client,
+          defaultS3ClientConfig: defaultS3ClientConfig,
+          bucket: testBucket,
+          path: const StoragePath.fromString(testKey),
+          pathResolver: TestPathResolver(),
+          options: testOptions,
+        );
+
+        await downloadTask.start();
+
+        final capturedS3ClientConfig = verify(
+          () => s3Client.getObject(
+            any(),
+            s3ClientConfig: captureAny<S3ClientConfig>(named: 's3ClientConfig'),
+          ),
+        ).captured.last;
+
+        expect(
+          capturedS3ClientConfig,
+          isA<S3ClientConfig>().having(
+            (o) => o.useAcceleration,
+            'useAcceleration',
+            testUseAccelerateEndpoint,
+          ),
+        );
+      });
+
+      test('it should throw StorageException when getObject response doesn\'t include a value contentLength header', () async {
+        final testGetObjectOutput = GetObjectOutput(body: Stream.value([101]));
+        final smithyOperation = MockSmithyOperation<GetObjectOutput>();
+        var onErrorHasBeenCalled = false;
+
+        when(() => smithyOperation.result)
+            .thenAnswer((_) async => testGetObjectOutput);
+
+        when(
+          () => s3Client.getObject(
+            any(),
+            s3ClientConfig: any(named: 's3ClientConfig'),
+          ),
+        ).thenAnswer((_) => smithyOperation);
+
+        final downloadTask = S3DownloadTask(
+          s3Client: s3Client,
+          defaultS3ClientConfig: defaultS3ClientConfig,
+          bucket: testBucket,
+          path: const StoragePath.fromString(testKey),
+          pathResolver: TestPathResolver(),
+          options: defaultTestOptions,
+          onError: () {
+            onErrorHasBeenCalled = true;
+          },
+        );
+
+        unawaited(downloadTask.start());
+
+        await expectLater(
+          downloadTask.result,
+          throwsA(isA<StorageException>()),
+        );
+        expect(onErrorHasBeenCalled, isTrue);
+      });
+
+      test('throw exception when attempt to use accelerate endpoint with path style URL', () {
+        final downloadTask = S3DownloadTask(
+          s3Client: s3Client,
+          defaultS3ClientConfig: const S3ClientConfig(usePathStyle: true),
+          bucket: 'bucket.name.has.dots.com',
+          path: const StoragePath.fromString('public/$testKey'),
+          pathResolver: TestPathResolver(),
+          options: const StorageDownloadDataOptions(
             pluginOptions: S3DownloadDataPluginOptions(
-              useAccelerateEndpoint: testUseAccelerateEndpoint,
+              useAccelerateEndpoint: true,
             ),
-          );
-          const testBodyBytes = [101, 102];
-          final testGetObjectOutput = GetObjectOutput(
-            contentLength: Int64(testBodyBytes.length),
-            body: Stream.value(testBodyBytes),
-          );
-          final smithyOperation = MockSmithyOperation<GetObjectOutput>();
+          ),
+        );
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testGetObjectOutput);
+        unawaited(downloadTask.start());
 
-          when(
-            () => s3Client.getObject(
-              any(),
-              s3ClientConfig: any(named: 's3ClientConfig'),
-            ),
-          ).thenAnswer((_) => smithyOperation);
-
-          final downloadTask = S3DownloadTask(
-            s3Client: s3Client,
-            defaultS3ClientConfig: defaultS3ClientConfig,
-            bucket: testBucket,
-            path: const StoragePath.fromString(testKey),
-            pathResolver: TestPathResolver(),
-            options: testOptions,
-          );
-
-          await downloadTask.start();
-
-          final capturedS3ClientConfig = verify(
-            () => s3Client.getObject(
-              any(),
-              s3ClientConfig: captureAny<S3ClientConfig>(
-                named: 's3ClientConfig',
-              ),
-            ),
-          ).captured.last;
-
-          expect(
-            capturedS3ClientConfig,
-            isA<S3ClientConfig>().having(
-              (o) => o.useAcceleration,
-              'useAcceleration',
-              testUseAccelerateEndpoint,
-            ),
-          );
-        },
-      );
-
-      test(
-        'it should throw StorageException when getObject response doesn\'t include a value contentLength header',
-        () async {
-          final testGetObjectOutput = GetObjectOutput(
-            body: Stream.value([101]),
-          );
-          final smithyOperation = MockSmithyOperation<GetObjectOutput>();
-          var onErrorHasBeenCalled = false;
-
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testGetObjectOutput);
-
-          when(
-            () => s3Client.getObject(
-              any(),
-              s3ClientConfig: any(named: 's3ClientConfig'),
-            ),
-          ).thenAnswer((_) => smithyOperation);
-
-          final downloadTask = S3DownloadTask(
-            s3Client: s3Client,
-            defaultS3ClientConfig: defaultS3ClientConfig,
-            bucket: testBucket,
-            path: const StoragePath.fromString(testKey),
-            pathResolver: TestPathResolver(),
-            options: defaultTestOptions,
-            onError: () {
-              onErrorHasBeenCalled = true;
-            },
-          );
-
-          unawaited(downloadTask.start());
-
-          await expectLater(
-            downloadTask.result,
-            throwsA(isA<StorageException>()),
-          );
-          expect(onErrorHasBeenCalled, isTrue);
-        },
-      );
-
-      test(
-        'throw exception when attempt to use accelerate endpoint with path style URL',
-        () {
-          final downloadTask = S3DownloadTask(
-            s3Client: s3Client,
-            defaultS3ClientConfig: const S3ClientConfig(usePathStyle: true),
-            bucket: 'bucket.name.has.dots.com',
-            path: const StoragePath.fromString('public/$testKey'),
-            pathResolver: TestPathResolver(),
-            options: const StorageDownloadDataOptions(
-              pluginOptions: S3DownloadDataPluginOptions(
-                useAccelerateEndpoint: true,
-              ),
-            ),
-          );
-
-          unawaited(downloadTask.start());
-
-          expect(downloadTask.result, throwsA(accelerateEndpointUnusable));
-        },
-      );
+        expect(downloadTask.result, throwsA(accelerateEndpointUnusable));
+      });
     });
 
     group('pause API()', () {
@@ -262,9 +240,8 @@ void main() {
         final smithyOperation = MockSmithyOperation<GetObjectOutput>();
         final receivedState = <StorageTransferState>[];
 
-        when(
-          () => smithyOperation.result,
-        ).thenAnswer((_) async => testGetObjectOutput);
+        when(() => smithyOperation.result)
+            .thenAnswer((_) async => testGetObjectOutput);
         when(
           () => s3Client.getObject(
             any(),
@@ -306,9 +283,8 @@ void main() {
         final smithyOperation1 = MockSmithyOperation<GetObjectOutput>();
         final receivedState = <StorageTransferState>[];
 
-        when(
-          () => smithyOperation1.result,
-        ).thenAnswer((_) async => testGetObjectOutput1);
+        when(() => smithyOperation1.result)
+            .thenAnswer((_) async => testGetObjectOutput1);
 
         when(
           () => s3Client.getObject(
@@ -341,9 +317,8 @@ void main() {
         );
         final smithyOperation2 = MockSmithyOperation<GetObjectOutput>();
 
-        when(
-          () => smithyOperation2.result,
-        ).thenAnswer((_) async => testGetObjectOutput2);
+        when(() => smithyOperation2.result)
+            .thenAnswer((_) async => testGetObjectOutput2);
 
         when(
           () => s3Client.getObject(
@@ -378,9 +353,8 @@ void main() {
         final smithyOperation = MockSmithyOperation<GetObjectOutput>();
         final receivedState = <StorageTransferState>[];
 
-        when(
-          () => smithyOperation.result,
-        ).thenAnswer((_) async => testGetObjectOutput);
+        when(() => smithyOperation.result)
+            .thenAnswer((_) async => testGetObjectOutput);
 
         when(
           () => s3Client.getObject(
@@ -455,9 +429,8 @@ void main() {
           );
           final smithyOperation = MockSmithyOperation<GetObjectOutput>();
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testGetObjectOutput);
+          when(() => smithyOperation.result)
+              .thenAnswer((_) async => testGetObjectOutput);
 
           when(
             () => s3Client.getObject(
@@ -524,9 +497,8 @@ void main() {
           );
           final smithyOperation1 = MockSmithyOperation<GetObjectOutput>();
 
-          when(
-            () => smithyOperation1.result,
-          ).thenAnswer((_) async => testGetObjectOutput);
+          when(() => smithyOperation1.result)
+              .thenAnswer((_) async => testGetObjectOutput);
 
           when(
             () => s3Client.getObject(
@@ -577,9 +549,8 @@ void main() {
         final smithOperation = MockSmithyOperation<GetObjectOutput>();
         late StorageTransferState finalState;
 
-        when(
-          () => smithOperation.result,
-        ).thenAnswer((_) async => testGetObjectOutput);
+        when(() => smithOperation.result)
+            .thenAnswer((_) async => testGetObjectOutput);
 
         when(
           () => s3Client.getObject(
@@ -606,67 +577,61 @@ void main() {
         expect(finalState, StorageTransferState.success);
       });
 
-      test(
-        '`onDone` should be invoked when body stream is completed and ripples exception from onDone to the result Future',
-        () async {
-          const testBodyBytes = [101, 102];
-          final testGetObjectOutput = GetObjectOutput(
-            contentLength: Int64(testBodyBytes.length),
-            body: Stream.value(testBodyBytes),
-          );
-          final smithyOperation = MockSmithyOperation<GetObjectOutput>();
-          final testOnDoneException = Exception('some exception');
-          var onDoneHasBeenCalled = false;
-          late StorageTransferState finalState;
+      test('`onDone` should be invoked when body stream is completed and ripples exception from onDone to the result Future', () async {
+        const testBodyBytes = [101, 102];
+        final testGetObjectOutput = GetObjectOutput(
+          contentLength: Int64(testBodyBytes.length),
+          body: Stream.value(testBodyBytes),
+        );
+        final smithyOperation = MockSmithyOperation<GetObjectOutput>();
+        final testOnDoneException = Exception('some exception');
+        var onDoneHasBeenCalled = false;
+        late StorageTransferState finalState;
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testGetObjectOutput);
+        when(() => smithyOperation.result)
+            .thenAnswer((_) async => testGetObjectOutput);
 
-          when(
-            () => s3Client.getObject(
-              any(),
-              s3ClientConfig: any(named: 's3ClientConfig'),
-            ),
-          ).thenAnswer((_) => smithyOperation);
+        when(
+          () => s3Client.getObject(
+            any(),
+            s3ClientConfig: any(named: 's3ClientConfig'),
+          ),
+        ).thenAnswer((_) => smithyOperation);
 
-          final downloadTask = S3DownloadTask(
-            s3Client: s3Client,
-            defaultS3ClientConfig: defaultS3ClientConfig,
-            bucket: testBucket,
-            path: const StoragePath.fromString('public/$testKey'),
-            pathResolver: TestPathResolver(),
-            options: defaultTestOptions,
-            onDone: () async {
-              onDoneHasBeenCalled = true;
-              throw testOnDoneException;
-            },
-            onProgress: (progress) {
-              finalState = progress.state;
-            },
-          );
+        final downloadTask = S3DownloadTask(
+          s3Client: s3Client,
+          defaultS3ClientConfig: defaultS3ClientConfig,
+          bucket: testBucket,
+          path: const StoragePath.fromString('public/$testKey'),
+          pathResolver: TestPathResolver(),
+          options: defaultTestOptions,
+          onDone: () async {
+            onDoneHasBeenCalled = true;
+            throw testOnDoneException;
+          },
+          onProgress: (progress) {
+            finalState = progress.state;
+          },
+        );
 
-          unawaited(downloadTask.start());
+        unawaited(downloadTask.start());
 
-          await expectLater(downloadTask.result, throwsA(testOnDoneException));
-          expect(onDoneHasBeenCalled, isTrue);
-          expect(finalState, StorageTransferState.failure);
-        },
-      );
+        await expectLater(downloadTask.result, throwsA(testOnDoneException));
+        expect(onDoneHasBeenCalled, isTrue);
+        expect(finalState, StorageTransferState.failure);
+      });
 
       group('download result', () {
         const testBodyBytes = [101, 102];
         const testMetadata = {'filename': '1.jpg', 'group': 'GroupA'};
         final testItems = [
           GetPropertiesTestItem(
-            description:
-                'should include metadata when getPropertiesValue is set to true',
+            description: 'should include metadata when getPropertiesValue is set to true',
             getPropertiesValue: true,
             expectedS3Item: S3Item(path: testKey, metadata: testMetadata),
           ),
           GetPropertiesTestItem(
-            description:
-                'should NOT include metadata when getPropertiesValue is set to false',
+            description: 'should NOT include metadata when getPropertiesValue is set to false',
             getPropertiesValue: false,
             expectedS3Item: S3Item(path: testKey, metadata: {}),
           ),
@@ -680,9 +645,8 @@ void main() {
           );
           final smithyOperation = MockSmithyOperation<GetObjectOutput>();
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testGetObjectOutput);
+          when(() => smithyOperation.result)
+              .thenAnswer((_) async => testGetObjectOutput);
 
           when(
             () => s3Client.getObject(

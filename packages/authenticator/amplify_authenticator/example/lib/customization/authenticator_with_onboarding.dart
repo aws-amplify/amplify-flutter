@@ -3,7 +3,7 @@
 
 import 'package:amplify_authenticator/amplify_authenticator.dart';
 import 'package:amplify_authenticator_example/main.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // A custom authenticator widget that adds an onboarding view
 class AuthenticatorWithOnboarding extends StatelessWidget {

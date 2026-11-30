@@ -148,13 +148,11 @@ void main() {
                 PaginatedResult<ListObjectsV2Output, int, String>
               >();
 
-          when(
-            (() => smithyOperation.result),
-          ).thenAnswer((_) async => testPaginatedResult);
+          when((() => smithyOperation.result))
+              .thenAnswer((_) async => testPaginatedResult);
 
-          when(
-            () => s3Client.listObjectsV2(any()),
-          ).thenAnswer((_) => smithyOperation);
+          when(() => s3Client.listObjectsV2(any()))
+              .thenAnswer((_) => smithyOperation);
 
           listResult = await storageS3Service.list(
             path: testPath,
@@ -181,208 +179,192 @@ void main() {
         expect(listResult.nextToken, testNextContinuationToken);
       });
 
-      test(
-        'should attach delimiter to the ListObjectV2Request when options excludeSubPaths is set to true',
-        () async {
-          final testS3Objects = [1, 2, 3, 4, 5]
-              .map(
-                (e) => S3Object(
-                  key: '${testPrefix}object-$e',
-                  size: Int64(100 * 4),
-                  eTag: 'object-$e-eTag',
-                ),
-              )
-              .toList();
-          const testPath = StoragePath.fromString('album');
-          const testOptions = StorageListOptions(
-            pageSize: testPageSize,
-            pluginOptions: S3ListPluginOptions(excludeSubPaths: true),
-          );
-          const testSubPaths = [
-            'album#folder1',
-            'album#folder2',
-            'album#folder1#sub-folder1',
-          ];
-          final testPaginatedResult =
-              PaginatedResult<ListObjectsV2Output, int, String>(
-                ListObjectsV2Output(
-                  contents: testS3Objects,
-                  commonPrefixes: [
-                    CommonPrefix(prefix: testSubPaths[0]),
-                    CommonPrefix(prefix: testSubPaths[1]),
-                    CommonPrefix(prefix: testSubPaths[2]),
-                  ],
-                  delimiter: testDelimiter,
-                  name: testBucketName,
-                  maxKeys: testPageSize,
-                ),
-                next: ([int? pageSize]) {
-                  throw UnimplementedError();
-                },
-                nextContinuationToken: testNextContinuationToken,
-              );
-          final smithyOperation =
-              MockSmithyOperation<
-                PaginatedResult<ListObjectsV2Output, int, String>
-              >();
+      test('should attach delimiter to the ListObjectV2Request when options excludeSubPaths is set to true', () async {
+        final testS3Objects = [1, 2, 3, 4, 5]
+            .map(
+              (e) => S3Object(
+                key: '${testPrefix}object-$e',
+                size: Int64(100 * 4),
+                eTag: 'object-$e-eTag',
+              ),
+            )
+            .toList();
+        const testPath = StoragePath.fromString('album');
+        const testOptions = StorageListOptions(
+          pageSize: testPageSize,
+          pluginOptions: S3ListPluginOptions(excludeSubPaths: true),
+        );
+        const testSubPaths = [
+          'album#folder1',
+          'album#folder2',
+          'album#folder1#sub-folder1',
+        ];
+        final testPaginatedResult =
+            PaginatedResult<ListObjectsV2Output, int, String>(
+              ListObjectsV2Output(
+                contents: testS3Objects,
+                commonPrefixes: [
+                  CommonPrefix(prefix: testSubPaths[0]),
+                  CommonPrefix(prefix: testSubPaths[1]),
+                  CommonPrefix(prefix: testSubPaths[2]),
+                ],
+                delimiter: testDelimiter,
+                name: testBucketName,
+                maxKeys: testPageSize,
+              ),
+              next: ([int? pageSize]) {
+                throw UnimplementedError();
+              },
+              nextContinuationToken: testNextContinuationToken,
+            );
+        final smithyOperation =
+            MockSmithyOperation<
+              PaginatedResult<ListObjectsV2Output, int, String>
+            >();
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testPaginatedResult);
+        when(() => smithyOperation.result)
+            .thenAnswer((_) async => testPaginatedResult);
 
-          when(
-            () => s3Client.listObjectsV2(any()),
-          ).thenAnswer((_) => smithyOperation);
+        when(() => s3Client.listObjectsV2(any()))
+            .thenAnswer((_) => smithyOperation);
 
-          final result = await storageS3Service.list(
-            path: testPath,
+        final result = await storageS3Service.list(
+          path: testPath,
+          options: testOptions,
+        );
+
+        expect(result.metadata.subPaths, equals(testSubPaths));
+      });
+
+      test('should throw StorageAccessDeniedException when UnknownSmithyHttpException'
+          ' with status code 403 returned from service', () async {
+        const testOptions = StorageListOptions();
+        const testUnknownException = UnknownSmithyHttpException(
+          statusCode: 403,
+          body: 'some exception',
+        );
+
+        when(() => s3Client.listObjectsV2(any()))
+            .thenThrow(testUnknownException);
+
+        expect(
+          storageS3Service.list(
+            path: const StoragePath.fromString('apath'),
             options: testOptions,
-          );
+          ),
+          throwsA(isA<StorageAccessDeniedException>()),
+        );
+      });
 
-          expect(result.metadata.subPaths, equals(testSubPaths));
-        },
-      );
+      test('should invoke S3Object.listObjectV2 with expected parameters and return expected results with listAll is set to true in the options', () async {
+        final testS3Objects = List.generate(2001, (index) => '$index')
+            .map(
+              (e) => S3Object(
+                key: '${testPrefix}object-$e',
+                size: Int64(100 * 4),
+                eTag: 'object-$e-eTag',
+              ),
+            )
+            .toList();
+        const testPath = StoragePath.fromString('album');
+        const testOptions = StorageListOptions(
+          pageSize: testPageSize,
+          pluginOptions: S3ListPluginOptions.listAll(),
+        );
 
-      test(
-        'should throw StorageAccessDeniedException when UnknownSmithyHttpException'
-        ' with status code 403 returned from service',
-        () async {
-          const testOptions = StorageListOptions();
-          const testUnknownException = UnknownSmithyHttpException(
-            statusCode: 403,
-            body: 'some exception',
-          );
+        const defaultPageSize = 1000;
+        const testNextToken1 = 'next-token-1';
+        const testNextToken2 = 'next-token-2';
+        final smithyOperation1 =
+            MockSmithyOperation<
+              PaginatedResult<ListObjectsV2Output, int, String>
+            >();
+        final smithyOperation2 =
+            MockSmithyOperation<
+              PaginatedResult<ListObjectsV2Output, int, String>
+            >();
+        final smithyOperation3 =
+            MockSmithyOperation<
+              PaginatedResult<ListObjectsV2Output, int, String>
+            >();
+        final testPaginatedResult1 =
+            PaginatedResult<ListObjectsV2Output, int, String>(
+              ListObjectsV2Output(
+                contents: testS3Objects.take(defaultPageSize).toList(),
+                commonPrefixes: [testCommonPrefix],
+                delimiter: testDelimiter,
+                name: testBucketName,
+              ),
+              nextContinuationToken: testNextToken1,
+              next: ([int? pageSize]) {
+                return smithyOperation2;
+              },
+            );
+        final testPaginatedResult2 =
+            PaginatedResult<ListObjectsV2Output, int, String>(
+              ListObjectsV2Output(
+                contents: testS3Objects
+                    .skip(defaultPageSize)
+                    .take(defaultPageSize)
+                    .toList(),
+                commonPrefixes: [testCommonPrefix],
+                delimiter: testDelimiter,
+                name: testBucketName,
+              ),
+              nextContinuationToken: testNextToken2,
+              next: ([int? pageSize]) {
+                return smithyOperation3;
+              },
+            );
+        final testPaginatedResult3 =
+            PaginatedResult<ListObjectsV2Output, int, String>(
+              ListObjectsV2Output(
+                contents: testS3Objects.skip(2 * defaultPageSize).toList(),
+                commonPrefixes: [testCommonPrefix],
+                delimiter: testDelimiter,
+                name: testBucketName,
+              ),
+              nextContinuationToken: null,
+              next: ([int? pageSize]) {
+                return smithyOperation3;
+              },
+            );
 
-          when(
-            () => s3Client.listObjectsV2(any()),
-          ).thenThrow(testUnknownException);
+        when(() => s3Client.listObjectsV2(any()))
+            .thenAnswer((invocation) => smithyOperation1);
+        when((() => smithyOperation1.result))
+            .thenAnswer((_) async => testPaginatedResult1);
+        when((() => smithyOperation2.result))
+            .thenAnswer((_) async => testPaginatedResult2);
+        when((() => smithyOperation3.result))
+            .thenAnswer((_) async => testPaginatedResult3);
 
-          expect(
-            storageS3Service.list(
-              path: const StoragePath.fromString('apath'),
-              options: testOptions,
-            ),
-            throwsA(isA<StorageAccessDeniedException>()),
-          );
-        },
-      );
+        listResult = await storageS3Service.list(
+          path: testPath,
+          options: testOptions,
+        );
 
-      test(
-        'should invoke S3Object.listObjectV2 with expected parameters and return expected results with listAll is set to true in the options',
-        () async {
-          final testS3Objects = List.generate(2001, (index) => '$index')
-              .map(
-                (e) => S3Object(
-                  key: '${testPrefix}object-$e',
-                  size: Int64(100 * 4),
-                  eTag: 'object-$e-eTag',
-                ),
-              )
-              .toList();
-          const testPath = StoragePath.fromString('album');
-          const testOptions = StorageListOptions(
-            pageSize: testPageSize,
-            pluginOptions: S3ListPluginOptions.listAll(),
-          );
+        final capturedRequest = verify(
+          () => s3Client.listObjectsV2(captureAny<ListObjectsV2Request>()),
+        ).captured.last;
 
-          const defaultPageSize = 1000;
-          const testNextToken1 = 'next-token-1';
-          const testNextToken2 = 'next-token-2';
-          final smithyOperation1 =
-              MockSmithyOperation<
-                PaginatedResult<ListObjectsV2Output, int, String>
-              >();
-          final smithyOperation2 =
-              MockSmithyOperation<
-                PaginatedResult<ListObjectsV2Output, int, String>
-              >();
-          final smithyOperation3 =
-              MockSmithyOperation<
-                PaginatedResult<ListObjectsV2Output, int, String>
-              >();
-          final testPaginatedResult1 =
-              PaginatedResult<ListObjectsV2Output, int, String>(
-                ListObjectsV2Output(
-                  contents: testS3Objects.take(defaultPageSize).toList(),
-                  commonPrefixes: [testCommonPrefix],
-                  delimiter: testDelimiter,
-                  name: testBucketName,
-                ),
-                nextContinuationToken: testNextToken1,
-                next: ([int? pageSize]) {
-                  return smithyOperation2;
-                },
-              );
-          final testPaginatedResult2 =
-              PaginatedResult<ListObjectsV2Output, int, String>(
-                ListObjectsV2Output(
-                  contents: testS3Objects
-                      .skip(defaultPageSize)
-                      .take(defaultPageSize)
-                      .toList(),
-                  commonPrefixes: [testCommonPrefix],
-                  delimiter: testDelimiter,
-                  name: testBucketName,
-                ),
-                nextContinuationToken: testNextToken2,
-                next: ([int? pageSize]) {
-                  return smithyOperation3;
-                },
-              );
-          final testPaginatedResult3 =
-              PaginatedResult<ListObjectsV2Output, int, String>(
-                ListObjectsV2Output(
-                  contents: testS3Objects.skip(2 * defaultPageSize).toList(),
-                  commonPrefixes: [testCommonPrefix],
-                  delimiter: testDelimiter,
-                  name: testBucketName,
-                ),
-                nextContinuationToken: null,
-                next: ([int? pageSize]) {
-                  return smithyOperation3;
-                },
-              );
+        expect(
+          capturedRequest,
+          isA<ListObjectsV2Request>().having(
+            (o) => o.prefix,
+            'prefix',
+            TestPathResolver.path,
+          ),
+        );
 
-          when(
-            () => s3Client.listObjectsV2(any()),
-          ).thenAnswer((invocation) => smithyOperation1);
-          when(
-            (() => smithyOperation1.result),
-          ).thenAnswer((_) async => testPaginatedResult1);
-          when(
-            (() => smithyOperation2.result),
-          ).thenAnswer((_) async => testPaginatedResult2);
-          when(
-            (() => smithyOperation3.result),
-          ).thenAnswer((_) async => testPaginatedResult3);
-
-          listResult = await storageS3Service.list(
-            path: testPath,
-            options: testOptions,
-          );
-
-          final capturedRequest = verify(
-            () => s3Client.listObjectsV2(captureAny<ListObjectsV2Request>()),
-          ).captured.last;
-
-          expect(
-            capturedRequest,
-            isA<ListObjectsV2Request>().having(
-              (o) => o.prefix,
-              'prefix',
-              TestPathResolver.path,
-            ),
-          );
-
-          expect(listResult.hasNextPage, false);
-          expect(listResult.nextToken, isNull);
-          expect(listResult.items.length, testS3Objects.length);
-          expect(
-            listResult.items.map((e) => e.eTag),
-            equals(testS3Objects.map((e) => e.eTag)),
-          );
-        },
-      );
+        expect(listResult.hasNextPage, false);
+        expect(listResult.nextToken, isNull);
+        expect(listResult.items.length, testS3Objects.length);
+        expect(
+          listResult.items.map((e) => e.eTag),
+          equals(testS3Objects.map((e) => e.eTag)),
+        );
+      });
 
       test('should handle AWSHttpException and throw NetworkException', () {
         const testOptions = StorageListOptions();
@@ -415,41 +397,36 @@ void main() {
         );
       });
 
-      test(
-        'should invoke S3Client.headObject with default access level as the key prefix',
-        () async {
-          const testOptions = StorageGetPropertiesOptions();
-          final testHeadObjectOutput = HeadObjectOutput(
-            eTag: testETag,
-            contentLength: Int64(testSize),
-            lastModified: testLastModified,
-            metadata: testMetadata,
-          );
-          final smithyOperation = MockSmithyOperation<HeadObjectOutput>();
+      test('should invoke S3Client.headObject with default access level as the key prefix', () async {
+        const testOptions = StorageGetPropertiesOptions();
+        final testHeadObjectOutput = HeadObjectOutput(
+          eTag: testETag,
+          contentLength: Int64(testSize),
+          lastModified: testLastModified,
+          metadata: testMetadata,
+        );
+        final smithyOperation = MockSmithyOperation<HeadObjectOutput>();
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testHeadObjectOutput);
+        when(() => smithyOperation.result)
+            .thenAnswer((_) async => testHeadObjectOutput);
 
-          when(
-            () => s3Client.headObject(any()),
-          ).thenAnswer((_) => smithyOperation);
+        when(() => s3Client.headObject(any()))
+            .thenAnswer((_) => smithyOperation);
 
-          getPropertiesResult = await storageS3Service.getProperties(
-            path: testPath,
-            options: testOptions,
-          );
+        getPropertiesResult = await storageS3Service.getProperties(
+          path: testPath,
+          options: testOptions,
+        );
 
-          final capturedRequest = verify(
-            () => s3Client.headObject(captureAny<HeadObjectRequest>()),
-          ).captured.last;
-          expect(capturedRequest is HeadObjectRequest, isTrue);
+        final capturedRequest = verify(
+          () => s3Client.headObject(captureAny<HeadObjectRequest>()),
+        ).captured.last;
+        expect(capturedRequest is HeadObjectRequest, isTrue);
 
-          final request = capturedRequest as HeadObjectRequest;
-          expect(request.bucket, testBucket);
-          expect(request.key, TestPathResolver.path);
-        },
-      );
+        final request = capturedRequest as HeadObjectRequest;
+        expect(request.bucket, testBucket);
+        expect(request.key, TestPathResolver.path);
+      });
 
       test(
         'should invoke S3Client.headObject with expected parameters',
@@ -465,13 +442,11 @@ void main() {
           );
           final smithyOperation = MockSmithyOperation<HeadObjectOutput>();
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testHeadObjectOutput);
+          when(() => smithyOperation.result)
+              .thenAnswer((_) async => testHeadObjectOutput);
 
-          when(
-            () => s3Client.headObject(any()),
-          ).thenAnswer((_) => smithyOperation);
+          when(() => s3Client.headObject(any()))
+              .thenAnswer((_) => smithyOperation);
 
           getPropertiesResult = await storageS3Service.getProperties(
             path: testPath,
@@ -506,9 +481,8 @@ void main() {
             body: 'Nod found.',
           );
 
-          when(
-            () => s3Client.headObject(any()),
-          ).thenThrow(testUnknownException);
+          when(() => s3Client.headObject(any()))
+              .thenThrow(testUnknownException);
 
           expect(
             storageS3Service.getProperties(
@@ -670,66 +644,56 @@ void main() {
         },
       );
 
-      test(
-        'should invoke s3Client.headObject when validateObjectExistence option is set to true',
-        () async {
-          const testOptions = StorageGetUrlOptions(
-            pluginOptions: S3GetUrlPluginOptions(validateObjectExistence: true),
-          );
-          const testUnknownException = UnknownSmithyHttpException(
-            statusCode: 404,
-            body: 'Nod found.',
-          );
+      test('should invoke s3Client.headObject when validateObjectExistence option is set to true', () async {
+        const testOptions = StorageGetUrlOptions(
+          pluginOptions: S3GetUrlPluginOptions(validateObjectExistence: true),
+        );
+        const testUnknownException = UnknownSmithyHttpException(
+          statusCode: 404,
+          body: 'Nod found.',
+        );
 
-          when(
-            () => s3Client.headObject(any()),
-          ).thenThrow(testUnknownException);
+        when(() => s3Client.headObject(any())).thenThrow(testUnknownException);
 
-          await expectLater(
-            storageS3Service.getUrl(path: testPath, options: testOptions),
-            throwsA(isA<StorageNotFoundException>()),
-          );
+        await expectLater(
+          storageS3Service.getUrl(path: testPath, options: testOptions),
+          throwsA(isA<StorageNotFoundException>()),
+        );
 
-          final capturedRequest =
-              verify(
-                    () => s3Client.headObject(captureAny<HeadObjectRequest>()),
-                  ).captured.last
-                  as HeadObjectRequest;
+        final capturedRequest =
+            verify(() => s3Client.headObject(captureAny<HeadObjectRequest>()))
+                    .captured
+                    .last
+                as HeadObjectRequest;
 
-          expect(capturedRequest.key, TestPathResolver.path);
-        },
-      );
+        expect(capturedRequest.key, TestPathResolver.path);
+      });
 
-      test(
-        'should invoke s3Client.headObject when validateObjectExistence option is'
-        ' set to true and specified targetIdentityId',
-        () async {
-          const testOptions = StorageGetUrlOptions(
-            pluginOptions: S3GetUrlPluginOptions(validateObjectExistence: true),
-          );
-          const testUnknownException = UnknownSmithyHttpException(
-            statusCode: 404,
-            body: 'Nod found.',
-          );
+      test('should invoke s3Client.headObject when validateObjectExistence option is'
+          ' set to true and specified targetIdentityId', () async {
+        const testOptions = StorageGetUrlOptions(
+          pluginOptions: S3GetUrlPluginOptions(validateObjectExistence: true),
+        );
+        const testUnknownException = UnknownSmithyHttpException(
+          statusCode: 404,
+          body: 'Nod found.',
+        );
 
-          when(
-            () => s3Client.headObject(any()),
-          ).thenThrow(testUnknownException);
+        when(() => s3Client.headObject(any())).thenThrow(testUnknownException);
 
-          await expectLater(
-            storageS3Service.getUrl(path: testPath, options: testOptions),
-            throwsA(isA<StorageNotFoundException>()),
-          );
+        await expectLater(
+          storageS3Service.getUrl(path: testPath, options: testOptions),
+          throwsA(isA<StorageNotFoundException>()),
+        );
 
-          final capturedRequest =
-              verify(
-                    () => s3Client.headObject(captureAny<HeadObjectRequest>()),
-                  ).captured.last
-                  as HeadObjectRequest;
+        final capturedRequest =
+            verify(() => s3Client.headObject(captureAny<HeadObjectRequest>()))
+                    .captured
+                    .last
+                as HeadObjectRequest;
 
-          expect(capturedRequest.key, TestPathResolver.path);
-        },
-      );
+        expect(capturedRequest.key, TestPathResolver.path);
+      });
 
       test('generate transfer acceleration enabled URL', () async {
         const testOptions = StorageGetUrlOptions(
@@ -875,36 +839,33 @@ void main() {
         },
       );
 
-      test(
-        'should return correct url and expiresAt when method is StorageAccessMethod.put',
-        () {
-          runZoned(() async {
-            const testOptions = StorageGetUrlOptions(
-              pluginOptions: S3GetUrlPluginOptions(
-                expiresIn: testExpiresIn,
-                method: StorageAccessMethod.put,
-              ),
-            );
+      test('should return correct url and expiresAt when method is StorageAccessMethod.put', () {
+        runZoned(() async {
+          const testOptions = StorageGetUrlOptions(
+            pluginOptions: S3GetUrlPluginOptions(
+              expiresIn: testExpiresIn,
+              method: StorageAccessMethod.put,
+            ),
+          );
 
-            when(
-              () => awsSigV4Signer.presign(
-                any(),
-                credentialScope: any(named: 'credentialScope'),
-                serviceConfiguration: any(named: 'serviceConfiguration'),
-                expiresIn: any(named: 'expiresIn'),
-              ),
-            ).thenAnswer((_) async => testUrl);
+          when(
+            () => awsSigV4Signer.presign(
+              any(),
+              credentialScope: any(named: 'credentialScope'),
+              serviceConfiguration: any(named: 'serviceConfiguration'),
+              expiresIn: any(named: 'expiresIn'),
+            ),
+          ).thenAnswer((_) async => testUrl);
 
-            final result = await storageS3Service.getUrl(
-              path: testPath,
-              options: testOptions,
-            );
+          final result = await storageS3Service.getUrl(
+            path: testPath,
+            options: testOptions,
+          );
 
-            expect(result.url, testUrl);
-            expect(result.expiresAt, testBaseDateTime.add(testExpiresIn));
-          }, zoneValues: {testDateTimeNowOverride: testBaseDateTime});
-        },
-      );
+          expect(result.url, testUrl);
+          expect(result.expiresAt, testBaseDateTime.add(testExpiresIn));
+        }, zoneValues: {testDateTimeNowOverride: testBaseDateTime});
+      });
 
       test(
         'should generate transfer acceleration enabled URL with PUT method',
@@ -1014,28 +975,25 @@ void main() {
           );
         });
 
-        test(
-          'throw exception when attempt to use accelerate endpoint with path style URL',
-          () {
-            const testOptions = StorageGetUrlOptions(
-              pluginOptions: S3GetUrlPluginOptions(useAccelerateEndpoint: true),
-            );
+        test('throw exception when attempt to use accelerate endpoint with path style URL', () {
+          const testOptions = StorageGetUrlOptions(
+            pluginOptions: S3GetUrlPluginOptions(useAccelerateEndpoint: true),
+          );
 
-            expect(
-              pathStyleStorageS3Service.getUrl(
-                path: testPath,
-                options: testOptions,
+          expect(
+            pathStyleStorageS3Service.getUrl(
+              path: testPath,
+              options: testOptions,
+            ),
+            throwsA(
+              isA<ConfigurationError>().having(
+                (o) => o.message,
+                'message',
+                equals(accelerateEndpointUnusable.message),
               ),
-              throwsA(
-                isA<ConfigurationError>().having(
-                  (o) => o.message,
-                  'message',
-                  equals(accelerateEndpointUnusable.message),
-                ),
-              ),
-            );
-          },
-        );
+            ),
+          );
+        });
       });
     });
 
@@ -1066,13 +1024,11 @@ void main() {
           final testCopyObjectOutput = CopyObjectOutput();
           final smithyOperation = MockSmithyOperation<CopyObjectOutput>();
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testCopyObjectOutput);
+          when(() => smithyOperation.result)
+              .thenAnswer((_) async => testCopyObjectOutput);
 
-          when(
-            () => s3Client.copyObject(any()),
-          ).thenAnswer((_) => smithyOperation);
+          when(() => s3Client.copyObject(any()))
+              .thenAnswer((_) => smithyOperation);
 
           copyResult = await storageS3Service.copy(
             source: testSource,
@@ -1094,30 +1050,25 @@ void main() {
         },
       );
 
-      test(
-        'should throw StorageAccessDeniedException when UnknownSmithyHttpException'
-        ' with status code 403 returned from service',
-        () async {
-          const testOptions = StorageCopyOptions();
-          const testUnknownException = UnknownSmithyHttpException(
-            statusCode: 403,
-            body: 'Access denied.',
-          );
+      test('should throw StorageAccessDeniedException when UnknownSmithyHttpException'
+          ' with status code 403 returned from service', () async {
+        const testOptions = StorageCopyOptions();
+        const testUnknownException = UnknownSmithyHttpException(
+          statusCode: 403,
+          body: 'Access denied.',
+        );
 
-          when(
-            () => s3Client.copyObject(any()),
-          ).thenThrow(testUnknownException);
+        when(() => s3Client.copyObject(any())).thenThrow(testUnknownException);
 
-          expect(
-            storageS3Service.copy(
-              source: testSource,
-              destination: testDestination,
-              options: testOptions,
-            ),
-            throwsA(isA<StorageAccessDeniedException>()),
-          );
-        },
-      );
+        expect(
+          storageS3Service.copy(
+            source: testSource,
+            destination: testDestination,
+            options: testOptions,
+          ),
+          throwsA(isA<StorageAccessDeniedException>()),
+        );
+      });
 
       test(
         'should handle AWSHttpException and throw NetworkException',
@@ -1140,50 +1091,43 @@ void main() {
         },
       );
 
-      test(
-        'should invoke S3Client.headObject with correct parameters when getProperties option is set to true',
-        () async {
-          const testOptions = StorageCopyOptions(
-            pluginOptions: S3CopyPluginOptions(getProperties: true),
-          );
-          final testCopyObjectOutput = CopyObjectOutput();
-          final testHeadObjectOutput = HeadObjectOutput();
-          final copySmithyOperation = MockSmithyOperation<CopyObjectOutput>();
-          final headSmithyOperation = MockSmithyOperation<HeadObjectOutput>();
+      test('should invoke S3Client.headObject with correct parameters when getProperties option is set to true', () async {
+        const testOptions = StorageCopyOptions(
+          pluginOptions: S3CopyPluginOptions(getProperties: true),
+        );
+        final testCopyObjectOutput = CopyObjectOutput();
+        final testHeadObjectOutput = HeadObjectOutput();
+        final copySmithyOperation = MockSmithyOperation<CopyObjectOutput>();
+        final headSmithyOperation = MockSmithyOperation<HeadObjectOutput>();
 
-          when(
-            () => copySmithyOperation.result,
-          ).thenAnswer((_) async => testCopyObjectOutput);
+        when(() => copySmithyOperation.result)
+            .thenAnswer((_) async => testCopyObjectOutput);
 
-          when(
-            () => headSmithyOperation.result,
-          ).thenAnswer((_) async => testHeadObjectOutput);
+        when(() => headSmithyOperation.result)
+            .thenAnswer((_) async => testHeadObjectOutput);
 
-          when(
-            () => s3Client.copyObject(any()),
-          ).thenAnswer((_) => copySmithyOperation);
+        when(() => s3Client.copyObject(any()))
+            .thenAnswer((_) => copySmithyOperation);
 
-          when(
-            () => s3Client.headObject(any()),
-          ).thenAnswer((_) => headSmithyOperation);
+        when(() => s3Client.headObject(any()))
+            .thenAnswer((_) => headSmithyOperation);
 
-          await storageS3Service.copy(
-            source: testSource,
-            destination: testDestination,
-            options: testOptions,
-          );
+        await storageS3Service.copy(
+          source: testSource,
+          destination: testDestination,
+          options: testOptions,
+        );
 
-          final headObjectRequest = verify(
-            () => s3Client.headObject(captureAny<HeadObjectRequest>()),
-          ).captured.last;
+        final headObjectRequest = verify(
+          () => s3Client.headObject(captureAny<HeadObjectRequest>()),
+        ).captured.last;
 
-          expect(headObjectRequest is HeadObjectRequest, isTrue);
-          final request = headObjectRequest as HeadObjectRequest;
+        expect(headObjectRequest is HeadObjectRequest, isTrue);
+        final request = headObjectRequest as HeadObjectRequest;
 
-          expect(request.bucket, testBucket);
-          expect(request.key, testDestinationPath);
-        },
-      );
+        expect(request.bucket, testBucket);
+        expect(request.key, testDestinationPath);
+      });
     });
 
     group('remove() API', () {
@@ -1203,13 +1147,11 @@ void main() {
           final testDeleteObjectOutput = DeleteObjectOutput();
           final smithyOperation = MockSmithyOperation<DeleteObjectOutput>();
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testDeleteObjectOutput);
+          when(() => smithyOperation.result)
+              .thenAnswer((_) async => testDeleteObjectOutput);
 
-          when(
-            () => s3Client.deleteObject(any()),
-          ).thenAnswer((_) => smithyOperation);
+          when(() => s3Client.deleteObject(any()))
+              .thenAnswer((_) => smithyOperation);
 
           removeResult = await storageS3Service.remove(
             path: testPath,
@@ -1234,13 +1176,11 @@ void main() {
           final testDeleteObjectOutput = DeleteObjectOutput();
           final smithyOperation = MockSmithyOperation<DeleteObjectOutput>();
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testDeleteObjectOutput);
+          when(() => smithyOperation.result)
+              .thenAnswer((_) async => testDeleteObjectOutput);
 
-          when(
-            () => s3Client.deleteObject(any()),
-          ).thenAnswer((_) => smithyOperation);
+          when(() => s3Client.deleteObject(any()))
+              .thenAnswer((_) => smithyOperation);
 
           removeResult = await storageS3Service.remove(
             path: testPath,
@@ -1262,29 +1202,25 @@ void main() {
         expect(removeResult.removedItem.path, TestPathResolver.path);
       });
 
-      test(
-        'should throw StorageAccessDeniedException when UnknownSmithyHttpException'
-        ' with status code 403 returned from service',
-        () async {
-          const testOptions = StorageRemoveOptions();
-          const testUnknownException = UnknownSmithyHttpException(
-            statusCode: 403,
-            body: 'Access denied.',
-          );
+      test('should throw StorageAccessDeniedException when UnknownSmithyHttpException'
+          ' with status code 403 returned from service', () async {
+        const testOptions = StorageRemoveOptions();
+        const testUnknownException = UnknownSmithyHttpException(
+          statusCode: 403,
+          body: 'Access denied.',
+        );
 
-          when(
-            () => s3Client.deleteObject(any()),
-          ).thenThrow(testUnknownException);
+        when(() => s3Client.deleteObject(any()))
+            .thenThrow(testUnknownException);
 
-          expect(
-            storageS3Service.remove(
-              path: const StoragePath.fromString('a key'),
-              options: testOptions,
-            ),
-            throwsA(isA<StorageAccessDeniedException>()),
-          );
-        },
-      );
+        expect(
+          storageS3Service.remove(
+            path: const StoragePath.fromString('a key'),
+            options: testOptions,
+          ),
+          throwsA(isA<StorageAccessDeniedException>()),
+        );
+      });
 
       test(
         'should handle AWSHttpException and throw NetworkException',
@@ -1340,13 +1276,11 @@ void main() {
 
           final smithyOperation = MockSmithyOperation<DeleteObjectsOutput>();
 
-          when(
-            () => smithyOperation.result,
-          ).thenAnswer((_) async => testDeleteObjectsOutput);
+          when(() => smithyOperation.result)
+              .thenAnswer((_) async => testDeleteObjectsOutput);
 
-          when(
-            () => s3Client.deleteObjects(any()),
-          ).thenAnswer((_) => smithyOperation);
+          when(() => s3Client.deleteObjects(any()))
+              .thenAnswer((_) => smithyOperation);
 
           removeManyResult = await storageS3Service.removeMany(
             paths: testPaths.take(2).toList(),
@@ -1398,13 +1332,11 @@ void main() {
           final smithyOperation1 = MockSmithyOperation<DeleteObjectsOutput>();
           final smithyOperation2 = MockSmithyOperation<DeleteObjectsOutput>();
 
-          when(
-            () => smithyOperation1.result,
-          ).thenAnswer((_) async => testDeleteObjectsOutput1);
+          when(() => smithyOperation1.result)
+              .thenAnswer((_) async => testDeleteObjectsOutput1);
 
-          when(
-            () => smithyOperation2.result,
-          ).thenAnswer((_) async => testDeleteObjectsOutput2);
+          when(() => smithyOperation2.result)
+              .thenAnswer((_) async => testDeleteObjectsOutput2);
 
           // response to the first 1000 delete objects request
           when(
@@ -1474,26 +1406,22 @@ void main() {
         },
       );
 
-      test(
-        'should throw StorageAccessDeniedException when UnknownSmithyHttpException'
-        ' with status code 403 returned from service',
-        () async {
-          const testOptions = StorageRemoveManyOptions();
-          const testUnknownException = UnknownSmithyHttpException(
-            statusCode: 403,
-            body: 'Access denied.',
-          );
+      test('should throw StorageAccessDeniedException when UnknownSmithyHttpException'
+          ' with status code 403 returned from service', () async {
+        const testOptions = StorageRemoveManyOptions();
+        const testUnknownException = UnknownSmithyHttpException(
+          statusCode: 403,
+          body: 'Access denied.',
+        );
 
-          when(
-            () => s3Client.deleteObjects(any()),
-          ).thenThrow(testUnknownException);
+        when(() => s3Client.deleteObjects(any()))
+            .thenThrow(testUnknownException);
 
-          expect(
-            storageS3Service.removeMany(paths: testPaths, options: testOptions),
-            throwsA(isA<StorageAccessDeniedException>()),
-          );
-        },
-      );
+        expect(
+          storageS3Service.removeMany(paths: testPaths, options: testOptions),
+          throwsA(isA<StorageAccessDeniedException>()),
+        );
+      });
 
       test('should handle AWSHttpRequest and throw NetworkException', () async {
         const testOptions = StorageRemoveManyOptions();

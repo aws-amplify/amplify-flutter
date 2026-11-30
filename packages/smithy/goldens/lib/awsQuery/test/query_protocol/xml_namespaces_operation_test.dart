@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_query_v1.query_protocol.test.xml_namespaces_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -25,8 +25,7 @@ void main() {
         documentation: 'Serializes XML namespaces',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            '<XmlNamespacesResponse xmlns="https://example.com/">\n    <XmlNamespacesResult>\n        <nested>\n            <foo xmlns:baz="http://baz.com">Foo</foo>\n            <values xmlns="http://qux.com">\n                <member xmlns="http://bux.com">Bar</member>\n                <member xmlns="http://bux.com">Baz</member>\n            </values>\n        </nested>\n    </XmlNamespacesResult>\n</XmlNamespacesResponse>\n',
+        body: '<XmlNamespacesResponse xmlns="https://example.com/">\n    <XmlNamespacesResult>\n        <nested>\n            <foo xmlns:baz="http://baz.com">Foo</foo>\n            <values xmlns="http://qux.com">\n                <member xmlns="http://bux.com">Bar</member>\n                <member xmlns="http://bux.com">Baz</member>\n            </values>\n        </nested>\n    </XmlNamespacesResult>\n</XmlNamespacesResponse>\n',
         bodyMediaType: 'application/xml',
         params: {
           'nested': {
@@ -82,10 +81,9 @@ class XmlNamespacesOutputAwsQuerySerializer
         case 'nested':
           result.nested.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(XmlNamespaceNested),
-                )
-                as XmlNamespaceNested),
+              value,
+              specifiedType: const FullType(XmlNamespaceNested),
+            ) as XmlNamespaceNested),
           );
       }
     }
@@ -132,21 +130,16 @@ class XmlNamespaceNestedAwsQuerySerializer
       }
       switch (key) {
         case 'foo':
-          result.foo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.foo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'values':
           result.values.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
       }
     }

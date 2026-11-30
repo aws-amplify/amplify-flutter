@@ -66,30 +66,19 @@ class _Lock {
 @internal
 class S3UploadTask {
   S3UploadTask._({
-    required s3.S3Client s3Client,
-    required smithy_aws.S3ClientConfig s3ClientConfig,
-    required S3PathResolver pathResolver,
-    required String bucket,
-    required String awsRegion,
-    required StoragePath path,
+    required this._s3Client,
+    required this._s3ClientConfig,
+    required this._pathResolver,
+    required this._bucket,
+    required this._awsRegion,
+    required this._path,
     required StorageUploadDataOptions options,
-    S3DataPayload? dataPayload,
-    AWSFile? localFile,
-    void Function(S3TransferProgress)? onProgress,
-    required AWSLogger logger,
-    required transfer.TransferDatabase transferDatabase,
-  }) : _s3Client = s3Client,
-       _s3ClientConfig = s3ClientConfig,
-       _pathResolver = pathResolver,
-       _bucket = bucket,
-       _awsRegion = awsRegion,
-       _path = path,
-       _options = options,
-       _dataPayload = dataPayload,
-       _localFile = localFile,
-       _onProgress = onProgress,
-       _logger = logger,
-       _transferDatabase = transferDatabase,
+    this._dataPayload,
+    this._localFile,
+    this._onProgress,
+    required this._logger,
+    required this._transferDatabase,
+  }) : _options = options,
        _s3PluginOptions =
            options.pluginOptions as S3UploadDataPluginOptions? ??
            const S3UploadDataPluginOptions();
@@ -834,10 +823,10 @@ class _CompletedSubtask {
 
 class _OngoingSubtask {
   _OngoingSubtask({
-    required Stream<List<int>> Function() partBodyGetter,
+    required this._partBodyGetter,
     required this.partNumber,
     required this.request,
-  }) : _partBodyGetter = partBodyGetter;
+  });
 
   final Stream<List<int>> Function() _partBodyGetter;
   final int partNumber;

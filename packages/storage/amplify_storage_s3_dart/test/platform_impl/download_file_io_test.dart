@@ -154,88 +154,10 @@ void main() {
     });
 
     group('preStart callback should throw exceptions', () {
-      test(
-        'when destination path is null is throws StorageLocalFileNotFoundException',
-        () {
-          downloadFile(
-            path: const StoragePath.fromString('public/$testKey'),
-            localFile: AWSFile.fromData([101]),
-            options: const StorageDownloadFileOptions(
-              pluginOptions: S3DownloadFilePluginOptions(),
-            ),
-            storageOutputs: testStorageOutputs,
-            storageS3Service: storageS3Service,
-            appPathProvider: appPathProvider,
-            onProgress: (progress) {
-              expectedProgress = progress;
-            },
-          );
-
-          final capturedPreStart = verify(
-            () => storageS3Service.downloadData(
-              path: const StoragePath.fromString('public/$testKey'),
-              options: any(named: 'options'),
-              preStart: captureAny<FutureOr<void> Function()?>(
-                named: 'preStart',
-              ),
-              onProgress: any(named: 'onProgress'),
-              onData: any(named: 'onData'),
-              onDone: any(named: 'onDone'),
-              onError: any(named: 'onError'),
-            ),
-          ).captured.last;
-          final preStart = capturedPreStart as FutureOr<void> Function();
-          expect(preStart(), throwsA(isA<UnknownException>()));
-        },
-      );
-
-      test(
-        'when destination path is a directory instead of a file it throws StorageLocalFileNotFoundException',
-        () {
-          downloadFile(
-            path: const StoragePath.fromString('public/$testKey'),
-            localFile: AWSFile.fromPath(Directory.systemTemp.path),
-            options: const StorageDownloadFileOptions(
-              pluginOptions: S3DownloadFilePluginOptions(),
-            ),
-            storageOutputs: testStorageOutputs,
-            storageS3Service: storageS3Service,
-            appPathProvider: appPathProvider,
-            onProgress: (progress) {
-              expectedProgress = progress;
-            },
-          );
-
-          final capturedPreStart = verify(
-            () => storageS3Service.downloadData(
-              path: const StoragePath.fromString('public/$testKey'),
-              options: any(named: 'options'),
-              preStart: captureAny<FutureOr<void> Function()?>(
-                named: 'preStart',
-              ),
-              onProgress: any(named: 'onProgress'),
-              onData: any(named: 'onData'),
-              onDone: any(named: 'onDone'),
-              onError: any(named: 'onError'),
-            ),
-          ).captured.last;
-          final preStart = capturedPreStart as FutureOr<void> Function();
-          expect(preStart(), throwsA(isA<UnknownException>()));
-        },
-      );
-    });
-
-    test(
-      'returned S3DownloadFileOperation pause resume and cancel APIs should interact with S3DownloadTask',
-      () async {
-        when(() => downloadTask.result).thenAnswer((_) async => testItem);
-        when(downloadTask.pause).thenAnswer((_) async {});
-        when(downloadTask.resume).thenAnswer((_) async {});
-        when(downloadTask.cancel).thenAnswer((_) async {});
-
-        final downloadFileOperation = downloadFile(
+      test('when destination path is null is throws StorageLocalFileNotFoundException', () {
+        downloadFile(
           path: const StoragePath.fromString('public/$testKey'),
-          localFile: AWSFile.fromPath('path'),
+          localFile: AWSFile.fromData([101]),
           options: const StorageDownloadFileOptions(
             pluginOptions: S3DownloadFilePluginOptions(),
           ),
@@ -247,14 +169,79 @@ void main() {
           },
         );
 
-        await downloadFileOperation.pause();
-        await downloadFileOperation.resume();
-        await downloadFileOperation.cancel();
+        final capturedPreStart = verify(
+          () => storageS3Service.downloadData(
+            path: const StoragePath.fromString('public/$testKey'),
+            options: any(named: 'options'),
+            preStart: captureAny<FutureOr<void> Function()?>(named: 'preStart'),
+            onProgress: any(named: 'onProgress'),
+            onData: any(named: 'onData'),
+            onDone: any(named: 'onDone'),
+            onError: any(named: 'onError'),
+          ),
+        ).captured.last;
+        final preStart = capturedPreStart as FutureOr<void> Function();
+        expect(preStart(), throwsA(isA<UnknownException>()));
+      });
 
-        verify(downloadTask.pause).called(1);
-        verify(downloadTask.resume).called(1);
-        verify(downloadTask.cancel).called(1);
-      },
-    );
+      test('when destination path is a directory instead of a file it throws StorageLocalFileNotFoundException', () {
+        downloadFile(
+          path: const StoragePath.fromString('public/$testKey'),
+          localFile: AWSFile.fromPath(Directory.systemTemp.path),
+          options: const StorageDownloadFileOptions(
+            pluginOptions: S3DownloadFilePluginOptions(),
+          ),
+          storageOutputs: testStorageOutputs,
+          storageS3Service: storageS3Service,
+          appPathProvider: appPathProvider,
+          onProgress: (progress) {
+            expectedProgress = progress;
+          },
+        );
+
+        final capturedPreStart = verify(
+          () => storageS3Service.downloadData(
+            path: const StoragePath.fromString('public/$testKey'),
+            options: any(named: 'options'),
+            preStart: captureAny<FutureOr<void> Function()?>(named: 'preStart'),
+            onProgress: any(named: 'onProgress'),
+            onData: any(named: 'onData'),
+            onDone: any(named: 'onDone'),
+            onError: any(named: 'onError'),
+          ),
+        ).captured.last;
+        final preStart = capturedPreStart as FutureOr<void> Function();
+        expect(preStart(), throwsA(isA<UnknownException>()));
+      });
+    });
+
+    test('returned S3DownloadFileOperation pause resume and cancel APIs should interact with S3DownloadTask', () async {
+      when(() => downloadTask.result).thenAnswer((_) async => testItem);
+      when(downloadTask.pause).thenAnswer((_) async {});
+      when(downloadTask.resume).thenAnswer((_) async {});
+      when(downloadTask.cancel).thenAnswer((_) async {});
+
+      final downloadFileOperation = downloadFile(
+        path: const StoragePath.fromString('public/$testKey'),
+        localFile: AWSFile.fromPath('path'),
+        options: const StorageDownloadFileOptions(
+          pluginOptions: S3DownloadFilePluginOptions(),
+        ),
+        storageOutputs: testStorageOutputs,
+        storageS3Service: storageS3Service,
+        appPathProvider: appPathProvider,
+        onProgress: (progress) {
+          expectedProgress = progress;
+        },
+      );
+
+      await downloadFileOperation.pause();
+      await downloadFileOperation.resume();
+      await downloadFileOperation.cancel();
+
+      verify(downloadTask.pause).called(1);
+      verify(downloadTask.resume).called(1);
+      verify(downloadTask.cancel).called(1);
+    });
   });
 }

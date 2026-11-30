@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v2.rest_json_protocol.test.json_enums_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -25,8 +25,7 @@ void main() {
         documentation: 'Serializes simple scalar properties',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "fooEnum1": "Foo",\n    "fooEnum2": "0",\n    "fooEnum3": "1",\n    "fooEnumList": [\n        "Foo",\n        "0"\n    ],\n    "fooEnumSet": [\n        "Foo",\n        "0"\n    ],\n    "fooEnumMap": {\n        "hi": "Foo",\n        "zero": "0"\n    }\n}',
+        body: '{\n    "fooEnum1": "Foo",\n    "fooEnum2": "0",\n    "fooEnum3": "1",\n    "fooEnumList": [\n        "Foo",\n        "0"\n    ],\n    "fooEnumSet": [\n        "Foo",\n        "0"\n    ],\n    "fooEnumMap": {\n        "hi": "Foo",\n        "zero": "0"\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'fooEnum1': 'Foo',
@@ -65,8 +64,7 @@ void main() {
         documentation: 'Serializes simple scalar properties',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "fooEnum1": "Foo",\n    "fooEnum2": "0",\n    "fooEnum3": "1",\n    "fooEnumList": [\n        "Foo",\n        "0"\n    ],\n    "fooEnumSet": [\n        "Foo",\n        "0"\n    ],\n    "fooEnumMap": {\n        "hi": "Foo",\n        "zero": "0"\n    }\n}',
+        body: '{\n    "fooEnum1": "Foo",\n    "fooEnum2": "0",\n    "fooEnum3": "1",\n    "fooEnumList": [\n        "Foo",\n        "0"\n    ],\n    "fooEnumSet": [\n        "Foo",\n        "0"\n    ],\n    "fooEnumMap": {\n        "hi": "Foo",\n        "zero": "0"\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'fooEnum1': 'Foo',
@@ -120,56 +118,43 @@ class JsonEnumsInputOutputRestJson1Serializer
       }
       switch (key) {
         case 'fooEnum1':
-          result.fooEnum1 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum1 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'fooEnum2':
-          result.fooEnum2 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum2 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'fooEnum3':
-          result.fooEnum3 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum3 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'fooEnumList':
           result.fooEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i4.BuiltList<FooEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(FooEnum)]),
+            ) as _i4.BuiltList<FooEnum>),
           );
         case 'fooEnumSet':
           result.fooEnumSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltSet, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i4.BuiltSet<FooEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltSet, [FullType(FooEnum)]),
+            ) as _i4.BuiltSet<FooEnum>),
           );
         case 'fooEnumMap':
           result.fooEnumMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i4.BuiltMap<String, FooEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType(FooEnum),
+              ]),
+            ) as _i4.BuiltMap<String, FooEnum>),
           );
       }
     }

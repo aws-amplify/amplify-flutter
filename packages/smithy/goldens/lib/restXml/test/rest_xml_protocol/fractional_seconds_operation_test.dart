@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v1.rest_xml_protocol.test.fractional_seconds_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -20,12 +20,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestXmlDateTimeWithFractionalSeconds',
-        documentation:
-            'Ensures that clients can correctly parse datetime timestamps with fractional seconds',
+        documentation: 'Ensures that clients can correctly parse datetime timestamps with fractional seconds',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<FractionalSecondsOutput>\n    <datetime>2000-01-02T20:34:56.123Z</datetime>\n</FractionalSecondsOutput>\n',
+        body: '<FractionalSecondsOutput>\n    <datetime>2000-01-02T20:34:56.123Z</datetime>\n</FractionalSecondsOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'datetime': 946845296.123},
         vendorParamsShape: null,

@@ -9,11 +9,10 @@ abstract class AWSHttpProtocol<InputPayload, Input, OutputPayload, Output>
   AWSHttpProtocol(
     this._coreSerializers, {
     required List<SmithySerializer<dynamic>> serializers,
-    required Map<FullType, Function> builderFactories,
+    required this._builderFactories,
     required this.requestInterceptors,
     this.responseInterceptors = const [],
-  }) : _userSerializers = serializers,
-       _builderFactories = builderFactories;
+  }) : _userSerializers = serializers;
 
   final Serializers _coreSerializers;
   final List<SmithySerializer<dynamic>> _userSerializers;

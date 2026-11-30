@@ -156,9 +156,9 @@ class StructureGenerator extends LibraryGenerator<StructureShape>
         }
       }
       b.addExpression(
-        refer(
-          '${builtSymbol.symbol}._',
-        ).newInstance([], memberExpressions).returned,
+        refer('${builtSymbol.symbol}._')
+            .newInstance([], memberExpressions)
+            .returned,
       );
     });
     return Constructor(
@@ -407,13 +407,13 @@ class StructureGenerator extends LibraryGenerator<StructureShape>
     final propertyName = member.dartName(ShapeType.structure);
     final targetShape = context.shapeFor(member.target);
     final assign = switch ((builder, cascade, targetShape)) {
-      (final builder?, false, ListShape _ || MapShape _) =>
-        (Expression v) =>
-            builder.property(propertyName).property('addAll').call([v]),
+      (final builder?, false, ListShape _ || MapShape _) => (
+        Expression v,
+      ) => builder.property(propertyName).property('addAll').call([v]),
       (final builder?, false, _) => builder.property(propertyName).assign,
-      (final builder?, true, ListShape _ || MapShape _) =>
-        (Expression v) =>
-            builder.cascade(propertyName).property('addAll').call([v]),
+      (final builder?, true, ListShape _ || MapShape _) => (
+        Expression v,
+      ) => builder.cascade(propertyName).property('addAll').call([v]),
       (final builder?, true, _) => builder.cascade(propertyName).assign,
       _ => refer(propertyName).assignNullAware,
     };
@@ -824,12 +824,13 @@ class StructureGenerator extends LibraryGenerator<StructureShape>
                         )
                         ..lambda = true
                         ..body = DartTypes.core.mapEntry.newInstance([
-                          refer(
-                            'el',
-                          ).property('key').property('replaceFirst').call([
-                            literalString(prefixHeaders.trait.value),
-                            literalString(''),
-                          ]),
+                          refer('el')
+                              .property('key')
+                              .property('replaceFirst')
+                              .call([
+                                literalString(prefixHeaders.trait.value),
+                                literalString(''),
+                              ]),
                           refer('el').property('value'),
                         ]).code,
                     ).closure,

@@ -17,12 +17,10 @@ class S3DownloadDataOperation
   S3DownloadDataOperation({
     required super.request,
     required super.result,
-    required Future<void> Function() resume,
-    required Future<void> Function() pause,
-    required Future<void> Function() cancel,
-  }) : _resume = resume,
-       _pause = pause,
-       _cancel = cancel;
+    required this._resume,
+    required this._pause,
+    required this._cancel,
+  });
 
   final Future<void> Function() _resume;
   final Future<void> Function() _pause;

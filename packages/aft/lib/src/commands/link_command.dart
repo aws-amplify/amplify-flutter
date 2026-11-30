@@ -117,9 +117,8 @@ Future<void> _createPubspecOverride(
 dependency_overrides:
 ''')..update(['dependency_overrides'], mergedOverrides);
 
-  await File(
-    path.join(package.path, 'pubspec_overrides.yaml'),
-  ).writeAsString(yaml.toString());
+  await File(path.join(package.path, 'pubspec_overrides.yaml'))
+      .writeAsString(yaml.toString());
 }
 
 extension LinkPackages on AmplifyCommand {

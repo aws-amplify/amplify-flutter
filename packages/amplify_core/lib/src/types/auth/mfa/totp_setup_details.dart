@@ -13,8 +13,7 @@ class TotpSetupDetails
         AWSSerializable<Map<String, Object?>>,
         AWSDebuggable {
   /// {@macro amplify_core.auth.totp_setup_details}
-  const TotpSetupDetails({required this.sharedSecret, required String username})
-    : _username = username;
+  const TotpSetupDetails({required this.sharedSecret, required this._username});
 
   /// {@macro amplify_core.auth.totp_setup_details}
   factory TotpSetupDetails.fromJson(Map<String, Object?> json) {

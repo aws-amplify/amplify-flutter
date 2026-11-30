@@ -203,10 +203,14 @@ abstract class _$AppDb extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [countTable];
 }
 
-typedef $$CountTableTableCreateCompanionBuilder =
-    CountTableCompanion Function({Value<int> id, required int count});
-typedef $$CountTableTableUpdateCompanionBuilder =
-    CountTableCompanion Function({Value<int> id, Value<int> count});
+typedef $$CountTableTableCreateCompanionBuilder = CountTableCompanion Function({
+  Value<int> id,
+  required int count,
+});
+typedef $$CountTableTableUpdateCompanionBuilder = CountTableCompanion Function({
+  Value<int> id,
+  Value<int> count,
+});
 
 class $$CountTableTableFilterComposer
     extends Composer<_$AppDb, $CountTableTable> {
@@ -293,14 +297,14 @@ class $$CountTableTableTableManager
               $$CountTableTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$CountTableTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<int> count = const Value.absent(),
-              }) => CountTableCompanion(id: id, count: count),
-          createCompanionCallback:
-              ({Value<int> id = const Value.absent(), required int count}) =>
-                  CountTableCompanion.insert(id: id, count: count),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> count = const Value.absent(),
+          }) => CountTableCompanion(id: id, count: count),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required int count,
+          }) => CountTableCompanion.insert(id: id, count: count),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
               .toList(),

@@ -25,14 +25,12 @@ import 'package:smithy/smithy.dart';
 class EventClient implements Closeable {
   /// {@macro amplify_analytics_pinpoint_dart.event_client}
   EventClient({
-    required String pinpointAppId,
-    required PinpointClient pinpointClient,
+    required this._pinpointAppId,
+    required this._pinpointClient,
     required EndpointClient endpointClient,
     QueuedItemStore? eventStore,
     DeviceContextInfo? deviceContextInfo,
-  }) : _pinpointAppId = pinpointAppId,
-       _fixedEndpointId = endpointClient.fixedEndpointId,
-       _pinpointClient = pinpointClient,
+  }) : _fixedEndpointId = endpointClient.fixedEndpointId,
        _endpointClient = endpointClient,
        _eventStorage = EventStorageAdapter(
          eventStore ?? InMemoryQueuedItemStore(),

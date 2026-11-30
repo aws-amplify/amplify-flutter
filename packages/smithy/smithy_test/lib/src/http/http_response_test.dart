@@ -29,12 +29,10 @@ Future<void> httpResponseTest<InputPayload, Input, OutputPayload, Output>({
       protocol.serializers,
       outputSerializers,
     );
-    final expectedOutput =
-        serializers.deserialize(
-              testCase.params,
-              specifiedType: FullType(Output),
-            )
-            as Output;
+    final expectedOutput = serializers.deserialize(
+      testCase.params,
+      specifiedType: FullType(Output),
+    ) as Output;
 
     final client = MockAWSHttpClient((request, _) async {
       return AWSHttpResponse(
@@ -106,12 +104,10 @@ Future<void> httpErrorResponseTest<
       protocol.serializers,
       errorSerializers,
     );
-    final expectedError =
-        serializers.deserialize(
-              testCase.params,
-              specifiedType: FullType(ExpectedError),
-            )
-            as ExpectedError;
+    final expectedError = serializers.deserialize(
+      testCase.params,
+      specifiedType: FullType(ExpectedError),
+    ) as ExpectedError;
 
     final client = MockAWSHttpClient((request, _) async {
       return AWSHttpResponse(

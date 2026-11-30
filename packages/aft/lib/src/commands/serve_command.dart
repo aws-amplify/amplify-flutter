@@ -103,8 +103,8 @@ class AmplifyPubLauncher extends PubLauncher {
   AmplifyPubLauncher(
     super.pubServerUri,
     super.packages, {
-    required Future<void> Function(LocalPackage) prePublish,
-  }) : _prePublish = prePublish;
+    required this._prePublish,
+  });
 
   final Future<void> Function(LocalPackage) _prePublish;
 

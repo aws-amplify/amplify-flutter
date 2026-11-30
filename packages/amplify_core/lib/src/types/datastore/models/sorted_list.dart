@@ -19,11 +19,7 @@ class SortedList<E> with ListMixin<E> {
   /// This requires that the provided items are sorted according to the
   /// compare function, otherwise the sort order of the list will not be
   /// maintained
-  const SortedList.fromPresortedList({
-    required List<E> items,
-    int Function(E a, E b)? compare,
-  }) : _items = items,
-       _compare = compare;
+  const SortedList.fromPresortedList({required this._items, this._compare});
 
   // Required for ListMixin
   @override

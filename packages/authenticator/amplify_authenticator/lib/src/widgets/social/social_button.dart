@@ -11,7 +11,7 @@ import 'package:amplify_authenticator/src/widgets/component.dart';
 import 'package:amplify_authenticator/src/widgets/social/social_icons.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
 import 'package:flutter/foundation.dart' hide Category;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SocialSignInButtons extends StatelessAuthenticatorComponent {
   const SocialSignInButtons({super.key, required this.providers});
@@ -36,9 +36,8 @@ class SocialSignInButtons extends StatelessAuthenticatorComponent {
             ButtonResolverKey.signInWith(provider),
           );
           final style =
-              Theme.of(
-                context,
-              ).outlinedButtonTheme.style?.textStyle?.resolve({}) ??
+              Theme.of(context).outlinedButtonTheme.style?.textStyle
+                  ?.resolve({}) ??
               Theme.of(context).textTheme.labelLarge;
           final tp = TextPainter(
             textScaler: MediaQuery.textScalerOf(context),
@@ -131,9 +130,9 @@ class _SocialSignInButtonState
   /// The size of the (square) logo, in pixels.
   static const double logoSize = 40;
 
-  static final AmplifyLogger logger = AmplifyLogger.category(
-    Category.auth,
-  ).createChild('Authenticator').createChild('SocialSignInButton');
+  static final AmplifyLogger logger = AmplifyLogger.category(Category.auth)
+      .createChild('Authenticator')
+      .createChild('SocialSignInButton');
 
   Widget get icon {
     final isDark = Theme.of(context).brightness == Brightness.dark;

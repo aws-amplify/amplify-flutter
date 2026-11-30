@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_1_v1.json_protocol.model.retry_config; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -74,19 +74,15 @@ class RetryConfigAwsJson11Serializer
       }
       switch (key) {
         case 'mode':
-          result.mode =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(RetryMode),
-                  )
-                  as RetryMode);
+          result.mode = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(RetryMode),
+          ) as RetryMode);
         case 'max_attempts':
-          result.maxAttempts =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.maxAttempts = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v2.api_gateway.test.get_rest_apis_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -33,8 +33,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'ApiGatewayAccept',
-        documentation:
-            'API Gateway requires that this Accept header is set on all requests.',
+        documentation: 'API Gateway requires that this Accept header is set on all requests.',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '',
@@ -89,19 +88,15 @@ class GetRestApisRequestRestJson1Serializer
       }
       switch (key) {
         case 'position':
-          result.position =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.position = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'limit':
-          result.limit =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.limit = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 
@@ -149,20 +144,15 @@ class RestApisRestJson1Serializer
         case 'items':
           result.items.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(RestApi),
-                  ]),
-                )
-                as _i5.BuiltList<RestApi>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [FullType(RestApi)]),
+            ) as _i5.BuiltList<RestApi>),
           );
         case 'position':
-          result.position =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.position = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -208,105 +198,81 @@ class RestApiRestJson1Serializer
       }
       switch (key) {
         case 'id':
-          result.id =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.id = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'name':
-          result.name =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.name = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'description':
-          result.description =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.description = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'createdDate':
           result.createdDate = _i4.TimestampSerializer.epochSeconds.deserialize(
             serializers,
             value,
           );
         case 'version':
-          result.version =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.version = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'warnings':
           result.warnings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i5.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [FullType(String)]),
+            ) as _i5.BuiltList<String>),
           );
         case 'binaryMediaTypes':
           result.binaryMediaTypes.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i5.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [FullType(String)]),
+            ) as _i5.BuiltList<String>),
           );
         case 'minimumCompressionSize':
-          result.minimumCompressionSize =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.minimumCompressionSize = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'apiKeySource':
-          result.apiKeySource =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(ApiKeySourceType),
-                  )
-                  as ApiKeySourceType);
+          result.apiKeySource = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(ApiKeySourceType),
+          ) as ApiKeySourceType);
         case 'endpointConfiguration':
           result.endpointConfiguration.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EndpointConfiguration),
-                )
-                as EndpointConfiguration),
+              value,
+              specifiedType: const FullType(EndpointConfiguration),
+            ) as EndpointConfiguration),
           );
         case 'policy':
-          result.policy =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.policy = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'tags':
           result.tags.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i5.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i5.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i5.BuiltMap<String, String>),
           );
         case 'disableExecuteApiEndpoint':
-          result.disableExecuteApiEndpoint =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.disableExecuteApiEndpoint = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
       }
     }
 
@@ -355,22 +321,18 @@ class EndpointConfigurationRestJson1Serializer
         case 'types':
           result.types.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(EndpointType),
-                  ]),
-                )
-                as _i5.BuiltList<EndpointType>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [
+                FullType(EndpointType),
+              ]),
+            ) as _i5.BuiltList<EndpointType>),
           );
         case 'vpcEndpointIds':
           result.vpcEndpointIds.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i5.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [FullType(String)]),
+            ) as _i5.BuiltList<String>),
           );
       }
     }
@@ -417,12 +379,10 @@ class BadRequestExceptionRestJson1Serializer
       }
       switch (key) {
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -469,19 +429,15 @@ class TooManyRequestsExceptionRestJson1Serializer
       }
       switch (key) {
         case 'retryAfterSeconds':
-          result.retryAfterSeconds =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.retryAfterSeconds = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -528,12 +484,10 @@ class UnauthorizedExceptionRestJson1Serializer
       }
       switch (key) {
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

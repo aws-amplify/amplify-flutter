@@ -113,14 +113,11 @@ void main() {
         expect(await awsFile.contentType, testBlob.type);
       });
 
-      test(
-        'should resolve contentType from the blob that is resolved from the path',
-        () async {
-          final awsFile = AWSFilePlatform.fromPath(testFilePath);
+      test('should resolve contentType from the blob that is resolved from the path', () async {
+        final awsFile = AWSFilePlatform.fromPath(testFilePath);
 
-          expect(await awsFile.contentType, testFile.type);
-        },
-      );
+        expect(await awsFile.contentType, testFile.type);
+      });
 
       test(
         'should return null as contentType if contentType is unresolvable',
@@ -136,17 +133,14 @@ void main() {
     });
 
     group('openRead() API', () {
-      test(
-        'throws exception when the AWSFile is initiated with fromStream constructor',
-        () {
-          final testFile = AWSFile.fromStream(
-            Stream.value(testBytes),
-            size: testBytes.length,
-          );
+      test('throws exception when the AWSFile is initiated with fromStream constructor', () {
+        final testFile = AWSFile.fromStream(
+          Stream.value(testBytes),
+          size: testBytes.length,
+        );
 
-          expect(testFile.openRead, throwsA(isA<InvalidFileException>()));
-        },
-      );
+        expect(testFile.openRead, throwsA(isA<InvalidFileException>()));
+      });
 
       test('returns streams over the underlying file', () async {
         final bytesBuffer = BytesBuilder();

@@ -494,9 +494,8 @@ class OperationTestGenerator extends LibraryGenerator<OperationShape>
         );
       } else {
         initBlock.addExpression(
-          declareConst(
-            's3ClientConfig',
-          ).assign(DartTypes.smithyAws.s3ClientConfig.constInstance([])),
+          declareConst('s3ClientConfig')
+              .assign(DartTypes.smithyAws.s3ClientConfig.constInstance([])),
         );
       }
     }

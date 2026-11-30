@@ -516,20 +516,18 @@ abstract class _$MyDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [todos, categories];
 }
 
-typedef $$TodosTableCreateCompanionBuilder =
-    TodosCompanion Function({
-      Value<int> id,
-      required String title,
-      required String content,
-      Value<int?> category,
-    });
-typedef $$TodosTableUpdateCompanionBuilder =
-    TodosCompanion Function({
-      Value<int> id,
-      Value<String> title,
-      Value<String> content,
-      Value<int?> category,
-    });
+typedef $$TodosTableCreateCompanionBuilder = TodosCompanion Function({
+  Value<int> id,
+  required String title,
+  required String content,
+  Value<int?> category,
+});
+typedef $$TodosTableUpdateCompanionBuilder = TodosCompanion Function({
+  Value<int> id,
+  Value<String> title,
+  Value<String> content,
+  Value<int?> category,
+});
 
 class $$TodosTableFilterComposer extends Composer<_$MyDatabase, $TodosTable> {
   $$TodosTableFilterComposer({
@@ -688,10 +686,14 @@ typedef $$TodosTableProcessedTableManager =
       Todo,
       PrefetchHooks Function()
     >;
-typedef $$CategoriesTableCreateCompanionBuilder =
-    CategoriesCompanion Function({Value<int> id, required String description});
-typedef $$CategoriesTableUpdateCompanionBuilder =
-    CategoriesCompanion Function({Value<int> id, Value<String> description});
+typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
+  Value<int> id,
+  required String description,
+});
+typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
+  Value<int> id,
+  Value<String> description,
+});
 
 class $$CategoriesTableFilterComposer
     extends Composer<_$MyDatabase, $CategoriesTable> {
@@ -777,17 +779,14 @@ class $$CategoriesTableTableManager
               $$CategoriesTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$CategoriesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<String> description = const Value.absent(),
-              }) => CategoriesCompanion(id: id, description: description),
-          createCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                required String description,
-              }) =>
-                  CategoriesCompanion.insert(id: id, description: description),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> description = const Value.absent(),
+          }) => CategoriesCompanion(id: id, description: description),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String description,
+          }) => CategoriesCompanion.insert(id: id, description: description),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (

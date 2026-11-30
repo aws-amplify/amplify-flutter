@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library custom_v2.s3.test.copy_object_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -34,8 +34,7 @@ void main() {
             '    S3 clients should properly decode a successful response.\n',
         protocol: _i5.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<?xml version="1.0" encoding="UTF-8"?><CopyObjectResult><ETag>123</ETag></CopyObjectResult>',
+        body: '<?xml version="1.0" encoding="UTF-8"?><CopyObjectResult><ETag>123</ETag></CopyObjectResult>',
         bodyMediaType: null,
         params: {
           'CopyObjectResult': {'ETag': '123'},
@@ -74,12 +73,10 @@ void main() {
       ),
       testCase: const _i3.HttpResponseTestCase(
         id: 'CopyObjectErrorOnSuccess',
-        documentation:
-            '    S3 clients should properly decode an error response on a 200 status code.\n',
+        documentation: '    S3 clients should properly decode an error response on a 200 status code.\n',
         protocol: _i5.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<?xml version="1.0" encoding="UTF-8"?><Error><Code>CopyObjectError</Code></Error>',
+        body: '<?xml version="1.0" encoding="UTF-8"?><Error><Code>CopyObjectError</Code></Error>',
         bodyMediaType: null,
         params: {},
         vendorParamsShape: null,
@@ -125,26 +122,20 @@ class CopyObjectRequestRestXmlSerializer
       }
       switch (key) {
         case 'Bucket':
-          result.bucket =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.bucket = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'CopySource':
-          result.copySource =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.copySource = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Key':
-          result.key =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.key = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -192,10 +183,9 @@ class CopyObjectOutputRestXmlSerializer
         case 'CopyObjectResult':
           result.copyObjectResult.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(CopyObjectResult),
-                )
-                as CopyObjectResult),
+              value,
+              specifiedType: const FullType(CopyObjectResult),
+            ) as CopyObjectResult),
           );
       }
     }
@@ -242,12 +232,10 @@ class CopyObjectResultRestXmlSerializer
       }
       switch (key) {
         case 'ETag':
-          result.eTag =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.eTag = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

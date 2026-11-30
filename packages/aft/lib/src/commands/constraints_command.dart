@@ -139,9 +139,8 @@ class _ConstraintsUpdateCommand extends _ConstraintsSubcommand {
 
     final hasUpdates = aftEditor.edits.isNotEmpty;
     if (hasUpdates) {
-      File.fromUri(
-        rootPubspec.uri,
-      ).writeAsStringSync(aftEditor.toString(), flush: true);
+      File.fromUri(rootPubspec.uri)
+          .writeAsStringSync(aftEditor.toString(), flush: true);
       aftConfigLoader.reload();
     } else {
       logger.info('No dependencies updated');

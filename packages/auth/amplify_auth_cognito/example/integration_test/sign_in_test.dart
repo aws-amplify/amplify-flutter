@@ -61,16 +61,13 @@ void main() {
           },
         );
 
-        asyncTest(
-          'should throw an InvalidParameterException if a password is not provided '
-          'and Custom Auth is not configured',
-          (_) async {
-            await expectLater(
-              Amplify.Auth.signIn(username: username),
-              throwsA(isA<InvalidParameterException>()),
-            );
-          },
-        );
+        asyncTest('should throw an InvalidParameterException if a password is not provided '
+            'and Custom Auth is not configured', (_) async {
+          await expectLater(
+            Amplify.Auth.signIn(username: username),
+            throwsA(isA<InvalidParameterException>()),
+          );
+        });
 
         asyncTest(
           'should throw a UserNotFoundException with a non-existent user',

@@ -80,15 +80,12 @@ void main() {
       },
     );
 
-    test(
-      'rememberDevice throws a DeviceNotTrackedException when device is forgotten',
-      () async {
-        await plugin.forgetDevice();
-        await expectLater(
-          plugin.rememberDevice,
-          throwsA(isA<DeviceNotTrackedException>()),
-        );
-      },
-    );
+    test('rememberDevice throws a DeviceNotTrackedException when device is forgotten', () async {
+      await plugin.forgetDevice();
+      await expectLater(
+        plugin.rememberDevice,
+        throwsA(isA<DeviceNotTrackedException>()),
+      );
+    });
   });
 }

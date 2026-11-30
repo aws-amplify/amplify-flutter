@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_0_v1.json_rpc_10.model.simple_scalar_properties_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -91,19 +91,15 @@ class SimpleScalarPropertiesInputAwsJson10Serializer
       }
       switch (key) {
         case 'floatValue':
-          result.floatValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.floatValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'doubleValue':
-          result.doubleValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.doubleValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
       }
     }
 

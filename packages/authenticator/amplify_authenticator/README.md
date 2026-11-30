@@ -15,6 +15,7 @@ dependencies:
   amplify_auth_cognito: ^2.0.0
   amplify_authenticator: ^2.0.0
   amplify_flutter: ^2.0.0
+  material_ui: ^1.11.1
 ```
 
 Then, wrap your app's logged in component with an `Authenticator` widget, and you're good to go. You can use the `SignOutButton` to sign out the user from anywhere in your app.
@@ -25,7 +26,7 @@ Then, wrap your app's logged in component with an `Authenticator` widget, and yo
 import 'package:amplify_auth_cognito/amplify_auth_cognito.dart';
 import 'package:amplify_authenticator/amplify_authenticator.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'amplify_outputs.dart';
 

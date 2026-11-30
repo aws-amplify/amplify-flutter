@@ -3,8 +3,8 @@ publish_to: none
 
 # The current constraints for Dart and Flutter SDKs.
 environment:
-  sdk: ^3.11.0
-  flutter: ">=3.41.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 # Global dependency versions for third-party dependencies of
 # Amplify Flutter projects. These represent the values which
@@ -21,9 +21,10 @@ dependencies:
   built_value_generator: ^8.10.1
   code_builder: ^4.10.1
   connectivity_plus: ^7.0.0
+  cupertino_ui: ^1.1.7
   # This must roughly match what's included in `dart format`
   # on stable so that CI checks pass for generated code.
-  dart_style: ^3.0.1
+  dart_style: ^3.1.8
   device_info_plus: ^13.1.0
   drift: ^2.34.0
   drift_dev: ^2.34.0
@@ -35,6 +36,7 @@ dependencies:
   intl: ^0.20.2
   json_annotation: ^4.9.0
   json_serializable: ^6.11.0
+  material_ui: ^1.11.1
   mime: ^2.0.0
   oauth2: ^2.0.2
   # 2.0.4 marks os_detect discontinued and deprecates its main library.

@@ -62,9 +62,8 @@ void main() {
           username: username,
           password: password,
         );
-        check(
-          resignInRes.nextStep.signInStep,
-        ).equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
+        check(resignInRes.nextStep.signInStep)
+            .equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
         check(resignInRes.nextStep.codeDeliveryDetails).isNotNull()
           ..has(
             (d) => d.deliveryMedium,
@@ -139,16 +138,15 @@ void main() {
             resignInRes.nextStep.signInStep,
             because: 'Both SMS + TOTP are activated with no preference',
           ).equals(AuthSignInStep.continueSignInWithMfaSelection);
-          check(
-            resignInRes.nextStep.allowedMfaTypes,
-          ).isNotNull().deepEquals({MfaType.sms, MfaType.totp});
+          check(resignInRes.nextStep.allowedMfaTypes)
+              .isNotNull()
+              .deepEquals({MfaType.sms, MfaType.totp});
 
           final selectRes = await Amplify.Auth.confirmSignIn(
             confirmationValue: 'TOTP',
           );
-          check(
-            selectRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
+          check(selectRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
           check(selectRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,
@@ -355,17 +353,16 @@ void main() {
             signInRes.nextStep.signInStep,
             because: 'Both SMS + TOTP are activated',
           ).equals(AuthSignInStep.continueSignInWithMfaSelection);
-          check(
-            signInRes.nextStep.allowedMfaTypes,
-          ).isNotNull().unorderedEquals([MfaType.sms, MfaType.totp]);
+          check(signInRes.nextStep.allowedMfaTypes)
+              .isNotNull()
+              .unorderedEquals([MfaType.sms, MfaType.totp]);
 
           final mfaCode = await getOtpCode(UserAttribute.phone(phoneNumber));
           final selectRes = await Amplify.Auth.confirmSignIn(
             confirmationValue: 'SMS',
           );
-          check(
-            selectRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+          check(selectRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
           check(selectRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,

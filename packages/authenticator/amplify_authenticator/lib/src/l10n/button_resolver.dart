@@ -4,7 +4,7 @@
 import 'package:amplify_authenticator/amplify_authenticator.dart';
 import 'package:amplify_authenticator/src/l10n/authenticator_localizations.dart';
 import 'package:amplify_authenticator/src/l10n/resolver.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 enum ButtonResolverKeyType {
   signIn,
@@ -127,9 +127,8 @@ class ButtonResolver extends Resolver<ButtonResolverKey> {
 
   /// Label of button to sign in with a social provider
   String signInWith(BuildContext context, AuthProvider provider) {
-    return AuthenticatorLocalizations.buttonsOf(
-      context,
-    ).signInWith(provider.name);
+    return AuthenticatorLocalizations.buttonsOf(context)
+        .signInWith(provider.name);
   }
 
   /// Hint text for the 'Go to Sign Up' button
@@ -154,9 +153,8 @@ class ButtonResolver extends Resolver<ButtonResolverKey> {
 
   /// Label of button to return to the Sign In step.
   String backTo(BuildContext context, AuthenticatorStep previousStep) {
-    return AuthenticatorLocalizations.buttonsOf(
-      context,
-    ).backTo(previousStep.name);
+    return AuthenticatorLocalizations.buttonsOf(context)
+        .backTo(previousStep.name);
   }
 
   /// Label of button to skip the current step or action.

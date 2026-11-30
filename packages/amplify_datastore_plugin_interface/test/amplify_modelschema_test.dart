@@ -218,10 +218,8 @@ void main() {
     },
   );
 
-  test(
-    'Generated dart class Person should provide correct schema with nested CustomType',
-    () {
-      /*
+  test('Generated dart class Person should provide correct schema with nested CustomType', () {
+    /*
       type Person @model {
         id: ID!
         name: String!
@@ -241,62 +239,61 @@ void main() {
         mailingAddresses: [Address]
       }
     */
-      final expectedPersonFields = {
-        'id': ModelField(
-          name: "id",
-          type: const ModelFieldType(ModelFieldTypeEnum.string),
-          isRequired: true,
-          isArray: false,
+    final expectedPersonFields = {
+      'id': ModelField(
+        name: "id",
+        type: const ModelFieldType(ModelFieldTypeEnum.string),
+        isRequired: true,
+        isArray: false,
+      ),
+      'name': ModelField(
+        name: "name",
+        type: const ModelFieldType(ModelFieldTypeEnum.string),
+        isRequired: true,
+        isArray: false,
+      ),
+      'contact': ModelField(
+        name: 'contact',
+        isRequired: true,
+        type: ModelFieldType(
+          ModelFieldTypeEnum.embedded,
+          ofCustomTypeName: 'Contact',
         ),
-        'name': ModelField(
-          name: "name",
-          type: const ModelFieldType(ModelFieldTypeEnum.string),
-          isRequired: true,
-          isArray: false,
+      ),
+      'propertiesAddresses': ModelField(
+        name: 'propertiesAddresses',
+        isRequired: false,
+        isArray: true,
+        type: ModelFieldType(
+          ModelFieldTypeEnum.embeddedCollection,
+          ofCustomTypeName: 'Address',
         ),
-        'contact': ModelField(
-          name: 'contact',
-          isRequired: true,
-          type: ModelFieldType(
-            ModelFieldTypeEnum.embedded,
-            ofCustomTypeName: 'Contact',
-          ),
-        ),
-        'propertiesAddresses': ModelField(
-          name: 'propertiesAddresses',
-          isRequired: false,
-          isArray: true,
-          type: ModelFieldType(
-            ModelFieldTypeEnum.embeddedCollection,
-            ofCustomTypeName: 'Address',
-          ),
-        ),
-        'createdAt': ModelField(
-          name: 'createdAt',
-          isRequired: false,
-          isArray: false,
-          isReadOnly: true,
-          type: ModelFieldType(ModelFieldTypeEnum.dateTime),
-        ),
-        'updatedAt': ModelField(
-          name: 'updatedAt',
-          isRequired: false,
-          isArray: false,
-          isReadOnly: true,
-          type: ModelFieldType(ModelFieldTypeEnum.dateTime),
-        ),
-      };
-      final personSchema = Person.schema;
-      expect(personSchema.name, 'Person');
-      expect(personSchema.pluralName, 'People');
-      expect(personSchema.authRules, null);
-      expect(personSchema.fields is Map, true);
+      ),
+      'createdAt': ModelField(
+        name: 'createdAt',
+        isRequired: false,
+        isArray: false,
+        isReadOnly: true,
+        type: ModelFieldType(ModelFieldTypeEnum.dateTime),
+      ),
+      'updatedAt': ModelField(
+        name: 'updatedAt',
+        isRequired: false,
+        isArray: false,
+        isReadOnly: true,
+        type: ModelFieldType(ModelFieldTypeEnum.dateTime),
+      ),
+    };
+    final personSchema = Person.schema;
+    expect(personSchema.name, 'Person');
+    expect(personSchema.pluralName, 'People');
+    expect(personSchema.authRules, null);
+    expect(personSchema.fields is Map, true);
 
-      final fields = personSchema.fields!;
+    final fields = personSchema.fields!;
 
-      fields.forEach((fieldName, field) {
-        expect(field, expectedPersonFields[fieldName]);
-      });
-    },
-  );
+    fields.forEach((fieldName, field) {
+      expect(field, expectedPersonFields[fieldName]);
+    });
+  });
 }

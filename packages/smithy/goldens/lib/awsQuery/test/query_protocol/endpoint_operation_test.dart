@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_query_v1.query_protocol.test.endpoint_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -18,8 +18,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'AwsQueryEndpointTrait',
-        documentation:
-            'Operations can prepend to the given host if they define the\nendpoint trait.',
+        documentation: 'Operations can prepend to the given host if they define the\nendpoint trait.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
         body: 'Action=EndpointOperation&Version=2020-01-08',

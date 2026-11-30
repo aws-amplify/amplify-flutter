@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v2.rest_json_protocol.test.document_type_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -21,12 +21,10 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'DocumentTypeInputWithObject',
-        documentation:
-            'Serializes document types as part of the JSON request payload with no escaping.',
+        documentation: 'Serializes document types as part of the JSON request payload with no escaping.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "stringValue": "string",\n    "documentValue": {\n        "foo": "bar"\n    }\n}',
+        body: '{\n    "stringValue": "string",\n    "documentValue": {\n        "foo": "bar"\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'stringValue': 'string',
@@ -158,8 +156,7 @@ void main() {
         documentation: 'Serializes document types using a list.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "stringValue": "string",\n    "documentValue": [\n        true,\n        "hi",\n        [\n            1,\n            2\n        ],\n        {\n            "foo": {\n                "baz": [\n                    3,\n                    4\n                ]\n            }\n        }\n    ]\n}',
+        body: '{\n    "stringValue": "string",\n    "documentValue": [\n        true,\n        "hi",\n        [\n            1,\n            2\n        ],\n        {\n            "foo": {\n                "baz": [\n                    3,\n                    4\n                ]\n            }\n        }\n    ]\n}',
         bodyMediaType: 'application/json',
         params: {
           'stringValue': 'string',
@@ -200,12 +197,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'DocumentOutput',
-        documentation:
-            'Serializes documents as part of the JSON response payload with no escaping.',
+        documentation: 'Serializes documents as part of the JSON response payload with no escaping.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "stringValue": "string",\n    "documentValue": {\n        "foo": "bar"\n    }\n}',
+        body: '{\n    "stringValue": "string",\n    "documentValue": {\n        "foo": "bar"\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'stringValue': 'string',
@@ -313,8 +308,7 @@ void main() {
         documentation: 'Document types can be JSON arrays.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "stringValue": "string",\n    "documentValue": [\n        true,\n        false\n    ]\n}',
+        body: '{\n    "stringValue": "string",\n    "documentValue": [\n        true,\n        false\n    ]\n}',
         bodyMediaType: 'application/json',
         params: {
           'stringValue': 'string',
@@ -364,19 +358,15 @@ class DocumentTypeInputOutputRestJson1Serializer
       }
       switch (key) {
         case 'stringValue':
-          result.stringValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.stringValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'documentValue':
-          result.documentValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i4.JsonObject),
-                  )
-                  as _i4.JsonObject);
+          result.documentValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i4.JsonObject),
+          ) as _i4.JsonObject);
       }
     }
 

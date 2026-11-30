@@ -101,8 +101,7 @@ abstract class AWSFile {
 
   /// Protected constructor of [AWSFile].
   @protected
-  AWSFile.protected({this.path, this.bytes, this.name, String? contentType})
-    : _contentType = contentType;
+  AWSFile.protected({this.path, this.bytes, this.name, this._contentType});
 
   /// Stream of the file content.
   Stream<List<int>> get stream;

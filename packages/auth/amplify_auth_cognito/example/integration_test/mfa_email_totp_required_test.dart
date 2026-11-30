@@ -35,8 +35,7 @@ void main() {
         );
         check(
           signInRes.nextStep.signInStep,
-          because:
-              'When an email is registered and the userpool has email MFA enabled, Cognito will automatically enable email MFA as the preferred MFA method.',
+          because: 'When an email is registered and the userpool has email MFA enabled, Cognito will automatically enable email MFA as the preferred MFA method.',
         ).equals(AuthSignInStep.confirmSignInWithOtpCode);
 
         final setupRes = await Amplify.Auth.confirmSignIn(
@@ -59,9 +58,8 @@ void main() {
           username: username,
           password: password,
         );
-        check(
-          resignInRes.nextStep.signInStep,
-        ).equals(AuthSignInStep.confirmSignInWithOtpCode);
+        check(resignInRes.nextStep.signInStep)
+            .equals(AuthSignInStep.confirmSignInWithOtpCode);
         check(resignInRes.nextStep.codeDeliveryDetails)
             .isNotNull()
             .has((d) => d.deliveryMedium, 'deliveryMedium')
@@ -107,8 +105,7 @@ void main() {
 
         check(
           await cognitoPlugin.fetchMfaPreference(),
-          because:
-              'MFA is required so Cognito automatically enables EMAIL MFA, this is expected behavior',
+          because: 'MFA is required so Cognito automatically enables EMAIL MFA, this is expected behavior',
         ).equals(
           const UserMfaPreference(
             enabled: {MfaType.email},
@@ -136,16 +133,15 @@ void main() {
             resignInRes.nextStep.signInStep,
             because: 'Both EMAIL + TOTP are activated with no preference',
           ).equals(AuthSignInStep.continueSignInWithMfaSelection);
-          check(
-            resignInRes.nextStep.allowedMfaTypes,
-          ).isNotNull().deepEquals({MfaType.email, MfaType.totp});
+          check(resignInRes.nextStep.allowedMfaTypes)
+              .isNotNull()
+              .deepEquals({MfaType.email, MfaType.totp});
 
           final selectRes = await Amplify.Auth.confirmSignIn(
             confirmationValue: 'TOTP',
           );
-          check(
-            selectRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
+          check(selectRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
           check(selectRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,

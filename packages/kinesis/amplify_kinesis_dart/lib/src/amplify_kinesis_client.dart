@@ -66,26 +66,19 @@ class AmplifyKinesisClient {
   /// Private constructor — use [create] or
   /// [AmplifyKinesisClient.withRecordClient] instead.
   AmplifyKinesisClient._({
-    required String region,
-    required AmplifyKinesisClientOptions options,
-    required RecordClient recordClient,
-    required KinesisClient kinesisClient,
-    AutoFlushScheduler? scheduler,
-  }) : _region = region,
-       _options = options,
-       _recordClient = recordClient,
-       _kinesisClient = kinesisClient,
-       _scheduler = scheduler,
-       _logger = AmplifyLogging.logger('AmplifyKinesisClient');
+    required this._region,
+    required this._options,
+    required this._recordClient,
+    required KinesisClient this._kinesisClient,
+    this._scheduler,
+  }) : _logger = AmplifyLogging.logger('AmplifyKinesisClient');
 
   /// Creates a client with a pre-configured [RecordClient] (for testing).
   AmplifyKinesisClient.withRecordClient({
-    required RecordClient recordClient,
-    String region = 'us-east-1',
+    required this._recordClient,
+    this._region = 'us-east-1',
     AmplifyKinesisClientOptions? options,
-  }) : _region = region,
-       _options = options ?? const AmplifyKinesisClientOptions(),
-       _recordClient = recordClient,
+  }) : _options = options ?? const AmplifyKinesisClientOptions(),
        _kinesisClient = null,
        _scheduler = null,
        _logger = AmplifyLogging.logger('AmplifyKinesisClient');

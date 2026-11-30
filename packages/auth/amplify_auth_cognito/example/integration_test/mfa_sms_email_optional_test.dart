@@ -35,9 +35,8 @@ void main() {
           signInRes.nextStep.signInStep,
         ).equals(AuthSignInStep.done);
 
-        check(
-          await cognitoPlugin.fetchMfaPreference(),
-        ).equals(const UserMfaPreference());
+        check(await cognitoPlugin.fetchMfaPreference())
+            .equals(const UserMfaPreference());
 
         await cognitoPlugin.updateMfaPreference(email: MfaPreference.preferred);
 
@@ -116,9 +115,8 @@ void main() {
           because: 'MFA is optional',
         ).equals(AuthSignInStep.done);
 
-        check(
-          await cognitoPlugin.fetchMfaPreference(),
-        ).equals(const UserMfaPreference());
+        check(await cognitoPlugin.fetchMfaPreference())
+            .equals(const UserMfaPreference());
 
         await cognitoPlugin.updateMfaPreference(email: MfaPreference.preferred);
 
@@ -145,9 +143,8 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithOtpCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithOtpCode);
           check(signInRes.nextStep.codeDeliveryDetails)
               .isNotNull()
               .has((d) => d.deliveryMedium, 'deliveryMedium')
@@ -184,9 +181,8 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
           check(signInRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,
@@ -259,9 +255,8 @@ void main() {
           because: 'MFA is optional',
         ).equals(AuthSignInStep.done);
 
-        check(
-          await cognitoPlugin.fetchMfaPreference(),
-        ).equals(const UserMfaPreference());
+        check(await cognitoPlugin.fetchMfaPreference())
+            .equals(const UserMfaPreference());
 
         await cognitoPlugin.updateMfaPreference(
           sms: MfaPreference.preferred,
@@ -294,9 +289,8 @@ void main() {
           username: username,
           password: password,
         );
-        check(
-          resignInRes.nextStep.signInStep,
-        ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+        check(resignInRes.nextStep.signInStep)
+            .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
         check(resignInRes.nextStep.codeDeliveryDetails).isNotNull()
           ..has(
             (d) => d.deliveryMedium,
@@ -338,9 +332,8 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
           check(signInRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,
@@ -380,9 +373,8 @@ void main() {
             password: password,
           );
 
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithOtpCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithOtpCode);
           check(signInRes.nextStep.codeDeliveryDetails)
               .isNotNull()
               .has((d) => d.deliveryMedium, 'deliveryMedium')

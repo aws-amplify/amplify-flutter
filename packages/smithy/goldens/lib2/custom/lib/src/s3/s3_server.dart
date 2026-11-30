@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library custom_v2.s3.s3_client; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -83,12 +83,10 @@ class _S3Server extends _i1.HttpServer<S3ServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _copyObjectProtocol.contentType;
     try {
-      final payload =
-          (await _copyObjectProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(CopyObjectRequestPayload),
-              )
-              as CopyObjectRequestPayload);
+      final payload = (await _copyObjectProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(CopyObjectRequestPayload),
+      ) as CopyObjectRequestPayload);
       final input = CopyObjectRequest.fromRequest(
         payload,
         awsRequest,
@@ -135,12 +133,10 @@ class _S3Server extends _i1.HttpServer<S3ServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _getObjectProtocol.contentType;
     try {
-      final payload =
-          (await _getObjectProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(GetObjectRequestPayload),
-              )
-              as GetObjectRequestPayload);
+      final payload = (await _getObjectProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(GetObjectRequestPayload),
+      ) as GetObjectRequestPayload);
       final input = GetObjectRequest.fromRequest(
         payload,
         awsRequest,

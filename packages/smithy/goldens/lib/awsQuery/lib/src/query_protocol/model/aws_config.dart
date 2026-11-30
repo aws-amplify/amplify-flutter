@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_query_v1.query_protocol.model.aws_config; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -81,19 +81,16 @@ class AwsConfigAwsQuerySerializer
       }
       switch (key) {
         case 'clockTime':
-          result.clockTime =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DateTime),
-                  )
-                  as DateTime);
+          result.clockTime = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime);
         case 'scopedConfig':
           result.scopedConfig.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(ScopedConfig),
-                )
-                as ScopedConfig),
+              value,
+              specifiedType: const FullType(ScopedConfig),
+            ) as ScopedConfig),
           );
       }
     }

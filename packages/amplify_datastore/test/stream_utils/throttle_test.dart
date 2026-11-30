@@ -58,24 +58,21 @@ void main() {
       });
     });
 
-    test(
-      'should emit each event from source if time between events exceeds duration',
-      () {
-        fakeAsync((async) {
-          var stream = Stream.periodic(
-            Duration(milliseconds: 10),
-            (int value) => value,
-          ).take(5);
+    test('should emit each event from source if time between events exceeds duration', () {
+      fakeAsync((async) {
+        var stream = Stream.periodic(
+          Duration(milliseconds: 10),
+          (int value) => value,
+        ).take(5);
 
-          var throttledStream = stream.throttleByCountAndTime(
-            duration: Duration(milliseconds: 5),
-          );
+        var throttledStream = stream.throttleByCountAndTime(
+          duration: Duration(milliseconds: 5),
+        );
 
-          expect(throttledStream, emitsInOrder([0, 1, 2, 3, 4]));
-          async.elapse(Duration(milliseconds: 50));
-        });
-      },
-    );
+        expect(throttledStream, emitsInOrder([0, 1, 2, 3, 4]));
+        async.elapse(Duration(milliseconds: 50));
+      });
+    });
 
     test('should throttle by duration if duration is reached before count', () {
       fakeAsync((async) {

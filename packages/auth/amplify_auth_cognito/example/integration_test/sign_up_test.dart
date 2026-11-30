@@ -23,18 +23,16 @@ void main() {
           final username = generateUsername();
           final password = generatePassword();
 
-          final res =
-              await Amplify.Auth.signUp(
-                    username: username,
-                    password: password,
-                    options: SignUpOptions(
-                      userAttributes: {
-                        AuthUserAttributeKey.email: generateEmail(),
-                        AuthUserAttributeKey.phoneNumber: generatePhoneNumber(),
-                      },
-                    ),
-                  )
-                  as CognitoSignUpResult;
+          final res = await Amplify.Auth.signUp(
+            username: username,
+            password: password,
+            options: SignUpOptions(
+              userAttributes: {
+                AuthUserAttributeKey.email: generateEmail(),
+                AuthUserAttributeKey.phoneNumber: generatePhoneNumber(),
+              },
+            ),
+          ) as CognitoSignUpResult;
           expect(
             res.isSignUpComplete,
             isFalse,
@@ -55,28 +53,25 @@ void main() {
           },
         );
 
-        asyncTest(
-          'should throw an InvalidPasswordException for a password that does not '
-          'meet requirements',
-          (_) async {
-            final username = generateUsername();
-            const invalidPassword = '123';
-            final options = SignUpOptions(
-              userAttributes: {
-                AuthUserAttributeKey.email: generateEmail(),
-                AuthUserAttributeKey.phoneNumber: generatePhoneNumber(),
-              },
-            );
-            await expectLater(
-              Amplify.Auth.signUp(
-                username: username,
-                password: invalidPassword,
-                options: options,
-              ),
-              throwsA(isA<InvalidPasswordException>()),
-            );
-          },
-        );
+        asyncTest('should throw an InvalidPasswordException for a password that does not '
+            'meet requirements', (_) async {
+          final username = generateUsername();
+          const invalidPassword = '123';
+          final options = SignUpOptions(
+            userAttributes: {
+              AuthUserAttributeKey.email: generateEmail(),
+              AuthUserAttributeKey.phoneNumber: generatePhoneNumber(),
+            },
+          );
+          await expectLater(
+            Amplify.Auth.signUp(
+              username: username,
+              password: invalidPassword,
+              options: options,
+            ),
+            throwsA(isA<InvalidPasswordException>()),
+          );
+        });
 
         asyncTest('should throw a UsernameExistsException for a username that '
             'already exists', (_) async {

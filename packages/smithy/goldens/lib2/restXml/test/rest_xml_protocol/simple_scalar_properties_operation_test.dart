@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v2.rest_xml_protocol.test.simple_scalar_properties_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -24,8 +24,7 @@ void main() {
         documentation: 'Serializes simple scalar properties',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <stringValue>string</stringValue>\n    <trueBooleanValue>true</trueBooleanValue>\n    <falseBooleanValue>false</falseBooleanValue>\n    <byteValue>1</byteValue>\n    <shortValue>2</shortValue>\n    <integerValue>3</integerValue>\n    <longValue>4</longValue>\n    <floatValue>5.5</floatValue>\n    <DoubleDribble>6.5</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <stringValue>string</stringValue>\n    <trueBooleanValue>true</trueBooleanValue>\n    <falseBooleanValue>false</falseBooleanValue>\n    <byteValue>1</byteValue>\n    <shortValue>2</shortValue>\n    <integerValue>3</integerValue>\n    <longValue>4</longValue>\n    <floatValue>5.5</floatValue>\n    <DoubleDribble>6.5</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'foo': 'Foo',
@@ -70,8 +69,7 @@ void main() {
         documentation: 'Serializes string with escaping',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <stringValue>&lt;string&gt;</stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <stringValue>&lt;string&gt;</stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'foo': 'Foo', 'stringValue': '<string>'},
         vendorParamsShape: null,
@@ -105,8 +103,7 @@ void main() {
         documentation: 'Serializes string containing white space',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <stringValue>  string with white    space  </stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <stringValue>  string with white    space  </stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'foo': 'Foo', 'stringValue': '  string with white    space  '},
         vendorParamsShape: null,
@@ -140,8 +137,7 @@ void main() {
         documentation: 'Serializes string containing exclusively whitespace',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <stringValue>   </stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <stringValue>   </stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'foo': 'Foo', 'stringValue': '   '},
         vendorParamsShape: null,
@@ -175,8 +171,7 @@ void main() {
         documentation: 'Supports handling NaN float values.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <floatValue>NaN</floatValue>\n    <DoubleDribble>NaN</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <floatValue>NaN</floatValue>\n    <DoubleDribble>NaN</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'floatValue': 'NaN', 'doubleValue': 'NaN'},
         vendorParamsShape: null,
@@ -210,8 +205,7 @@ void main() {
         documentation: 'Supports handling Infinity float values.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <floatValue>Infinity</floatValue>\n    <DoubleDribble>Infinity</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <floatValue>Infinity</floatValue>\n    <DoubleDribble>Infinity</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'floatValue': 'Infinity', 'doubleValue': 'Infinity'},
         vendorParamsShape: null,
@@ -245,8 +239,7 @@ void main() {
         documentation: 'Supports handling -Infinity float values.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <floatValue>-Infinity</floatValue>\n    <DoubleDribble>-Infinity</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <floatValue>-Infinity</floatValue>\n    <DoubleDribble>-Infinity</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'floatValue': '-Infinity', 'doubleValue': '-Infinity'},
         vendorParamsShape: null,
@@ -280,8 +273,7 @@ void main() {
         documentation: 'Serializes simple scalar properties',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <stringValue>string</stringValue>\n    <trueBooleanValue>true</trueBooleanValue>\n    <falseBooleanValue>false</falseBooleanValue>\n    <byteValue>1</byteValue>\n    <shortValue>2</shortValue>\n    <integerValue>3</integerValue>\n    <longValue>4</longValue>\n    <floatValue>5.5</floatValue>\n    <DoubleDribble>6.5</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <stringValue>string</stringValue>\n    <trueBooleanValue>true</trueBooleanValue>\n    <falseBooleanValue>false</falseBooleanValue>\n    <byteValue>1</byteValue>\n    <shortValue>2</shortValue>\n    <integerValue>3</integerValue>\n    <longValue>4</longValue>\n    <floatValue>5.5</floatValue>\n    <DoubleDribble>6.5</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'foo': 'Foo',
@@ -317,12 +309,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'SimpleScalarPropertiesComplexEscapes',
-        documentation:
-            'Serializes string with escaping.\n\nThis validates the three escape types: literal, decimal and hexadecimal. It also validates that unescaping properly\nhandles the case where unescaping an & produces a newly formed escape sequence (this should not be re-unescaped).\n\nServers may produce different output, this test is designed different unescapes clients must handle\n',
+        documentation: 'Serializes string with escaping.\n\nThis validates the three escape types: literal, decimal and hexadecimal. It also validates that unescaping properly\nhandles the case where unescaping an & produces a newly formed escape sequence (this should not be re-unescaped).\n\nServers may produce different output, this test is designed different unescapes clients must handle\n',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <stringValue>escaped data: &amp;lt;&#xD;&#10;</stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <stringValue>escaped data: &amp;lt;&#xD;&#10;</stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'foo': 'Foo', 'stringValue': 'escaped data: &lt;\r\n'},
         vendorParamsShape: null,
@@ -350,8 +340,7 @@ void main() {
         documentation: 'Serializes string with escaping',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <stringValue>&lt;string&gt;</stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <stringValue>&lt;string&gt;</stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'foo': 'Foo', 'stringValue': '<string>'},
         vendorParamsShape: null,
@@ -376,12 +365,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'SimpleScalarPropertiesWithXMLPreamble',
-        documentation:
-            'Serializes simple scalar properties with xml preamble, comments and CDATA',
+        documentation: 'Serializes simple scalar properties with xml preamble, comments and CDATA',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<?xml version = "1.0" encoding = "UTF-8"?>\n<SimpleScalarPropertiesInputOutput>\n    <![CDATA[characters representing CDATA]]>\n    <stringValue>string</stringValue>\n    <!--xml comment-->\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<?xml version = "1.0" encoding = "UTF-8"?>\n<SimpleScalarPropertiesInputOutput>\n    <![CDATA[characters representing CDATA]]>\n    <stringValue>string</stringValue>\n    <!--xml comment-->\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'foo': 'Foo', 'stringValue': 'string'},
         vendorParamsShape: null,
@@ -409,8 +396,7 @@ void main() {
         documentation: 'Serializes string containing white space',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<?xml version = "1.0" encoding = "UTF-8"?>\n<SimpleScalarPropertiesInputOutput>\n    <stringValue> string with white    space </stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<?xml version = "1.0" encoding = "UTF-8"?>\n<SimpleScalarPropertiesInputOutput>\n    <stringValue> string with white    space </stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'foo': 'Foo', 'stringValue': ' string with white    space '},
         vendorParamsShape: null,
@@ -438,8 +424,7 @@ void main() {
         documentation: 'Serializes string containing white space',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<?xml version = "1.0" encoding = "UTF-8"?>\n<SimpleScalarPropertiesInputOutput>\n    <stringValue>  </stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<?xml version = "1.0" encoding = "UTF-8"?>\n<SimpleScalarPropertiesInputOutput>\n    <stringValue>  </stringValue>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'foo': 'Foo', 'stringValue': '  '},
         vendorParamsShape: null,
@@ -467,8 +452,7 @@ void main() {
         documentation: 'Supports handling NaN float values.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <floatValue>NaN</floatValue>\n    <DoubleDribble>NaN</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <floatValue>NaN</floatValue>\n    <DoubleDribble>NaN</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'floatValue': 'NaN', 'doubleValue': 'NaN'},
         vendorParamsShape: null,
@@ -496,8 +480,7 @@ void main() {
         documentation: 'Supports handling Infinity float values.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <floatValue>Infinity</floatValue>\n    <DoubleDribble>Infinity</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <floatValue>Infinity</floatValue>\n    <DoubleDribble>Infinity</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'floatValue': 'Infinity', 'doubleValue': 'Infinity'},
         vendorParamsShape: null,
@@ -525,8 +508,7 @@ void main() {
         documentation: 'Supports handling -Infinity float values.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<SimpleScalarPropertiesInputOutput>\n    <floatValue>-Infinity</floatValue>\n    <DoubleDribble>-Infinity</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
+        body: '<SimpleScalarPropertiesInputOutput>\n    <floatValue>-Infinity</floatValue>\n    <DoubleDribble>-Infinity</DoubleDribble>\n</SimpleScalarPropertiesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'floatValue': '-Infinity', 'doubleValue': '-Infinity'},
         vendorParamsShape: null,
@@ -575,75 +557,55 @@ class SimpleScalarPropertiesInputOutputRestXmlSerializer
       }
       switch (key) {
         case 'foo':
-          result.foo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.foo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'stringValue':
-          result.stringValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.stringValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'trueBooleanValue':
-          result.trueBooleanValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.trueBooleanValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'falseBooleanValue':
-          result.falseBooleanValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.falseBooleanValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'byteValue':
-          result.byteValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.byteValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'shortValue':
-          result.shortValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.shortValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'integerValue':
-          result.integerValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.integerValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'longValue':
-          result.longValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i4.Int64),
-                  )
-                  as _i4.Int64);
+          result.longValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i4.Int64),
+          ) as _i4.Int64);
         case 'floatValue':
-          result.floatValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.floatValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'doubleValue':
-          result.doubleValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.doubleValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
       }
     }
 

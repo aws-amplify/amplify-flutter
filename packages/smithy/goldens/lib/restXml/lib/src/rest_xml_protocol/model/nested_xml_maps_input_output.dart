@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v1.rest_xml_protocol.model.nested_xml_maps_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -154,16 +154,15 @@ class NestedXmlMapsInputOutputRestXmlSerializer
     final NestedXmlMapsInputOutput(:flatNestedMap, :nestedMap) = object;
     if (flatNestedMap != null) {
       result$.addAll(
-        const _i1.XmlBuiltMapSerializer(
-          flattenedKey: 'flatNestedMap',
-        ).serialize(
-          serializers,
-          flatNestedMap,
-          specifiedType: const FullType(_i3.BuiltMap, [
-            FullType(String),
-            FullType(_i3.BuiltMap, [FullType(String), FullType(FooEnum)]),
-          ]),
-        ),
+        const _i1.XmlBuiltMapSerializer(flattenedKey: 'flatNestedMap')
+            .serialize(
+              serializers,
+              flatNestedMap,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(_i3.BuiltMap, [FullType(String), FullType(FooEnum)]),
+              ]),
+            ),
       );
     }
     if (nestedMap != null) {

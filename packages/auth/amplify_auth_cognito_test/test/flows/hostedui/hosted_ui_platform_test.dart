@@ -162,8 +162,7 @@ void main() {
 }
 
 final class CancelingHostedUiPlatform extends Fake implements HostedUiPlatform {
-  CancelingHostedUiPlatform({required Future<void> Function() cancelSignIn})
-    : _cancelSignIn = cancelSignIn;
+  CancelingHostedUiPlatform({required this._cancelSignIn});
 
   final Future<void> Function() _cancelSignIn;
 

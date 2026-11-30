@@ -4,13 +4,14 @@ description: Demonstrates how to use the amplify_secure_storage plugin and house
 publish_to: "none"
 
 environment:
-  sdk: ^3.11.0
-  flutter: ">=3.41.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   amplify_secure_storage: ">=0.3.0 <0.4.0"
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
 
 dev_dependencies:
   amplify_lints:

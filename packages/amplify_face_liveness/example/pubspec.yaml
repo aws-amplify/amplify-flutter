@@ -3,8 +3,8 @@ description: Demonstrates how to use the amplify_face_liveness plugin.
 publish_to: none
 
 environment:
-  sdk: ^3.11.0
-  flutter: ">=3.41.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   amplify_api: any
@@ -16,6 +16,7 @@ dependencies:
   amplify_foundation_dart: any
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
 
 dev_dependencies:
   amplify_lints: ">=3.1.6 <3.2.0"

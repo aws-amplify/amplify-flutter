@@ -54,9 +54,8 @@ class DriftQueuedItemStore extends _$DriftQueuedItemStore
 
   @override
   Future<void> addItem(String value) async {
-    await into(
-      driftQueuedItems,
-    ).insert(DriftQueuedItemsCompanion(value: Value(value)));
+    await into(driftQueuedItems)
+        .insert(DriftQueuedItemsCompanion(value: Value(value)));
   }
 
   @override

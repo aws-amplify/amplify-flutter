@@ -20,8 +20,7 @@ ArgParser _$populateCodegenConfigParser(ArgParser parser) => parser
   ..addOption(
     'output',
     abbr: 'o',
-    help:
-        'The directory to store generated files. Defaults to the current directory.',
+    help: 'The directory to store generated files. Defaults to the current directory.',
     defaultsTo: '.',
   )
   ..addOption('input-file', abbr: 'f', help: 'The input model JSON file.')

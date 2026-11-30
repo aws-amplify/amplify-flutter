@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_validation_protocol.test.recursive_structures_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -27,8 +27,7 @@ void main() {
         documentation: 'Validation should work with recursive structures.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{ "union" : {\n    "union" : {\n        "union" : { "string" : "abc" }\n    }\n  }\n}',
+        body: '{ "union" : {\n    "union" : {\n        "union" : { "string" : "abc" }\n    }\n  }\n}',
         bodyMediaType: 'application/json',
         params: {
           'union': {
@@ -87,12 +86,10 @@ class RecursiveStructuresInputRestJson1Serializer
       }
       switch (key) {
         case 'union':
-          result.union =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(RecursiveUnionOne),
-                  )
-                  as RecursiveUnionOne);
+          result.union = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(RecursiveUnionOne),
+          ) as RecursiveUnionOne);
       }
     }
 
@@ -138,21 +135,18 @@ class ValidationExceptionRestJson1Serializer
       }
       switch (key) {
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'fieldList':
           result.fieldList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(ValidationExceptionField),
-                  ]),
-                )
-                as _i4.BuiltList<ValidationExceptionField>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(ValidationExceptionField),
+              ]),
+            ) as _i4.BuiltList<ValidationExceptionField>),
           );
       }
     }
@@ -200,19 +194,15 @@ class ValidationExceptionFieldRestJson1Serializer
       }
       switch (key) {
         case 'path':
-          result.path =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.path = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

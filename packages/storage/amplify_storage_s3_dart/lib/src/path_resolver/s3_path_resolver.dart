@@ -12,9 +12,7 @@ import 'package:meta/meta.dart';
 @internal
 class S3PathResolver {
   /// {@macro amplify_storage_s3_dart.path_resolver}
-  const S3PathResolver({
-    required TokenIdentityAmplifyAuthProvider identityProvider,
-  }) : _identityProvider = identityProvider;
+  const S3PathResolver({required this._identityProvider});
 
   final TokenIdentityAmplifyAuthProvider _identityProvider;
 

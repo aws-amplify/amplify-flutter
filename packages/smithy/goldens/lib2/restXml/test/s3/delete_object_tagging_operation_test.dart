@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v2.s3.test.delete_object_tagging_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -42,13 +42,11 @@ void main() {
           .build();
 
   _i2.test('S3EscapeObjectKeyInUriLabel (request)', () async {
-    final config =
-        (vendorSerializers.deserialize({
-              'scopedConfig': {
-                'client': {'region': 'us-west-2'},
-              },
-            }, specifiedType: const FullType(AwsConfig))
-            as AwsConfig);
+    final config = (vendorSerializers.deserialize({
+      'scopedConfig': {
+        'client': {'region': 'us-west-2'},
+      },
+    }, specifiedType: const FullType(AwsConfig)) as AwsConfig);
     final s3ClientConfig = _i3.S3ClientConfig(
       useAcceleration:
           config.scopedConfig?.operation?.s3?.useAccelerateEndpoint ??
@@ -78,8 +76,7 @@ void main() {
       ),
       testCase: const _i1.HttpRequestTestCase(
         id: 'S3EscapeObjectKeyInUriLabel',
-        documentation:
-            '    S3 clients should escape special characters in Object Keys\n    when the Object Key is used as a URI label binding.\n',
+        documentation: '    S3 clients should escape special characters in Object Keys\n    when the Object Key is used as a URI label binding.\n',
         protocol: _i5.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
         body: '',
@@ -111,13 +108,11 @@ void main() {
     );
   });
   _i2.test('S3EscapePathObjectKeyInUriLabel (request)', () async {
-    final config =
-        (vendorSerializers.deserialize({
-              'scopedConfig': {
-                'client': {'region': 'us-west-2'},
-              },
-            }, specifiedType: const FullType(AwsConfig))
-            as AwsConfig);
+    final config = (vendorSerializers.deserialize({
+      'scopedConfig': {
+        'client': {'region': 'us-west-2'},
+      },
+    }, specifiedType: const FullType(AwsConfig)) as AwsConfig);
     final s3ClientConfig = _i3.S3ClientConfig(
       useAcceleration:
           config.scopedConfig?.operation?.s3?.useAccelerateEndpoint ??
@@ -147,8 +142,7 @@ void main() {
       ),
       testCase: const _i1.HttpRequestTestCase(
         id: 'S3EscapePathObjectKeyInUriLabel',
-        documentation:
-            '    S3 clients should preserve an Object Key representing a path\n    when the Object Key is used as a URI label binding, but still\n    escape special characters.\n',
+        documentation: '    S3 clients should preserve an Object Key representing a path\n    when the Object Key is used as a URI label binding, but still\n    escape special characters.\n',
         protocol: _i5.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
         body: '',
@@ -211,33 +205,25 @@ class DeleteObjectTaggingRequestRestXmlSerializer
       }
       switch (key) {
         case 'Bucket':
-          result.bucket =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.bucket = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Key':
-          result.key =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.key = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'VersionId':
-          result.versionId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.versionId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'ExpectedBucketOwner':
-          result.expectedBucketOwner =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.expectedBucketOwner = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -284,12 +270,10 @@ class DeleteObjectTaggingOutputRestXmlSerializer
       }
       switch (key) {
         case 'VersionId':
-          result.versionId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.versionId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -334,19 +318,16 @@ class AwsConfigSerializer extends _i5.StructuredSmithySerializer<AwsConfig> {
       }
       switch (key) {
         case 'clockTime':
-          result.clockTime =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DateTime),
-                  )
-                  as DateTime);
+          result.clockTime = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime);
         case 'scopedConfig':
           result.scopedConfig.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(ScopedConfig),
-                )
-                as ScopedConfig),
+              value,
+              specifiedType: const FullType(ScopedConfig),
+            ) as ScopedConfig),
           );
       }
     }
@@ -395,48 +376,43 @@ class ScopedConfigSerializer
         case 'environment':
           result.environment.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EnvironmentConfig),
-                )
-                as EnvironmentConfig),
+              value,
+              specifiedType: const FullType(EnvironmentConfig),
+            ) as EnvironmentConfig),
           );
         case 'configFile':
           result.configFile.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltMap, [
-                    FullType(String),
-                    FullType(FileConfigSettings),
-                  ]),
-                )
-                as _i6.BuiltMap<String, FileConfigSettings>),
+              value,
+              specifiedType: const FullType(_i6.BuiltMap, [
+                FullType(String),
+                FullType(FileConfigSettings),
+              ]),
+            ) as _i6.BuiltMap<String, FileConfigSettings>),
           );
         case 'credentialsFile':
           result.credentialsFile.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltMap, [
-                    FullType(String),
-                    FullType(FileConfigSettings),
-                  ]),
-                )
-                as _i6.BuiltMap<String, FileConfigSettings>),
+              value,
+              specifiedType: const FullType(_i6.BuiltMap, [
+                FullType(String),
+                FullType(FileConfigSettings),
+              ]),
+            ) as _i6.BuiltMap<String, FileConfigSettings>),
           );
         case 'client':
           result.client.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(ClientConfig),
-                )
-                as ClientConfig),
+              value,
+              specifiedType: const FullType(ClientConfig),
+            ) as ClientConfig),
           );
         case 'operation':
           result.operation.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(OperationConfig),
-                )
-                as OperationConfig),
+              value,
+              specifiedType: const FullType(OperationConfig),
+            ) as OperationConfig),
           );
       }
     }
@@ -483,47 +459,35 @@ class EnvironmentConfigSerializer
       }
       switch (key) {
         case 'AWS_ACCESS_KEY_ID':
-          result.awsAccessKeyId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsAccessKeyId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'AWS_SECRET_ACCESS_KEY':
-          result.awsSecretAccessKey =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSecretAccessKey = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'AWS_DEFAULT_REGION':
-          result.awsDefaultRegion =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsDefaultRegion = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'AWS_RETRY_MODE':
-          result.awsRetryMode =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(RetryMode),
-                  )
-                  as RetryMode);
+          result.awsRetryMode = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(RetryMode),
+          ) as RetryMode);
         case 'AWS_SESSION_TOKEN':
-          result.awsSessionToken =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSessionToken = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'AWS_PROFILE':
-          result.awsProfile =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsProfile = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -569,55 +533,42 @@ class FileConfigSettingsSerializer
       }
       switch (key) {
         case 'aws_access_key_id':
-          result.awsAccessKeyId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsAccessKeyId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'aws_secret_access_key':
-          result.awsSecretAccessKey =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSecretAccessKey = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'aws_session_token':
-          result.awsSessionToken =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSessionToken = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'region':
-          result.region =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.region = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 's3':
           result.s3.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(S3Config),
-                )
-                as S3Config),
+              value,
+              specifiedType: const FullType(S3Config),
+            ) as S3Config),
           );
         case 'retry_mode':
-          result.retryMode =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(RetryMode),
-                  )
-                  as RetryMode);
+          result.retryMode = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(RetryMode),
+          ) as RetryMode);
         case 'max_attempts':
-          result.maxAttempts =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.maxAttempts = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 
@@ -662,26 +613,20 @@ class S3ConfigSerializer extends _i5.StructuredSmithySerializer<S3Config> {
       }
       switch (key) {
         case 'addressing_style':
-          result.addressingStyle =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(S3AddressingStyle),
-                  )
-                  as S3AddressingStyle);
+          result.addressingStyle = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(S3AddressingStyle),
+          ) as S3AddressingStyle);
         case 'use_accelerate_endpoint':
-          result.useAccelerateEndpoint =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.useAccelerateEndpoint = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'use_dualstack_endpoint':
-          result.useDualstackEndpoint =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.useDualstackEndpoint = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
       }
     }
 
@@ -727,56 +672,44 @@ class ClientConfigSerializer
       }
       switch (key) {
         case 'aws_access_key_id':
-          result.awsAccessKeyId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsAccessKeyId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'aws_secret_access_key':
-          result.awsSecretAccessKey =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSecretAccessKey = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'aws_session_token':
-          result.awsSessionToken =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSessionToken = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'region':
-          result.region =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.region = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 's3':
           result.s3.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(S3Config),
-                )
-                as S3Config),
+              value,
+              specifiedType: const FullType(S3Config),
+            ) as S3Config),
           );
         case 'retry_config':
           result.retryConfig.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(RetryConfig),
-                )
-                as RetryConfig),
+              value,
+              specifiedType: const FullType(RetryConfig),
+            ) as RetryConfig),
           );
         case 'aws_profile':
-          result.awsProfile =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsProfile = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -822,19 +755,15 @@ class RetryConfigSerializer
       }
       switch (key) {
         case 'mode':
-          result.mode =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(RetryMode),
-                  )
-                  as RetryMode);
+          result.mode = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(RetryMode),
+          ) as RetryMode);
         case 'max_attempts':
-          result.maxAttempts =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.maxAttempts = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 
@@ -882,10 +811,9 @@ class OperationConfigSerializer
         case 's3':
           result.s3.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(S3Config),
-                )
-                as S3Config),
+              value,
+              specifiedType: const FullType(S3Config),
+            ) as S3Config),
           );
       }
     }

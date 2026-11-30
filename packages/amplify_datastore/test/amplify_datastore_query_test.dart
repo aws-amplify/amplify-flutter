@@ -95,26 +95,22 @@ void main() {
     expect(posts.length, 0);
   });
 
-  test(
-    'method channel is called with empty query parameters and correct model name',
-    () async {
-      binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        dataStoreChannel,
-        (MethodCall methodCall) async {
-          if (methodCall.method == "query") {
-            expect(
-              methodCall.arguments,
-              await getJsonFromFile('query_api/request/only_model_name.json'),
-            );
-            return [];
-          }
-          return null;
-        },
-      );
-      List<Post> posts = await dataStore.query(Post.classType);
-      expect(posts.length, 0);
-    },
-  );
+  test('method channel is called with empty query parameters and correct model name', () async {
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(dataStoreChannel, (
+      MethodCall methodCall,
+    ) async {
+      if (methodCall.method == "query") {
+        expect(
+          methodCall.arguments,
+          await getJsonFromFile('query_api/request/only_model_name.json'),
+        );
+        return [];
+      }
+      return null;
+    });
+    List<Post> posts = await dataStore.query(Post.classType);
+    expect(posts.length, 0);
+  });
 
   test(
     'method channel is called with all query parameters and model name',

@@ -30,7 +30,7 @@ class AuthenticatedState extends AuthState with AWSDebuggable {
 @immutable
 class UnauthenticatedState extends AuthState
     with AWSEquatable<UnauthenticatedState>, AWSDebuggable {
-  const UnauthenticatedState({required AuthenticatorStep step}) : _step = step;
+  const UnauthenticatedState({required this._step});
   final AuthenticatorStep _step;
 
   AuthenticatorStep get step => _step;

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_1_v1.json_protocol.model.put_and_get_inline_documents_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -99,12 +99,10 @@ class PutAndGetInlineDocumentsInputOutputAwsJson11Serializer
       }
       switch (key) {
         case 'inlineDocument':
-          result.inlineDocument =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i3.JsonObject),
-                  )
-                  as _i3.JsonObject);
+          result.inlineDocument = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i3.JsonObject),
+          ) as _i3.JsonObject);
       }
     }
 

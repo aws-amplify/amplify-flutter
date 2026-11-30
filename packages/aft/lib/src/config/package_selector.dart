@@ -148,9 +148,8 @@ abstract class PackageSelector with AWSSerializable<Object?> {
 }
 
 class _PackageSelector extends PackageSelector {
-  _PackageSelector({PackageSelector? include, PackageSelector? exclude})
+  _PackageSelector({PackageSelector? include, this._exclude})
     : _include = include ?? const PackageSelector.all(),
-      _exclude = exclude,
       super._();
 
   final PackageSelector _include;

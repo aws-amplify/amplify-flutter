@@ -84,8 +84,7 @@ void main() {
         await signInWithTotp();
 
         await check(
-          because:
-              'Interestingly, Cognito does not throw and allows it to be disabled.',
+          because: 'Interestingly, Cognito does not throw and allows it to be disabled.',
           cognitoPlugin.updateMfaPreference(totp: MfaPreference.disabled),
         ).completes();
       });

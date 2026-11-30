@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_query_v2.query_protocol.test.xml_int_enums_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -25,8 +25,7 @@ void main() {
         documentation: 'Serializes simple scalar properties',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            '<XmlIntEnumsResponse xmlns="https://example.com/">\n    <XmlIntEnumsResult>\n        <intEnum1>1</intEnum1>\n        <intEnum2>2</intEnum2>\n        <intEnum3>3</intEnum3>\n        <intEnumList>\n            <member>1</member>\n            <member>2</member>\n        </intEnumList>\n        <intEnumSet>\n            <member>1</member>\n            <member>2</member>\n        </intEnumSet>\n        <intEnumMap>\n            <entry>\n                <key>a</key>\n                <value>1</value>\n            </entry>\n            <entry>\n                <key>b</key>\n                <value>2</value>\n            </entry>\n        </intEnumMap>\n    </XmlIntEnumsResult>\n</XmlIntEnumsResponse>\n',
+        body: '<XmlIntEnumsResponse xmlns="https://example.com/">\n    <XmlIntEnumsResult>\n        <intEnum1>1</intEnum1>\n        <intEnum2>2</intEnum2>\n        <intEnum3>3</intEnum3>\n        <intEnumList>\n            <member>1</member>\n            <member>2</member>\n        </intEnumList>\n        <intEnumSet>\n            <member>1</member>\n            <member>2</member>\n        </intEnumSet>\n        <intEnumMap>\n            <entry>\n                <key>a</key>\n                <value>1</value>\n            </entry>\n            <entry>\n                <key>b</key>\n                <value>2</value>\n            </entry>\n        </intEnumMap>\n    </XmlIntEnumsResult>\n</XmlIntEnumsResponse>\n',
         bodyMediaType: 'application/xml',
         params: {
           'intEnum1': 1,
@@ -79,56 +78,47 @@ class XmlIntEnumsOutputAwsQuerySerializer
       }
       switch (key) {
         case 'intEnum1':
-          result.intEnum1 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum1 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnum2':
-          result.intEnum2 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum2 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnum3':
-          result.intEnum3 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum3 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnumList':
           result.intEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i4.BuiltList<IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i4.BuiltList<IntegerEnum>),
           );
         case 'intEnumSet':
           result.intEnumSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltSet, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i4.BuiltSet<IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltSet, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i4.BuiltSet<IntegerEnum>),
           );
         case 'intEnumMap':
           result.intEnumMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i4.BuiltMap<String, IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType(IntegerEnum),
+              ]),
+            ) as _i4.BuiltMap<String, IntegerEnum>),
           );
       }
     }

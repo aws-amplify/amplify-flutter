@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v1.s3.model.list_objects_v2_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -146,89 +146,67 @@ class ListObjectsV2OutputRestXmlSerializer
         case 'CommonPrefixes':
           result.commonPrefixes.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(CommonPrefix),
-                )
-                as CommonPrefix),
+              value,
+              specifiedType: const FullType(CommonPrefix),
+            ) as CommonPrefix),
           );
         case 'Contents':
           result.contents.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(S3Object),
-                )
-                as S3Object),
+              value,
+              specifiedType: const FullType(S3Object),
+            ) as S3Object),
           );
         case 'ContinuationToken':
-          result.continuationToken =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.continuationToken = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Delimiter':
-          result.delimiter =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.delimiter = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'EncodingType':
-          result.encodingType =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(EncodingType),
-                  )
-                  as EncodingType);
+          result.encodingType = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(EncodingType),
+          ) as EncodingType);
         case 'IsTruncated':
-          result.isTruncated =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.isTruncated = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'KeyCount':
-          result.keyCount =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.keyCount = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'MaxKeys':
-          result.maxKeys =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.maxKeys = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'Name':
-          result.name =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.name = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'NextContinuationToken':
-          result.nextContinuationToken =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.nextContinuationToken = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Prefix':
-          result.prefix =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.prefix = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'StartAfter':
-          result.startAfter =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.startAfter = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -263,15 +241,14 @@ class ListObjectsV2OutputRestXmlSerializer
     ) = object;
     if (commonPrefixes != null) {
       result$.addAll(
-        const _i3.XmlBuiltListSerializer(
-          memberName: 'CommonPrefixes',
-        ).serialize(
-          serializers,
-          commonPrefixes,
-          specifiedType: const FullType(_i2.BuiltList, [
-            FullType(CommonPrefix),
-          ]),
-        ),
+        const _i3.XmlBuiltListSerializer(memberName: 'CommonPrefixes')
+            .serialize(
+              serializers,
+              commonPrefixes,
+              specifiedType: const FullType(_i2.BuiltList, [
+                FullType(CommonPrefix),
+              ]),
+            ),
       );
     }
     if (contents != null) {

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_query_v1.query_protocol.model.nested_struct_with_map; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -83,16 +83,15 @@ class NestedStructWithMapAwsQuerySerializer
       switch (key) {
         case 'MapArg':
           result.mapArg.replace(
-            const _i3.XmlBuiltMapSerializer(
-              indexer: _i3.XmlIndexer.awsQueryMap,
-            ).deserialize(
-              serializers,
-              value is String ? const [] : (value as Iterable<Object?>),
-              specifiedType: const FullType(_i2.BuiltMap, [
-                FullType(String),
-                FullType(String),
-              ]),
-            ),
+            const _i3.XmlBuiltMapSerializer(indexer: _i3.XmlIndexer.awsQueryMap)
+                .deserialize(
+                  serializers,
+                  value is String ? const [] : (value as Iterable<Object?>),
+                  specifiedType: const FullType(_i2.BuiltMap, [
+                    FullType(String),
+                    FullType(String),
+                  ]),
+                ),
           );
       }
     }
@@ -117,16 +116,15 @@ class NestedStructWithMapAwsQuerySerializer
       result$
         ..add(const _i3.XmlElementName('MapArg'))
         ..add(
-          const _i3.XmlBuiltMapSerializer(
-            indexer: _i3.XmlIndexer.awsQueryMap,
-          ).serialize(
-            serializers,
-            mapArg,
-            specifiedType: const FullType(_i2.BuiltMap, [
-              FullType(String),
-              FullType(String),
-            ]),
-          ),
+          const _i3.XmlBuiltMapSerializer(indexer: _i3.XmlIndexer.awsQueryMap)
+              .serialize(
+                serializers,
+                mapArg,
+                specifiedType: const FullType(_i2.BuiltMap, [
+                  FullType(String),
+                  FullType(String),
+                ]),
+              ),
         );
     }
     return result$;

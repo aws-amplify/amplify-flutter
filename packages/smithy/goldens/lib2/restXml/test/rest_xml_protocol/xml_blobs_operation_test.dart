@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v2.rest_xml_protocol.test.xml_blobs_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -25,8 +25,7 @@ void main() {
         documentation: 'Blobs are base64 encoded',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlBlobsInputOutput>\n    <data>dmFsdWU=</data>\n</XmlBlobsInputOutput>\n',
+        body: '<XmlBlobsInputOutput>\n    <data>dmFsdWU=</data>\n</XmlBlobsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'data': 'value'},
         vendorParamsShape: null,
@@ -58,8 +57,7 @@ void main() {
         documentation: 'Blobs are base64 encoded',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlBlobsInputOutput>\n    <data>dmFsdWU=</data>\n</XmlBlobsInputOutput>\n',
+        body: '<XmlBlobsInputOutput>\n    <data>dmFsdWU=</data>\n</XmlBlobsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'data': 'value'},
         vendorParamsShape: null,
@@ -105,12 +103,10 @@ class XmlBlobsInputOutputRestXmlSerializer
       }
       switch (key) {
         case 'data':
-          result.data =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i4.Uint8List),
-                  )
-                  as _i4.Uint8List);
+          result.data = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i4.Uint8List),
+          ) as _i4.Uint8List);
       }
     }
 

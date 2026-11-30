@@ -10,7 +10,7 @@ import 'package:amplify_authenticator/src/utils/list.dart';
 import 'package:amplify_authenticator/src/widgets/component.dart';
 import 'package:amplify_authenticator/src/widgets/progress.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template amplify_authenticator.authenticator_button}
 /// Base class for Authenticator button components.
@@ -387,9 +387,8 @@ class LostCodeButton extends StatelessAuthenticatorComponent {
           Expanded(
             child: Text(
               buttonResolver.lostCode(context),
-              style: Theme.of(
-                context,
-              ).textTheme.labelLarge?.copyWith(fontSize: fontSize),
+              style: Theme.of(context).textTheme.labelLarge
+                  ?.copyWith(fontSize: fontSize),
             ),
           ),
           TextButton(

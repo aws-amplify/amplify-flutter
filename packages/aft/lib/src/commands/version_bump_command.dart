@@ -141,9 +141,9 @@ class VersionBumpCommand extends AmplifyCommand
           ..add(component.name);
       }
     }
-    final changelog = LineSplitter.split(
-      render(mergedChangelog),
-    ).skip(2).join('\n');
+    final changelog = LineSplitter.split(render(mergedChangelog))
+        .skip(2)
+        .join('\n');
     final commitMsg =
         '''
 chore(version): Bump version

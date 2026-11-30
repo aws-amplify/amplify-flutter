@@ -11,38 +11,41 @@ import 'models/belongs_to/ModelProvider.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  group('BelongsTo (child refers to parent with explicit connection field)', () {
-    // schema
-    // type BelongsToParent @model {
-    //   id: ID!
-    //   name: String
-    //   explicitChild: BelongsToChildExplicit @hasOne
-    // }
-    // type BelongsToChildExplicit @model {
-    //   id: ID!
-    //   name: String
-    //   belongsToParentID: ID
-    //   belongsToParent: BelongsToParent @belongsTo(fields: ["belongsToParentID"])
-    // }
-    final enableCloudSync = shouldEnableCloudSync();
-    var rootModels = [BelongsToParent(name: 'belongs to parent')];
-    var associatedModels = [
-      BelongsToChildExplicit(
-        name: 'belongs to child (explicit)',
-        belongsToParent: rootModels.first,
-      ),
-    ];
+  group(
+    'BelongsTo (child refers to parent with explicit connection field)',
+    () {
+      // schema
+      // type BelongsToParent @model {
+      //   id: ID!
+      //   name: String
+      //   explicitChild: BelongsToChildExplicit @hasOne
+      // }
+      // type BelongsToChildExplicit @model {
+      //   id: ID!
+      //   name: String
+      //   belongsToParentID: ID
+      //   belongsToParent: BelongsToParent @belongsTo(fields: ["belongsToParentID"])
+      // }
+      final enableCloudSync = shouldEnableCloudSync();
+      var rootModels = [BelongsToParent(name: 'belongs to parent')];
+      var associatedModels = [
+        BelongsToChildExplicit(
+          name: 'belongs to child (explicit)',
+          belongsToParent: rootModels.first,
+        ),
+      ];
 
-    testRootAndAssociatedModelsRelationship(
-      modelProvider: ModelProvider.instance,
-      rootModelType: BelongsToParent.classType,
-      rootModels: rootModels,
-      rootModelQueryIdentifier: BelongsToParent.MODEL_IDENTIFIER,
-      associatedModelType: BelongsToChildExplicit.classType,
-      associatedModels: associatedModels,
-      associatedModelQueryIdentifier: BelongsToChildExplicit.MODEL_IDENTIFIER,
-      supportCascadeDelete: true,
-      enableCloudSync: enableCloudSync,
-    );
-  });
+      testRootAndAssociatedModelsRelationship(
+        modelProvider: ModelProvider.instance,
+        rootModelType: BelongsToParent.classType,
+        rootModels: rootModels,
+        rootModelQueryIdentifier: BelongsToParent.MODEL_IDENTIFIER,
+        associatedModelType: BelongsToChildExplicit.classType,
+        associatedModels: associatedModels,
+        associatedModelQueryIdentifier: BelongsToChildExplicit.MODEL_IDENTIFIER,
+        supportCascadeDelete: true,
+        enableCloudSync: enableCloudSync,
+      );
+    },
+  );
 }

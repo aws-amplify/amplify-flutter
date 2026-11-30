@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_1_v2.json_protocol.model.null_operation_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -106,32 +106,28 @@ class NullOperationInputOutputAwsJson11Serializer
       }
       switch (key) {
         case 'string':
-          result.string =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.string = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'sparseStringList':
           result.sparseStringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType.nullable(String),
-                  ]),
-                )
-                as _i3.BuiltList<String?>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType.nullable(String),
+              ]),
+            ) as _i3.BuiltList<String?>),
           );
         case 'sparseStringMap':
           result.sparseStringMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType.nullable(String),
-                  ]),
-                )
-                as _i3.BuiltMap<String, String?>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType.nullable(String),
+              ]),
+            ) as _i3.BuiltMap<String, String?>),
           );
       }
     }

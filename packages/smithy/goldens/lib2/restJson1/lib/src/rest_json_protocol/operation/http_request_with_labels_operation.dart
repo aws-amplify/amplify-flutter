@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v2.rest_json_protocol.operation.http_request_with_labels_operation; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -74,13 +74,11 @@ class HttpRequestWithLabelsOperation
   final List<_i1.HttpResponseInterceptor> _responseInterceptors;
 
   @override
-  _i1.HttpRequest buildRequest(
-    HttpRequestWithLabelsInput input,
-  ) => _i1.HttpRequest((b) {
-    b.method = 'GET';
-    b.path =
-        r'/HttpRequestWithLabels/{string}/{short}/{integer}/{long}/{float}/{double}/{boolean}/{timestamp}';
-  });
+  _i1.HttpRequest buildRequest(HttpRequestWithLabelsInput input) =>
+      _i1.HttpRequest((b) {
+        b.method = 'GET';
+        b.path = r'/HttpRequestWithLabels/{string}/{short}/{integer}/{long}/{float}/{double}/{boolean}/{timestamp}';
+      });
 
   @override
   int successCode([_i1.Unit? output]) => 200;

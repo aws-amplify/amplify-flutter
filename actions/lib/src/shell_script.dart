@@ -100,9 +100,9 @@ class RunningScript {
 
     // Kill all child processes of the bash wrapper before killing the wrapper
     // itself.  Ignore errors – the children may have already exited.
-    ShellScript(
-      'pkill -KILL -P ${process.pid} 2>/dev/null || true',
-    ).run().ignore();
+    ShellScript('pkill -KILL -P ${process.pid} 2>/dev/null || true')
+        .run()
+        .ignore();
 
     process.kill(ProcessSignal.sigkill);
 

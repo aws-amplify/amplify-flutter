@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v1.rest_xml_protocol.model.xml_union_shape; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -308,10 +308,9 @@ class XmlUnionShapeRestXmlSerializer
       case 'longValue':
         return XmlUnionShapeLongValue$(
           (serializers.deserialize(
-                value,
-                specifiedType: const FullType(_i2.Int64),
-              )
-              as _i2.Int64),
+            value,
+            specifiedType: const FullType(_i2.Int64),
+          ) as _i2.Int64),
         );
       case 'floatValue':
         return XmlUnionShapeFloatValue$(
@@ -326,18 +325,16 @@ class XmlUnionShapeRestXmlSerializer
       case 'unionValue':
         return XmlUnionShapeUnionValue$(
           (serializers.deserialize(
-                value,
-                specifiedType: const FullType(XmlUnionShape),
-              )
-              as XmlUnionShape),
+            value,
+            specifiedType: const FullType(XmlUnionShape),
+          ) as XmlUnionShape),
         );
       case 'structValue':
         return XmlUnionShapeStructValue$(
           (serializers.deserialize(
-                value,
-                specifiedType: const FullType(XmlNestedUnionStruct),
-              )
-              as XmlNestedUnionStruct),
+            value,
+            specifiedType: const FullType(XmlNestedUnionStruct),
+          ) as XmlNestedUnionStruct),
         );
     }
     return XmlUnionShape.sdkUnknown(key, value);

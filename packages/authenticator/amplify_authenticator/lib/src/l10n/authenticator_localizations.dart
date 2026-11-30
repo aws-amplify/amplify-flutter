@@ -13,8 +13,12 @@ import 'package:amplify_authenticator/src/l10n/generated/message_localizations.d
 import 'package:amplify_authenticator/src/l10n/generated/message_localizations_en.dart';
 import 'package:amplify_authenticator/src/l10n/generated/title_localizations.dart';
 import 'package:amplify_authenticator/src/l10n/generated/title_localizations_en.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
 /// Reference class for all Authenticator localizations.
 abstract class AuthenticatorLocalizations {

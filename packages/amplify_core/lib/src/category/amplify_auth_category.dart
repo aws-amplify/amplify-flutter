@@ -43,13 +43,10 @@ class AuthCategory extends AmplifyCategory<AuthPluginInterface> {
   /// ```
   Plugin getPlugin<Plugin extends AuthPluginInterface>(
     AuthPluginKey<Plugin> pluginKey,
-  ) =>
-      plugins.singleWhere(
-            (p) => p is Plugin,
-            orElse: () =>
-                throw PluginError('No plugin registered for $pluginKey'),
-          )
-          as Plugin;
+  ) => plugins.singleWhere(
+    (p) => p is Plugin,
+    orElse: () => throw PluginError('No plugin registered for $pluginKey'),
+  ) as Plugin;
 
   /// {@template amplify_core.amplify_auth_category.sign_up}
   /// Create a new user with the given [username] and [password].

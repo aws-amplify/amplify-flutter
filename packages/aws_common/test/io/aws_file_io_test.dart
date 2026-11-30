@@ -106,17 +106,14 @@ void main() {
     });
 
     group('openRead() API', () {
-      test(
-        'throws exception when the AWSFile is initiated with fromStream constructor',
-        () {
-          final testFile = AWSFile.fromStream(
-            Stream.value(testBytes),
-            size: testBytes.length,
-          );
+      test('throws exception when the AWSFile is initiated with fromStream constructor', () {
+        final testFile = AWSFile.fromStream(
+          Stream.value(testBytes),
+          size: testBytes.length,
+        );
 
-          expect(testFile.openRead, throwsA(isA<InvalidFileException>()));
-        },
-      );
+        expect(testFile.openRead, throwsA(isA<InvalidFileException>()));
+      });
 
       test('returns streams over the underlying file', () async {
         final bytesBuffer = BytesBuilder();

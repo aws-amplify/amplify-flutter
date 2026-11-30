@@ -39,26 +39,19 @@ const _userAgentComponent =
 /// {@endtemplate}
 class AmplifyFirehoseClient {
   AmplifyFirehoseClient._({
-    required String region,
-    required AmplifyFirehoseClientOptions options,
-    required RecordClient recordClient,
-    required sdk.FirehoseClient firehoseClient,
-    AutoFlushScheduler? scheduler,
-  }) : _region = region,
-       _options = options,
-       _recordClient = recordClient,
-       _firehoseClient = firehoseClient,
-       _scheduler = scheduler,
-       _logger = AmplifyLogging.logger('AmplifyFirehoseClient');
+    required this._region,
+    required this._options,
+    required this._recordClient,
+    required sdk.FirehoseClient this._firehoseClient,
+    this._scheduler,
+  }) : _logger = AmplifyLogging.logger('AmplifyFirehoseClient');
 
   /// Creates a client with a pre-configured [RecordClient] (for testing).
   AmplifyFirehoseClient.withRecordClient({
-    required RecordClient recordClient,
-    String region = 'us-east-1',
+    required this._recordClient,
+    this._region = 'us-east-1',
     AmplifyFirehoseClientOptions? options,
-  }) : _region = region,
-       _options = options ?? const AmplifyFirehoseClientOptions(),
-       _recordClient = recordClient,
+  }) : _options = options ?? const AmplifyFirehoseClientOptions(),
        _firehoseClient = null,
        _scheduler = null,
        _logger = AmplifyLogging.logger('AmplifyFirehoseClient');

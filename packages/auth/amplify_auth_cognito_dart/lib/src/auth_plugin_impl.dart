@@ -63,10 +63,9 @@ class AmplifyAuthCognitoDart extends AuthPluginInterface
   /// {@macro amplify_auth_cognito_dart.amplify_auth_cognito_dart}
   AmplifyAuthCognitoDart({
     SecureStorageFactory? secureStorageFactory,
-    @protected HostedUiPlatformFactory? hostedUiPlatformFactory,
+    @protected this._hostedUiPlatformFactory,
   }) : _secureStorageFactory =
-           secureStorageFactory ?? AmplifySecureStorageWorker.factoryFrom(),
-       _hostedUiPlatformFactory = hostedUiPlatformFactory;
+           secureStorageFactory ?? AmplifySecureStorageWorker.factoryFrom();
 
   /// A plugin key which can be used with `Amplify.Auth.getPlugin` to retrieve
   /// a Cognito-specific Auth category interface.
@@ -226,8 +225,7 @@ class AmplifyAuthCognitoDart extends AuthPluginInterface
         ConfigurationStateType.notConfigured) {
       throw const AmplifyAlreadyConfiguredException(
         'Amplify has already been configured and re-configuration is not supported.',
-        recoverySuggestion:
-            'Check if Amplify is already configured using Amplify.isConfigured.',
+        recoverySuggestion: 'Check if Amplify is already configured using Amplify.isConfigured.',
       );
     }
 

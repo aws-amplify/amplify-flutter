@@ -237,13 +237,9 @@ void main() {
         Future<Map<String, Object?>> getCustomAttributes({
           bool forceRefresh = false,
         }) async {
-          final session =
-              await Amplify.Auth.fetchAuthSession(
-                    options: FetchAuthSessionOptions(
-                      forceRefresh: forceRefresh,
-                    ),
-                  )
-                  as CognitoAuthSession;
+          final session = await Amplify.Auth.fetchAuthSession(
+            options: FetchAuthSessionOptions(forceRefresh: forceRefresh),
+          ) as CognitoAuthSession;
           final idToken = session.userPoolTokensResult.value.idToken;
           return idToken.claims.customClaims;
         }

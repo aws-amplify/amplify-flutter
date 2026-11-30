@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v2.rest_json_protocol.test.json_maps_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -25,8 +25,7 @@ void main() {
         documentation: 'Serializes JSON maps',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "denseStructMap": {\n        "foo": {\n            "hi": "there"\n        },\n        "baz": {\n            "hi": "bye"\n        }\n    },\n    "sparseStructMap": {\n        "foo": {\n            "hi": "there"\n        },\n        "baz": {\n            "hi": "bye"\n        }\n    }\n}',
+        body: '{\n    "denseStructMap": {\n        "foo": {\n            "hi": "there"\n        },\n        "baz": {\n            "hi": "bye"\n        }\n    },\n    "sparseStructMap": {\n        "foo": {\n            "hi": "there"\n        },\n        "baz": {\n            "hi": "bye"\n        }\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'denseStructMap': {
@@ -70,8 +69,7 @@ void main() {
         documentation: 'Serializes JSON map values in sparse maps',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "sparseBooleanMap": {\n        "x": null\n    },\n    "sparseNumberMap": {\n        "x": null\n    },\n    "sparseStringMap": {\n        "x": null\n    },\n    "sparseStructMap": {\n        "x": null\n    }\n}',
+        body: '{\n    "sparseBooleanMap": {\n        "x": null\n    },\n    "sparseNumberMap": {\n        "x": null\n    },\n    "sparseStringMap": {\n        "x": null\n    },\n    "sparseStructMap": {\n        "x": null\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'sparseBooleanMap': {'x': null},
@@ -108,12 +106,10 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'RestJsonSerializesZeroValuesInMaps',
-        documentation:
-            'Ensure that 0 and false are sent over the wire in all maps and lists',
+        documentation: 'Ensure that 0 and false are sent over the wire in all maps and lists',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "denseNumberMap": {\n        "x": 0\n    },\n    "sparseNumberMap": {\n        "x": 0\n    },\n    "denseBooleanMap": {\n        "x": false\n    },\n    "sparseBooleanMap": {\n        "x": false\n    }\n}',
+        body: '{\n    "denseNumberMap": {\n        "x": 0\n    },\n    "sparseNumberMap": {\n        "x": 0\n    },\n    "denseBooleanMap": {\n        "x": false\n    },\n    "sparseBooleanMap": {\n        "x": false\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'denseNumberMap': {'x': 0},
@@ -153,8 +149,7 @@ void main() {
         documentation: 'A request that contains a sparse map of sets',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "sparseSetMap": {\n        "x": [],\n        "y": ["a", "b"]\n    }\n}',
+        body: '{\n    "sparseSetMap": {\n        "x": [],\n        "y": ["a", "b"]\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'sparseSetMap': {
@@ -194,8 +189,7 @@ void main() {
         documentation: 'A request that contains a dense map of sets.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "denseSetMap": {\n        "x": [],\n        "y": ["a", "b"]\n    }\n}',
+        body: '{\n    "denseSetMap": {\n        "x": [],\n        "y": ["a", "b"]\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'denseSetMap': {
@@ -235,8 +229,7 @@ void main() {
         documentation: 'A request that contains a sparse map of sets.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "sparseSetMap": {\n        "x": [],\n        "y": ["a", "b"],\n        "z": null\n    }\n}',
+        body: '{\n    "sparseSetMap": {\n        "x": [],\n        "y": ["a", "b"],\n        "z": null\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'sparseSetMap': {
@@ -277,8 +270,7 @@ void main() {
         documentation: 'Deserializes JSON maps',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "denseStructMap": {\n        "foo": {\n            "hi": "there"\n        },\n        "baz": {\n            "hi": "bye"\n        }\n    },\n    "sparseStructMap": {\n        "foo": {\n            "hi": "there"\n        },\n        "baz": {\n            "hi": "bye"\n        }\n   }\n}',
+        body: '{\n    "denseStructMap": {\n        "foo": {\n            "hi": "there"\n        },\n        "baz": {\n            "hi": "bye"\n        }\n    },\n    "sparseStructMap": {\n        "foo": {\n            "hi": "there"\n        },\n        "baz": {\n            "hi": "bye"\n        }\n   }\n}',
         bodyMediaType: 'application/json',
         params: {
           'denseStructMap': {
@@ -316,8 +308,7 @@ void main() {
         documentation: 'Deserializes null JSON map values',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "sparseBooleanMap": {\n        "x": null\n    },\n    "sparseNumberMap": {\n        "x": null\n    },\n    "sparseStringMap": {\n        "x": null\n    },\n    "sparseStructMap": {\n        "x": null\n    }\n}',
+        body: '{\n    "sparseBooleanMap": {\n        "x": null\n    },\n    "sparseNumberMap": {\n        "x": null\n    },\n    "sparseStringMap": {\n        "x": null\n    },\n    "sparseStructMap": {\n        "x": null\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'sparseBooleanMap': {'x': null},
@@ -348,12 +339,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonDeserializesZeroValuesInMaps',
-        documentation:
-            'Ensure that 0 and false are sent over the wire in all maps and lists',
+        documentation: 'Ensure that 0 and false are sent over the wire in all maps and lists',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "denseNumberMap": {\n        "x": 0\n    },\n    "sparseNumberMap": {\n        "x": 0\n    },\n    "denseBooleanMap": {\n        "x": false\n    },\n    "sparseBooleanMap": {\n        "x": false\n    }\n}',
+        body: '{\n    "denseNumberMap": {\n        "x": 0\n    },\n    "sparseNumberMap": {\n        "x": 0\n    },\n    "denseBooleanMap": {\n        "x": false\n    },\n    "sparseBooleanMap": {\n        "x": false\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'denseNumberMap': {'x': 0},
@@ -387,8 +376,7 @@ void main() {
         documentation: 'A response that contains a sparse map of sets',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "sparseSetMap": {\n        "x": [],\n        "y": ["a", "b"]\n    }\n}',
+        body: '{\n    "sparseSetMap": {\n        "x": [],\n        "y": ["a", "b"]\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'sparseSetMap': {
@@ -422,8 +410,7 @@ void main() {
         documentation: 'A response that contains a dense map of sets.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "denseSetMap": {\n        "x": [],\n        "y": ["a", "b"]\n    }\n}',
+        body: '{\n    "denseSetMap": {\n        "x": [],\n        "y": ["a", "b"]\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'denseSetMap': {
@@ -446,42 +433,44 @@ void main() {
       ],
     );
   });
-  _i1.test('RestJsonDeserializesSparseSetMapAndRetainsNull (response)', () async {
-    await _i2.httpResponseTest(
-      operation: JsonMapsOperation(
-        region: 'us-east-1',
-        baseUri: Uri.parse('https://example.com'),
-      ),
-      testCase: const _i2.HttpResponseTestCase(
-        id: 'RestJsonDeserializesSparseSetMapAndRetainsNull',
-        documentation: 'A response that contains a sparse map of sets.',
-        protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
-        authScheme: null,
-        body:
-            '{\n    "sparseSetMap": {\n        "x": [],\n        "y": ["a", "b"],\n        "z": null\n    }\n}',
-        bodyMediaType: 'application/json',
-        params: {
-          'sparseSetMap': {
-            'x': [],
-            'y': ['a', 'b'],
-            'z': null,
+  _i1.test(
+    'RestJsonDeserializesSparseSetMapAndRetainsNull (response)',
+    () async {
+      await _i2.httpResponseTest(
+        operation: JsonMapsOperation(
+          region: 'us-east-1',
+          baseUri: Uri.parse('https://example.com'),
+        ),
+        testCase: const _i2.HttpResponseTestCase(
+          id: 'RestJsonDeserializesSparseSetMapAndRetainsNull',
+          documentation: 'A response that contains a sparse map of sets.',
+          protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
+          authScheme: null,
+          body: '{\n    "sparseSetMap": {\n        "x": [],\n        "y": ["a", "b"],\n        "z": null\n    }\n}',
+          bodyMediaType: 'application/json',
+          params: {
+            'sparseSetMap': {
+              'x': [],
+              'y': ['a', 'b'],
+              'z': null,
+            },
           },
-        },
-        vendorParamsShape: null,
-        vendorParams: {},
-        headers: {'Content-Type': 'application/json'},
-        forbidHeaders: [],
-        requireHeaders: [],
-        tags: [],
-        appliesTo: null,
-        code: 200,
-      ),
-      outputSerializers: const [
-        JsonMapsInputOutputRestJson1Serializer(),
-        GreetingStructRestJson1Serializer(),
-      ],
-    );
-  });
+          vendorParamsShape: null,
+          vendorParams: {},
+          headers: {'Content-Type': 'application/json'},
+          forbidHeaders: [],
+          requireHeaders: [],
+          tags: [],
+          appliesTo: null,
+          code: 200,
+        ),
+        outputSerializers: const [
+          JsonMapsInputOutputRestJson1Serializer(),
+          GreetingStructRestJson1Serializer(),
+        ],
+      );
+    },
+  );
   _i1.test('RestJsonDeserializesDenseSetMapAndSkipsNull (response)', () async {
     await _i2.httpResponseTest(
       operation: JsonMapsOperation(
@@ -490,12 +479,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonDeserializesDenseSetMapAndSkipsNull',
-        documentation:
-            'Clients SHOULD tolerate seeing a null value in a dense map, and they SHOULD\ndrop the null key-value pair.',
+        documentation: 'Clients SHOULD tolerate seeing a null value in a dense map, and they SHOULD\ndrop the null key-value pair.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "denseSetMap": {\n        "x": [],\n        "y": ["a", "b"],\n        "z": null\n    }\n}',
+        body: '{\n    "denseSetMap": {\n        "x": [],\n        "y": ["a", "b"],\n        "z": null\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'denseSetMap': {
@@ -551,112 +538,102 @@ class JsonMapsInputOutputRestJson1Serializer
         case 'denseStructMap':
           result.denseStructMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType(GreetingStruct),
-                  ]),
-                )
-                as _i4.BuiltMap<String, GreetingStruct>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType(GreetingStruct),
+              ]),
+            ) as _i4.BuiltMap<String, GreetingStruct>),
           );
         case 'sparseStructMap':
           result.sparseStructMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType.nullable(GreetingStruct),
-                  ]),
-                )
-                as _i4.BuiltMap<String, GreetingStruct?>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType.nullable(GreetingStruct),
+              ]),
+            ) as _i4.BuiltMap<String, GreetingStruct?>),
           );
         case 'denseNumberMap':
           result.denseNumberMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType(int),
-                  ]),
-                )
-                as _i4.BuiltMap<String, int>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType(int),
+              ]),
+            ) as _i4.BuiltMap<String, int>),
           );
         case 'denseBooleanMap':
           result.denseBooleanMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType(bool),
-                  ]),
-                )
-                as _i4.BuiltMap<String, bool>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType(bool),
+              ]),
+            ) as _i4.BuiltMap<String, bool>),
           );
         case 'denseStringMap':
           result.denseStringMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i4.BuiltMap<String, String>),
           );
         case 'sparseNumberMap':
           result.sparseNumberMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType.nullable(int),
-                  ]),
-                )
-                as _i4.BuiltMap<String, int?>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType.nullable(int),
+              ]),
+            ) as _i4.BuiltMap<String, int?>),
           );
         case 'sparseBooleanMap':
           result.sparseBooleanMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType.nullable(bool),
-                  ]),
-                )
-                as _i4.BuiltMap<String, bool?>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType.nullable(bool),
+              ]),
+            ) as _i4.BuiltMap<String, bool?>),
           );
         case 'sparseStringMap':
           result.sparseStringMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType.nullable(String),
-                  ]),
-                )
-                as _i4.BuiltMap<String, String?>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType.nullable(String),
+              ]),
+            ) as _i4.BuiltMap<String, String?>),
           );
         case 'denseSetMap':
           result.denseSetMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltSetMultimap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltSetMultimap<String, String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltSetMultimap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i4.BuiltSetMultimap<String, String>),
           );
         case 'sparseSetMap':
           result.sparseSetMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltSetMultimap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltSetMultimap<String, String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltSetMultimap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i4.BuiltSetMultimap<String, String>),
           );
       }
     }
@@ -703,12 +680,10 @@ class GreetingStructRestJson1Serializer
       }
       switch (key) {
         case 'hi':
-          result.hi =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.hi = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

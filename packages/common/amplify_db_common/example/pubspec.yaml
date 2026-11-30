@@ -3,14 +3,15 @@ description: Demonstrates how to use the amplify_db_common plugin.
 publish_to: "none"
 
 environment:
-  flutter: ">=3.41.0"
-  sdk: ^3.11.0
+  flutter: ">=3.47.0"
+  sdk: ^3.13.0
 
 dependencies:
   amplify_db_common: ">=0.4.5 <0.5.0"
   drift: ^2.34.0
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   # Included to validate windows app will build when there is a downstream
   # dependency on sqlite3. Also requires the USE_CUSTOM_SQLITE3=ON flag set 
   # in the consuming App's CMakeLists.txt

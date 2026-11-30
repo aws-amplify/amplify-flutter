@@ -31,20 +31,17 @@ void main() {
       expect(storageS3Item.size, testSize.toInt());
     });
 
-    test(
-      'should throw StorageUnknownException when S3Object.key is null (should never happen)',
-      () {
-        final testS3Object = S3Object.build((builder) {
-          builder.eTag = testETag;
-        });
+    test('should throw StorageUnknownException when S3Object.key is null (should never happen)', () {
+      final testS3Object = S3Object.build((builder) {
+        builder.eTag = testETag;
+      });
 
-        try {
-          S3Item.fromS3Object(testS3Object);
-          fail("Expected exception wasn't thrown.");
-        } on StorageException catch (error) {
-          expect(error, isA<UnknownException>());
-        }
-      },
-    );
+      try {
+        S3Item.fromS3Object(testS3Object);
+        fail("Expected exception wasn't thrown.");
+      } on StorageException catch (error) {
+        expect(error, isA<UnknownException>());
+      }
+    });
   });
 }

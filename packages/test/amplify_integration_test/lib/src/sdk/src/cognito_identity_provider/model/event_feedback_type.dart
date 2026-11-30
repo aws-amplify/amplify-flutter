@@ -86,26 +86,20 @@ class EventFeedbackTypeAwsJson11Serializer
       }
       switch (key) {
         case 'FeedbackValue':
-          result.feedbackValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FeedbackValueType),
-                  )
-                  as FeedbackValueType);
+          result.feedbackValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FeedbackValueType),
+          ) as FeedbackValueType);
         case 'Provider':
-          result.provider =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.provider = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'FeedbackDate':
-          result.feedbackDate =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DateTime),
-                  )
-                  as DateTime);
+          result.feedbackDate = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime);
       }
     }
 

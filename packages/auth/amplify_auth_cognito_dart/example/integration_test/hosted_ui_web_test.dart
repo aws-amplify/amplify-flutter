@@ -302,9 +302,8 @@ window.open = function(url, target) {
 
   /// Gets credentials from the browser via IndexedDB.
   Future<CredentialStoreData> getCredentials() async {
-    final json =
-        await executeAsync(
-              r'''
+    final json = await executeAsync(
+      r'''
 const [
   databaseName,
 
@@ -354,9 +353,8 @@ await new Promise((resolve, reject) => {
 
 callback(JSON.stringify(items));
 ''',
-              [webDatabaseName],
-            )
-            as String;
+      [webDatabaseName],
+    ) as String;
     final data = (jsonDecode(json) as Map<String, Object?>)
         .cast<String, String?>();
     final keys = HostedUiKeys(

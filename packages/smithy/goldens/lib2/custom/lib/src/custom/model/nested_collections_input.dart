@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library custom_v2.custom.model.nested_collections_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -101,19 +101,18 @@ class NestedCollectionsInputRestJson1Serializer
         case 'mapOfListOfMapOfLists':
           result.mapOfListOfMapOfLists.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltListMultimap, [
-                    FullType(String),
-                    FullType.nullable(_i3.BuiltListMultimap, [
-                      FullType(String),
-                      FullType(String),
-                    ]),
-                  ]),
-                )
-                as _i3.BuiltListMultimap<
-                  String,
-                  _i3.BuiltListMultimap<String, String>?
-                >),
+              value,
+              specifiedType: const FullType(_i3.BuiltListMultimap, [
+                FullType(String),
+                FullType.nullable(_i3.BuiltListMultimap, [
+                  FullType(String),
+                  FullType(String),
+                ]),
+              ]),
+            ) as _i3.BuiltListMultimap<
+              String,
+              _i3.BuiltListMultimap<String, String>?
+            >),
           );
       }
     }

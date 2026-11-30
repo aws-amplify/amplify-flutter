@@ -3,7 +3,7 @@
 
 import 'package:amplify_authenticator/src/l10n/authenticator_localizations.dart';
 import 'package:amplify_authenticator/src/l10n/resolver.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 enum DialCodeResolverKey {
   selectDialCode,
@@ -263,9 +263,8 @@ class DialCodeResolver extends Resolver<DialCodeResolverKey> {
   }
 
   String noDialCodeSearchResults(BuildContext context) {
-    return AuthenticatorLocalizations.countriesOf(
-      context,
-    ).noDialCodeSearchResults;
+    return AuthenticatorLocalizations.countriesOf(context)
+        .noDialCodeSearchResults;
   }
 
   /// The label for Afghanistan.

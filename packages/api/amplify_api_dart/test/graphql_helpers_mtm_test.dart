@@ -37,108 +37,99 @@ void main() {
         '$manyToManyPrimarySelectionSet '
         '$manyToManySecondarySelectionSet';
 
-    test(
-      'ModelMutations.get() on firstMtmRelationModel should get both relationships',
-      () {
-        final id = UUID.getUUID();
-        final firstMtmRelation = FirstMtmRelation(
-          id: id,
-          manyToManyPrimary: ManyToManyPrimary(name: 'a'),
-          manyToManySecondary: ManyToManySecondary(name: 'b'),
-        );
-        const expectedDoc =
-            r'query getFirstMtmRelation($id: ID!) { '
-            r'getFirstMtmRelation(id: $id) { '
-            '$mtmRelationSelectionSet } }';
+    test('ModelMutations.get() on firstMtmRelationModel should get both relationships', () {
+      final id = UUID.getUUID();
+      final firstMtmRelation = FirstMtmRelation(
+        id: id,
+        manyToManyPrimary: ManyToManyPrimary(name: 'a'),
+        manyToManySecondary: ManyToManySecondary(name: 'b'),
+      );
+      const expectedDoc =
+          r'query getFirstMtmRelation($id: ID!) { '
+          r'getFirstMtmRelation(id: $id) { '
+          '$mtmRelationSelectionSet } }';
 
-        final req = ModelQueries.get<FirstMtmRelation>(
-          FirstMtmRelation.classType,
-          firstMtmRelation.modelIdentifier,
-        );
+      final req = ModelQueries.get<FirstMtmRelation>(
+        FirstMtmRelation.classType,
+        firstMtmRelation.modelIdentifier,
+      );
 
-        expect(req.document, expectedDoc);
-        expect(_deepEquals(req.variables, {'id': id}), isTrue);
-        expect(req.modelType, FirstMtmRelation.classType);
-        expect(req.decodePath, 'getFirstMtmRelation');
-      },
-    );
+      expect(req.document, expectedDoc);
+      expect(_deepEquals(req.variables, {'id': id}), isTrue);
+      expect(req.modelType, FirstMtmRelation.classType);
+      expect(req.decodePath, 'getFirstMtmRelation');
+    });
 
-    test(
-      'ModelMutations.create() on mtmRelationModel should have both relationships',
-      () {
-        const expectedDoc =
-            // ignore: missing_whitespace_between_adjacent_strings
-            'mutation createFirstMtmRelation('
-            r'$input: CreateFirstMtmRelationInput!, '
-            r'$condition:  ModelFirstMtmRelationConditionInput) { '
-            r'createFirstMtmRelation(input: $input, condition: $condition) '
-            '{ $mtmRelationSelectionSet } }';
-        final expectedVars = {
-          'input': {
-            'id': 'firstMtmRelationId',
-            'manyToManyPrimaryId': 'mtmPrimaryId',
-            'manyToManySecondaryId': 'mtmSecondaryId',
-          },
-        };
+    test('ModelMutations.create() on mtmRelationModel should have both relationships', () {
+      const expectedDoc =
+          // ignore: missing_whitespace_between_adjacent_strings
+          'mutation createFirstMtmRelation('
+          r'$input: CreateFirstMtmRelationInput!, '
+          r'$condition:  ModelFirstMtmRelationConditionInput) { '
+          r'createFirstMtmRelation(input: $input, condition: $condition) '
+          '{ $mtmRelationSelectionSet } }';
+      final expectedVars = {
+        'input': {
+          'id': 'firstMtmRelationId',
+          'manyToManyPrimaryId': 'mtmPrimaryId',
+          'manyToManySecondaryId': 'mtmSecondaryId',
+        },
+      };
 
-        final primary = ManyToManyPrimary(id: 'mtmPrimaryId', name: 'first');
-        final secondary = ManyToManySecondary(
-          id: 'mtmSecondaryId',
-          name: 'second',
-        );
+      final primary = ManyToManyPrimary(id: 'mtmPrimaryId', name: 'first');
+      final secondary = ManyToManySecondary(
+        id: 'mtmSecondaryId',
+        name: 'second',
+      );
 
-        final relation = FirstMtmRelation(
-          id: 'firstMtmRelationId',
-          manyToManyPrimary: primary,
-          manyToManySecondary: secondary,
-        );
-        final req = ModelMutations.create<FirstMtmRelation>(relation);
+      final relation = FirstMtmRelation(
+        id: 'firstMtmRelationId',
+        manyToManyPrimary: primary,
+        manyToManySecondary: secondary,
+      );
+      final req = ModelMutations.create<FirstMtmRelation>(relation);
 
-        expect(req.document, expectedDoc);
-        expect(_deepEquals(req.variables, expectedVars), isTrue);
-        expect(req.modelType, FirstMtmRelation.classType);
-        expect(req.decodePath, 'createFirstMtmRelation');
-      },
-    );
+      expect(req.document, expectedDoc);
+      expect(_deepEquals(req.variables, expectedVars), isTrue);
+      expect(req.modelType, FirstMtmRelation.classType);
+      expect(req.decodePath, 'createFirstMtmRelation');
+    });
 
-    test(
-      'ModelMutations.update() on mtmRelationModel should have both relationships',
-      () {
-        const expectedDoc =
-            // ignore: missing_whitespace_between_adjacent_strings
-            'mutation updateFirstMtmRelation('
-            r'$input: UpdateFirstMtmRelationInput!, '
-            r'$condition:  ModelFirstMtmRelationConditionInput) { '
-            r'updateFirstMtmRelation(input: $input, condition: $condition) '
-            '{ $mtmRelationSelectionSet } }';
-        final expectedVars = {
-          'input': {
-            'id': 'firstMtmRelationId',
-            'manyToManyPrimaryId': 'mtmPrimaryId',
-            'manyToManySecondaryId': 'mtmSecondaryId',
-          },
-          'condition': null,
-        };
+    test('ModelMutations.update() on mtmRelationModel should have both relationships', () {
+      const expectedDoc =
+          // ignore: missing_whitespace_between_adjacent_strings
+          'mutation updateFirstMtmRelation('
+          r'$input: UpdateFirstMtmRelationInput!, '
+          r'$condition:  ModelFirstMtmRelationConditionInput) { '
+          r'updateFirstMtmRelation(input: $input, condition: $condition) '
+          '{ $mtmRelationSelectionSet } }';
+      final expectedVars = {
+        'input': {
+          'id': 'firstMtmRelationId',
+          'manyToManyPrimaryId': 'mtmPrimaryId',
+          'manyToManySecondaryId': 'mtmSecondaryId',
+        },
+        'condition': null,
+      };
 
-        final primary = ManyToManyPrimary(id: 'mtmPrimaryId', name: 'first');
-        final secondary = ManyToManySecondary(
-          id: 'mtmSecondaryId',
-          name: 'second',
-        );
+      final primary = ManyToManyPrimary(id: 'mtmPrimaryId', name: 'first');
+      final secondary = ManyToManySecondary(
+        id: 'mtmSecondaryId',
+        name: 'second',
+      );
 
-        final relation = FirstMtmRelation(
-          id: 'firstMtmRelationId',
-          manyToManyPrimary: primary,
-          manyToManySecondary: secondary,
-        );
-        final req = ModelMutations.update<FirstMtmRelation>(relation);
+      final relation = FirstMtmRelation(
+        id: 'firstMtmRelationId',
+        manyToManyPrimary: primary,
+        manyToManySecondary: secondary,
+      );
+      final req = ModelMutations.update<FirstMtmRelation>(relation);
 
-        expect(req.document, expectedDoc);
-        expect(_deepEquals(req.variables, expectedVars), isTrue);
-        expect(req.modelType, FirstMtmRelation.classType);
-        expect(req.decodePath, 'updateFirstMtmRelation');
-      },
-    );
+      expect(req.document, expectedDoc);
+      expect(_deepEquals(req.variables, expectedVars), isTrue);
+      expect(req.modelType, FirstMtmRelation.classType);
+      expect(req.decodePath, 'updateFirstMtmRelation');
+    });
 
     test(
       'Multiple belongsTo children of FirstMtmRelation properly decoded',

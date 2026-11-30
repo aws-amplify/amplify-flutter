@@ -124,12 +124,10 @@ class _$SrpPasswordVerifierMessageSerializer
                   as String;
           break;
         case 'clientSecret':
-          result.clientSecret =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.clientSecret = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'poolId':
           result.poolId =
@@ -140,12 +138,10 @@ class _$SrpPasswordVerifierMessageSerializer
                   as String;
           break;
         case 'deviceKey':
-          result.deviceKey =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.deviceKey = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'parameters':
           result.parameters =

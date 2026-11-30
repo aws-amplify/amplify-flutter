@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v1.rest_json_protocol.model.s3_config; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -87,26 +87,20 @@ class S3ConfigRestJson1Serializer
       }
       switch (key) {
         case 'addressing_style':
-          result.addressingStyle =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(S3AddressingStyle),
-                  )
-                  as S3AddressingStyle);
+          result.addressingStyle = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(S3AddressingStyle),
+          ) as S3AddressingStyle);
         case 'use_accelerate_endpoint':
-          result.useAccelerateEndpoint =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.useAccelerateEndpoint = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'use_dualstack_endpoint':
-          result.useDualstackEndpoint =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.useDualstackEndpoint = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
       }
     }
 

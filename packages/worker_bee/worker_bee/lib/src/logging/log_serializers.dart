@@ -47,21 +47,17 @@ class LogEntrySerializer implements StructuredSerializer<LogEntry> {
         case 'loggerName':
           loggerName = value as String;
         case 'time':
-          time =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DateTime),
-                  )
-                  as DateTime;
+          time = serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
         case 'error':
           error = value?.toString();
         case 'stackTrace':
-          stackTrace =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType.nullable(StackTrace),
-                  )
-                  as StackTrace;
+          stackTrace = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(StackTrace),
+          ) as StackTrace;
         case 'local':
           local = value as bool;
       }

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_query_v1.query_protocol.test.flattened_xml_map_with_xml_name_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -21,12 +21,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'QueryQueryFlattenedXmlMapWithXmlName',
-        documentation:
-            'Serializes flattened XML maps in responses that have xmlName on members',
+        documentation: 'Serializes flattened XML maps in responses that have xmlName on members',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            '<FlattenedXmlMapWithXmlNameResponse xmlns="https://example.com/">\n    <FlattenedXmlMapWithXmlNameResult>\n        <KVP>\n            <K>a</K>\n            <V>A</V>\n        </KVP>\n        <KVP>\n            <K>b</K>\n            <V>B</V>\n        </KVP>\n    </FlattenedXmlMapWithXmlNameResult>\n</FlattenedXmlMapWithXmlNameResponse>',
+        body: '<FlattenedXmlMapWithXmlNameResponse xmlns="https://example.com/">\n    <FlattenedXmlMapWithXmlNameResult>\n        <KVP>\n            <K>a</K>\n            <V>A</V>\n        </KVP>\n        <KVP>\n            <K>b</K>\n            <V>B</V>\n        </KVP>\n    </FlattenedXmlMapWithXmlNameResult>\n</FlattenedXmlMapWithXmlNameResponse>',
         bodyMediaType: 'application/xml',
         params: {
           'myMap': {'a': 'A', 'b': 'B'},
@@ -79,13 +77,12 @@ class FlattenedXmlMapWithXmlNameOutputAwsQuerySerializer
         case 'myMap':
           result.myMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i4.BuiltMap<String, String>),
           );
       }
     }

@@ -20,8 +20,8 @@ class PaginatedResult<Items, PageSize, Token> {
   const PaginatedResult(
     this.items, {
     required this.nextContinuationToken,
-    required NextPaginatedResultFn<Items, PageSize, Token> next,
-  }) : _next = next;
+    required this._next,
+  });
 
   /// The items of the current result.
   final Items items;

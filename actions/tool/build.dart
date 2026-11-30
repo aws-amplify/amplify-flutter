@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
 
@@ -58,20 +59,17 @@ Future<void> main() async {
       stdout.writeln('Successfully compiled ${entrypoint.path} to $compiledJs');
 
       // Copy over NPM project and init.
-      File(
-        p.join(rootDir.path, 'package.json'),
-      ).copySync(p.join(temp.path, 'package.json'));
-      File(
-        p.join(rootDir.path, 'pnpm-lock.yaml'),
-      ).copySync(p.join(temp.path, 'pnpm-lock.yaml'));
+      File(p.join(rootDir.path, 'package.json'))
+          .copySync(p.join(temp.path, 'package.json'));
+      File(p.join(rootDir.path, 'pnpm-lock.yaml'))
+          .copySync(p.join(temp.path, 'pnpm-lock.yaml'));
       if (!runProcess('pnpm', ['install'], workingDirectory: temp.path)) {
         throw Exception('Could not install NPM modules');
       }
 
       // Build project using `ncc`
-      File(
-        p.join(rootDir.path, 'lib', 'bootstrap.mjs'),
-      ).copySync(p.join(temp.path, 'main.mjs'));
+      File(p.join(rootDir.path, 'lib', 'bootstrap.mjs'))
+          .copySync(p.join(temp.path, 'main.mjs'));
       if (!runProcess('pnpm', ['run', 'build'], workingDirectory: temp.path)) {
         throw Exception('Could not bundle project');
       }

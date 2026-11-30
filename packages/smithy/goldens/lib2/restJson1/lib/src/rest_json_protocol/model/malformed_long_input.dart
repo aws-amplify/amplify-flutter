@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v2.rest_json_protocol.model.malformed_long_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -155,12 +155,10 @@ class MalformedLongInputRestJson1Serializer
       }
       switch (key) {
         case 'longInBody':
-          result.longInBody =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i3.Int64),
-                  )
-                  as _i3.Int64);
+          result.longInBody = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i3.Int64),
+          ) as _i3.Int64);
       }
     }
 

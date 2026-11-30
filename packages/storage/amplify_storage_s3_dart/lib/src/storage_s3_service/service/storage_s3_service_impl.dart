@@ -70,9 +70,9 @@ class StorageS3Service {
   StorageS3Service._({
     required StorageOutputs storageOutputs,
     required smithy_aws.S3ClientConfig s3ClientConfig,
-    required S3PathResolver pathResolver,
+    required this._pathResolver,
     required AWSIamAmplifyAuthProvider credentialsProvider,
-    required AWSLogger logger,
+    required this._logger,
     required DependencyManager dependencyManager,
   }) : _storageOutputs = storageOutputs,
        _defaultS3ClientConfig = s3ClientConfig,
@@ -86,9 +86,7 @@ class StorageS3Service {
              client: AmplifyHttpClient(dependencyManager)
                ..supportedProtocols = SupportedProtocols.http1,
            ),
-       _pathResolver = pathResolver,
        _credentialsProvider = credentialsProvider,
-       _logger = logger,
        _dependencyManager = dependencyManager,
        _serviceStartingTime = DateTime.now();
 

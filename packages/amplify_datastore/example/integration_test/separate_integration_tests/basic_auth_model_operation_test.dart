@@ -14,195 +14,190 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   final enableCloudSync = shouldEnableCloudSync();
-  group(
-    'Basic auth model operation${enableCloudSync ? ' with API sync 🌩 enabled' : ''} -',
-    () {
-      setUpAll(() async {
-        await configureDataStore(
-          enableCloudSync: enableCloudSync,
-          modelProvider: ModelProvider.instance,
-        );
-      });
-      tearDownAll(() async {
-        if (enableCloudSync) {
-          await deleteTestUser(testUser);
-        }
-      });
+  group('Basic auth model operation${enableCloudSync ? ' with API sync 🌩 enabled' : ''} -', () {
+    setUpAll(() async {
+      await configureDataStore(
+        enableCloudSync: enableCloudSync,
+        modelProvider: ModelProvider.instance,
+      );
+    });
+    tearDownAll(() async {
+      if (enableCloudSync) {
+        await deleteTestUser(testUser);
+      }
+    });
 
-      group("owner only auth model", () {
-        PrivateTodo testPrivateTodo = PrivateTodo(content: 'test content');
-        testWidgets(
-          'should save a new model ${enableCloudSync ? 'and sync to cloud' : ''}',
-          (WidgetTester tester) async {
-            if (enableCloudSync) {
-              await testCloudSyncedModelOperation(
-                rootModels: [testPrivateTodo],
-                expectedRootModelVersion: 1,
-                rootModelOperator: Amplify.DataStore.save,
-                rootModelEventsAssertor: (events) {
-                  events.forEach((event) {
-                    expect(event.element.deleted, isFalse);
-                  });
-                },
-              );
-            } else {
-              await Amplify.DataStore.save(testPrivateTodo);
-            }
-
-            var queriedTodos = await Amplify.DataStore.query(
-              PrivateTodo.classType,
+    group("owner only auth model", () {
+      PrivateTodo testPrivateTodo = PrivateTodo(content: 'test content');
+      testWidgets(
+        'should save a new model ${enableCloudSync ? 'and sync to cloud' : ''}',
+        (WidgetTester tester) async {
+          if (enableCloudSync) {
+            await testCloudSyncedModelOperation(
+              rootModels: [testPrivateTodo],
+              expectedRootModelVersion: 1,
+              rootModelOperator: Amplify.DataStore.save,
+              rootModelEventsAssertor: (events) {
+                events.forEach((event) {
+                  expect(event.element.deleted, isFalse);
+                });
+              },
             );
-            expect(queriedTodos, contains(testPrivateTodo));
-          },
-        );
+          } else {
+            await Amplify.DataStore.save(testPrivateTodo);
+          }
 
-        testWidgets(
-          'should update existing model ${enableCloudSync ? 'and sync to cloud' : ''}',
-          (WidgetTester tester) async {
-            var updatedTestTodo = testPrivateTodo.copyWith(
-              content: "updated test todo",
+          var queriedTodos = await Amplify.DataStore.query(
+            PrivateTodo.classType,
+          );
+          expect(queriedTodos, contains(testPrivateTodo));
+        },
+      );
+
+      testWidgets(
+        'should update existing model ${enableCloudSync ? 'and sync to cloud' : ''}',
+        (WidgetTester tester) async {
+          var updatedTestTodo = testPrivateTodo.copyWith(
+            content: "updated test todo",
+          );
+
+          if (enableCloudSync) {
+            await testCloudSyncedModelOperation(
+              rootModels: [updatedTestTodo],
+              expectedRootModelVersion: 2,
+              rootModelOperator: Amplify.DataStore.save,
+              rootModelEventsAssertor: (events) {
+                events.forEach((event) {
+                  expect(event.element.deleted, isFalse);
+                });
+              },
             );
+          } else {
+            await Amplify.DataStore.save(updatedTestTodo);
+          }
 
-            if (enableCloudSync) {
-              await testCloudSyncedModelOperation(
-                rootModels: [updatedTestTodo],
-                expectedRootModelVersion: 2,
-                rootModelOperator: Amplify.DataStore.save,
-                rootModelEventsAssertor: (events) {
-                  events.forEach((event) {
-                    expect(event.element.deleted, isFalse);
-                  });
-                },
-              );
-            } else {
-              await Amplify.DataStore.save(updatedTestTodo);
-            }
+          var queriedTodos = await Amplify.DataStore.query(
+            PrivateTodo.classType,
+            where: PrivateTodo.ID.eq(updatedTestTodo.id),
+          );
 
-            var queriedTodos = await Amplify.DataStore.query(
-              PrivateTodo.classType,
-              where: PrivateTodo.ID.eq(updatedTestTodo.id),
+          expect(queriedTodos, contains(updatedTestTodo));
+        },
+      );
+
+      testWidgets(
+        'should delete existing model ${enableCloudSync ? 'and sync to cloud' : ''}',
+        (WidgetTester tester) async {
+          if (enableCloudSync) {
+            await testCloudSyncedModelOperation(
+              rootModels: [testPrivateTodo],
+              expectedRootModelVersion: 3,
+              rootModelOperator: Amplify.DataStore.delete,
+              rootModelEventsAssertor: (events) {
+                events.forEach((event) {
+                  expect(event.element.deleted, isTrue);
+                });
+              },
             );
+          } else {
+            await Amplify.DataStore.delete(testPrivateTodo);
+          }
 
-            expect(queriedTodos, contains(updatedTestTodo));
-          },
-        );
+          var queriedTodos = await Amplify.DataStore.query(
+            PrivateTodo.classType,
+          );
 
-        testWidgets(
-          'should delete existing model ${enableCloudSync ? 'and sync to cloud' : ''}',
-          (WidgetTester tester) async {
-            if (enableCloudSync) {
-              await testCloudSyncedModelOperation(
-                rootModels: [testPrivateTodo],
-                expectedRootModelVersion: 3,
-                rootModelOperator: Amplify.DataStore.delete,
-                rootModelEventsAssertor: (events) {
-                  events.forEach((event) {
-                    expect(event.element.deleted, isTrue);
-                  });
-                },
-              );
-            } else {
-              await Amplify.DataStore.delete(testPrivateTodo);
-            }
+          // verify Todo was deleted
+          expect(queriedTodos, isNot(contains(testPrivateTodo)));
+        },
+      );
+    });
 
-            var queriedTodos = await Amplify.DataStore.query(
-              PrivateTodo.classType,
+    group("multi auth model", () {
+      MultiAuthTodo testMultiAuthTodo = MultiAuthTodo(content: 'test content');
+
+      testWidgets(
+        'should save a new model ${enableCloudSync ? 'and sync to cloud' : ''}',
+        (WidgetTester tester) async {
+          if (enableCloudSync) {
+            await testCloudSyncedModelOperation(
+              rootModels: [testMultiAuthTodo],
+              expectedRootModelVersion: 1,
+              rootModelOperator: Amplify.DataStore.save,
+              rootModelEventsAssertor: (events) {
+                events.forEach((event) {
+                  expect(event.element.deleted, isFalse);
+                });
+              },
             );
+          } else {
+            await Amplify.DataStore.save(testMultiAuthTodo);
+          }
 
-            // verify Todo was deleted
-            expect(queriedTodos, isNot(contains(testPrivateTodo)));
-          },
-        );
-      });
+          var queriedTodos = await Amplify.DataStore.query(
+            MultiAuthTodo.classType,
+          );
+          expect(queriedTodos, contains(testMultiAuthTodo));
+        },
+      );
 
-      group("multi auth model", () {
-        MultiAuthTodo testMultiAuthTodo = MultiAuthTodo(
-          content: 'test content',
-        );
+      testWidgets(
+        'should update existing model ${enableCloudSync ? 'and sync to cloud' : ''}',
+        (WidgetTester tester) async {
+          var updatedTestTodo = testMultiAuthTodo.copyWith(
+            content: "updated test todo",
+          );
 
-        testWidgets(
-          'should save a new model ${enableCloudSync ? 'and sync to cloud' : ''}',
-          (WidgetTester tester) async {
-            if (enableCloudSync) {
-              await testCloudSyncedModelOperation(
-                rootModels: [testMultiAuthTodo],
-                expectedRootModelVersion: 1,
-                rootModelOperator: Amplify.DataStore.save,
-                rootModelEventsAssertor: (events) {
-                  events.forEach((event) {
-                    expect(event.element.deleted, isFalse);
-                  });
-                },
-              );
-            } else {
-              await Amplify.DataStore.save(testMultiAuthTodo);
-            }
-
-            var queriedTodos = await Amplify.DataStore.query(
-              MultiAuthTodo.classType,
+          if (enableCloudSync) {
+            await testCloudSyncedModelOperation(
+              rootModels: [updatedTestTodo],
+              expectedRootModelVersion: 2,
+              rootModelOperator: Amplify.DataStore.save,
+              rootModelEventsAssertor: (events) {
+                events.forEach((event) {
+                  expect(event.element.deleted, isFalse);
+                });
+              },
             );
-            expect(queriedTodos, contains(testMultiAuthTodo));
-          },
-        );
+          } else {
+            await Amplify.DataStore.save(updatedTestTodo);
+          }
 
-        testWidgets(
-          'should update existing model ${enableCloudSync ? 'and sync to cloud' : ''}',
-          (WidgetTester tester) async {
-            var updatedTestTodo = testMultiAuthTodo.copyWith(
-              content: "updated test todo",
+          var queriedTodos = await Amplify.DataStore.query(
+            MultiAuthTodo.classType,
+            where: MultiAuthTodo.ID.eq(updatedTestTodo.id),
+          );
+
+          expect(queriedTodos, contains(updatedTestTodo));
+        },
+      );
+
+      testWidgets(
+        'should delete existing model ${enableCloudSync ? 'and sync to cloud' : ''}',
+        (WidgetTester tester) async {
+          if (enableCloudSync) {
+            await testCloudSyncedModelOperation(
+              rootModels: [testMultiAuthTodo],
+              expectedRootModelVersion: 3,
+              rootModelOperator: Amplify.DataStore.delete,
+              rootModelEventsAssertor: (events) {
+                events.forEach((event) {
+                  expect(event.element.deleted, isTrue);
+                });
+              },
             );
+          } else {
+            await Amplify.DataStore.delete(testMultiAuthTodo);
+          }
 
-            if (enableCloudSync) {
-              await testCloudSyncedModelOperation(
-                rootModels: [updatedTestTodo],
-                expectedRootModelVersion: 2,
-                rootModelOperator: Amplify.DataStore.save,
-                rootModelEventsAssertor: (events) {
-                  events.forEach((event) {
-                    expect(event.element.deleted, isFalse);
-                  });
-                },
-              );
-            } else {
-              await Amplify.DataStore.save(updatedTestTodo);
-            }
+          var queriedTodos = await Amplify.DataStore.query(
+            MultiAuthTodo.classType,
+          );
 
-            var queriedTodos = await Amplify.DataStore.query(
-              MultiAuthTodo.classType,
-              where: MultiAuthTodo.ID.eq(updatedTestTodo.id),
-            );
-
-            expect(queriedTodos, contains(updatedTestTodo));
-          },
-        );
-
-        testWidgets(
-          'should delete existing model ${enableCloudSync ? 'and sync to cloud' : ''}',
-          (WidgetTester tester) async {
-            if (enableCloudSync) {
-              await testCloudSyncedModelOperation(
-                rootModels: [testMultiAuthTodo],
-                expectedRootModelVersion: 3,
-                rootModelOperator: Amplify.DataStore.delete,
-                rootModelEventsAssertor: (events) {
-                  events.forEach((event) {
-                    expect(event.element.deleted, isTrue);
-                  });
-                },
-              );
-            } else {
-              await Amplify.DataStore.delete(testMultiAuthTodo);
-            }
-
-            var queriedTodos = await Amplify.DataStore.query(
-              MultiAuthTodo.classType,
-            );
-
-            // verify Todo was deleted
-            expect(queriedTodos, isNot(contains(testMultiAuthTodo)));
-          },
-        );
-      });
-    },
-  );
+          // verify Todo was deleted
+          expect(queriedTodos, isNot(contains(testMultiAuthTodo)));
+        },
+      );
+    });
+  });
 }

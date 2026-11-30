@@ -109,9 +109,9 @@ class ServiceServerGenerator extends LibraryGenerator<ServiceShape> {
   }
 
   Iterable<Code> _serviceMethodBody(OperationShape operation) sync* {
-    yield declareFinal(
-      'awsRequest',
-    ).assign(refer('request').property('awsRequest')).statement;
+    yield declareFinal('awsRequest')
+        .assign(refer('request').property('awsRequest'))
+        .statement;
     yield declareFinal('context')
         .assign(DartTypes.smithy.context.newInstance([refer('awsRequest')]))
         .statement;
@@ -155,17 +155,16 @@ class ServiceServerGenerator extends LibraryGenerator<ServiceShape> {
           );
     yield declareFinal('input').assign(input).statement;
 
-    final output = refer('service').property(operation.methodName).call([
-      refer('input'),
-      refer('context'),
-    ]).awaited;
+    final output = refer('service')
+        .property(operation.methodName)
+        .call([refer('input'), refer('context')])
+        .awaited;
     yield declareFinal('output').assign(output).statement;
 
     final httpHeaders = outputTraits?.httpHeaders ?? BuiltMap();
     for (final entry in httpHeaders.entries) {
-      final property = refer(
-        'output',
-      ).property(entry.value.dartName(ShapeType.structure));
+      final property = refer('output')
+          .property(entry.value.dartName(ShapeType.structure));
       final isNullable = entry.value.isNullable(
         context,
         operation.inputShape(context),
@@ -190,9 +189,9 @@ class ServiceServerGenerator extends LibraryGenerator<ServiceShape> {
           .assign(refer(outputResponseCode.dartName(ShapeType.structure)))
           .statement;
     } else {
-      yield declareConst(
-        'statusCode',
-      ).assign(literalNum(operation.httpTrait(context)?.code ?? 200)).statement;
+      yield declareConst('statusCode')
+          .assign(literalNum(operation.httpTrait(context)?.code ?? 200))
+          .statement;
     }
 
     yield declareFinal('body')
@@ -390,16 +389,14 @@ class ServiceServerGenerator extends LibraryGenerator<ServiceShape> {
   Field get _router {
     final buildRouter = BlockBuilder()
       ..addExpression(
-        declareFinal(
-          'service',
-        ).assign(refer('_$className').newInstance([refer('this')])),
+        declareFinal('service')
+            .assign(refer('_$className').newInstance([refer('this')])),
       );
     final service = refer('service');
 
     buildRouter.addExpression(
-      declareFinal(
-        'router',
-      ).assign(DartTypes.shelfRouter.router.newInstance([])),
+      declareFinal('router')
+          .assign(DartTypes.shelfRouter.router.newInstance([])),
     );
     final router = refer('router');
 
@@ -445,9 +442,9 @@ class ServiceServerGenerator extends LibraryGenerator<ServiceShape> {
         ..modifier = FieldModifier.final$
         ..type = DartTypes.shelfRouter.router
         ..name = '_router'
-        ..assignment = Method(
-          (m) => m..body = buildRouter.build(),
-        ).closure.call([]).code,
+        ..assignment = Method((m) => m..body = buildRouter.build()).closure
+            .call([])
+            .code,
     );
   }
 

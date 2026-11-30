@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_query_v1.query_protocol.test.xml_empty_blobs_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -25,8 +25,7 @@ void main() {
         documentation: 'Empty blobs are deserialized as empty string',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            '<XmlEmptyBlobsResponse xmlns="https://example.com/">\n    <XmlEmptyBlobsResult>\n        <data></data>\n    </XmlEmptyBlobsResult>\n</XmlEmptyBlobsResponse>\n',
+        body: '<XmlEmptyBlobsResponse xmlns="https://example.com/">\n    <XmlEmptyBlobsResult>\n        <data></data>\n    </XmlEmptyBlobsResult>\n</XmlEmptyBlobsResponse>\n',
         bodyMediaType: 'application/xml',
         params: {'data': ''},
         vendorParamsShape: null,
@@ -53,8 +52,7 @@ void main() {
             'Empty self closed blobs are deserialized as empty string',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            '<XmlEmptyBlobsResponse xmlns="https://example.com/">\n    <XmlEmptyBlobsResult>\n        <data/>\n    </XmlEmptyBlobsResult>\n</XmlEmptyBlobsResponse>\n',
+        body: '<XmlEmptyBlobsResponse xmlns="https://example.com/">\n    <XmlEmptyBlobsResult>\n        <data/>\n    </XmlEmptyBlobsResult>\n</XmlEmptyBlobsResponse>\n',
         bodyMediaType: 'application/xml',
         params: {'data': ''},
         vendorParamsShape: null,
@@ -100,12 +98,10 @@ class XmlBlobsOutputAwsQuerySerializer
       }
       switch (key) {
         case 'data':
-          result.data =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i4.Uint8List),
-                  )
-                  as _i4.Uint8List);
+          result.data = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i4.Uint8List),
+          ) as _i4.Uint8List);
       }
     }
 

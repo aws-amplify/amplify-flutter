@@ -15,8 +15,7 @@ import 'package:amplify_core/amplify_core.dart';
 /// {@endtemplate}
 class EventCreator {
   /// {@macro amplify_analytics_pinpoint_dart.event_creator}
-  EventCreator({DeviceContextInfo? deviceContextInfo})
-    : _deviceContextInfo = deviceContextInfo;
+  EventCreator({this._deviceContextInfo});
 
   static const int _maxEventTypeLength = 50;
 

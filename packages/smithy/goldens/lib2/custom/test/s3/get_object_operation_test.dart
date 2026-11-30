@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library custom_v2.s3.test.get_object_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -30,8 +30,7 @@ void main() {
       ),
       testCase: const _i3.HttpResponseTestCase(
         id: 'GetObjectFullResponse',
-        documentation:
-            '    S3 clients should properly decode a full response (as indicated by a 200 status code).\n',
+        documentation: '    S3 clients should properly decode a full response (as indicated by a 200 status code).\n',
         protocol: _i5.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
         body: 'hello, world',
@@ -62,8 +61,7 @@ void main() {
       ),
       testCase: const _i3.HttpResponseTestCase(
         id: 'GetObjectPartialResponse',
-        documentation:
-            '    S3 clients should properly decode a partial response (as indicated by a 206 status code).\n',
+        documentation: '    S3 clients should properly decode a partial response (as indicated by a 206 status code).\n',
         protocol: _i5.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
         body: 'hello',
@@ -116,26 +114,20 @@ class GetObjectRequestRestXmlSerializer
       }
       switch (key) {
         case 'Bucket':
-          result.bucket =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.bucket = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Key':
-          result.key =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.key = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Range':
-          result.range =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.range = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -181,28 +173,22 @@ class GetObjectOutputRestXmlSerializer
       }
       switch (key) {
         case 'Body':
-          result.body =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i6.Stream, [
-                      FullType(List, [FullType(int)]),
-                    ]),
-                  )
-                  as _i6.Stream<List<int>>);
+          result.body = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i6.Stream, [
+              FullType(List, [FullType(int)]),
+            ]),
+          ) as _i6.Stream<List<int>>);
         case 'ContentLength':
-          result.contentLength =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.contentLength = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'ContentRange':
-          result.contentRange =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.contentRange = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

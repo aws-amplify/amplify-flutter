@@ -16,8 +16,7 @@ AnalyticsException _fromBadRequestException(BadRequestException exception) {
 AnalyticsException _fromForbiddenException(ForbiddenException exception) {
   return UnknownException(
     'Forbidden from accessing the Pinpoint resource.',
-    recoverySuggestion:
-        'Please ensure Analytics is properly configured in your amplifyconfiguration.dart file and that unauthenticated guest access is allowed or an authorized user is signed in.',
+    recoverySuggestion: 'Please ensure Analytics is properly configured in your amplifyconfiguration.dart file and that unauthenticated guest access is allowed or an authorized user is signed in.',
     underlyingException: exception,
   );
 }

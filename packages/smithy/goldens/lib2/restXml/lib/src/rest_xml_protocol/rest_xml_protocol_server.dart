@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v2.rest_xml_protocol.rest_xml_protocol_client; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -1169,10 +1169,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _allQueryStringTypesProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(AllQueryStringTypesInputPayload),
-              )
-              as AllQueryStringTypesInputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(AllQueryStringTypesInputPayload),
+          ) as AllQueryStringTypesInputPayload);
       final input = AllQueryStringTypesInput.fromRequest(
         payload,
         awsRequest,
@@ -1202,10 +1201,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _bodyWithXmlNameProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(BodyWithXmlNameInputOutput),
-              )
-              as BodyWithXmlNameInputOutput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(BodyWithXmlNameInputOutput),
+          ) as BodyWithXmlNameInputOutput);
       final input = BodyWithXmlNameInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -1282,10 +1280,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _constantQueryStringProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(ConstantQueryStringInputPayload),
-              )
-              as ConstantQueryStringInputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(ConstantQueryStringInputPayload),
+          ) as ConstantQueryStringInputPayload);
       final input = ConstantQueryStringInput.fromRequest(
         payload,
         awsRequest,
@@ -1315,10 +1312,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _datetimeOffsetsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.datetimeOffsets(input, context);
       const statusCode = 200;
@@ -1346,10 +1342,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _emptyInputAndEmptyOutputProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(EmptyInputAndEmptyOutputInput),
-              )
-              as EmptyInputAndEmptyOutputInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(EmptyInputAndEmptyOutputInput),
+          ) as EmptyInputAndEmptyOutputInput);
       final input = EmptyInputAndEmptyOutputInput.fromRequest(
         payload,
         awsRequest,
@@ -1382,10 +1377,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _endpointOperationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.endpointOperation(input, context);
       const statusCode = 200;
@@ -1488,10 +1482,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _flattenedXmlMapProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(FlattenedXmlMapInputOutput),
-              )
-              as FlattenedXmlMapInputOutput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(FlattenedXmlMapInputOutput),
+          ) as FlattenedXmlMapInputOutput);
       final input = FlattenedXmlMapInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -1525,12 +1518,11 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _flattenedXmlMapWithXmlNameProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  FlattenedXmlMapWithXmlNameInputOutput,
-                ),
-              )
-              as FlattenedXmlMapWithXmlNameInputOutput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(
+              FlattenedXmlMapWithXmlNameInputOutput,
+            ),
+          ) as FlattenedXmlMapWithXmlNameInputOutput);
       final input = FlattenedXmlMapWithXmlNameInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -1603,10 +1595,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _fractionalSecondsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.fractionalSeconds(input, context);
       const statusCode = 200;
@@ -1634,10 +1625,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _greetingWithErrorsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.greetingWithErrors(input, context);
       const statusCode = 200;
@@ -1693,10 +1683,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _httpPayloadTraitsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType.nullable(_i5.Uint8List),
-              )
-              as _i5.Uint8List?);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType.nullable(_i5.Uint8List),
+          ) as _i5.Uint8List?);
       final input = HttpPayloadTraitsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -1817,10 +1806,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _httpPayloadWithStructureProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType.nullable(NestedPayload),
-              )
-              as NestedPayload?);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType.nullable(NestedPayload),
+          ) as NestedPayload?);
       final input = HttpPayloadWithStructureInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -1853,10 +1841,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _httpPayloadWithXmlNameProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType.nullable(PayloadWithXmlName),
-              )
-              as PayloadWithXmlName?);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType.nullable(PayloadWithXmlName),
+          ) as PayloadWithXmlName?);
       final input = HttpPayloadWithXmlNameInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -1977,12 +1964,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _httpPrefixHeadersProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  HttpPrefixHeadersInputOutputPayload,
-                ),
-              )
-              as HttpPrefixHeadersInputOutputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(HttpPrefixHeadersInputOutputPayload),
+          ) as HttpPrefixHeadersInputOutputPayload);
       final input = HttpPrefixHeadersInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -2021,12 +2005,11 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _httpRequestWithFloatLabelsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  HttpRequestWithFloatLabelsInputPayload,
-                ),
-              )
-              as HttpRequestWithFloatLabelsInputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(
+              HttpRequestWithFloatLabelsInputPayload,
+            ),
+          ) as HttpRequestWithFloatLabelsInputPayload);
       final input = HttpRequestWithFloatLabelsInput.fromRequest(
         payload,
         awsRequest,
@@ -2112,12 +2095,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _httpRequestWithLabelsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  HttpRequestWithLabelsInputPayload,
-                ),
-              )
-              as HttpRequestWithLabelsInputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(HttpRequestWithLabelsInputPayload),
+          ) as HttpRequestWithLabelsInputPayload);
       final input = HttpRequestWithLabelsInput.fromRequest(
         payload,
         awsRequest,
@@ -2215,10 +2195,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _httpResponseCodeProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.httpResponseCode(input, context);
       const statusCode = 200;
@@ -2283,12 +2262,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _inputAndOutputWithHeadersProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  InputAndOutputWithHeadersIoPayload,
-                ),
-              )
-              as InputAndOutputWithHeadersIoPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(InputAndOutputWithHeadersIoPayload),
+          ) as InputAndOutputWithHeadersIoPayload);
       final input = InputAndOutputWithHeadersIo.fromRequest(
         payload,
         awsRequest,
@@ -2351,9 +2327,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
         context.response.headers['X-TimestampList'] = output
             .headerTimestampList!
             .map(
-              (el) => _i1.Timestamp(
-                el,
-              ).format(_i1.TimestampFormat.httpDate).toString(),
+              (el) =>
+                  _i1.Timestamp(el)
+                      .format(_i1.TimestampFormat.httpDate)
+                      .toString(),
             )
             .map((el) => _i1.sanitizeHeader(el, isTimestampList: true))
             .join(', ');
@@ -2391,12 +2368,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _nestedXmlMapsProtocol.contentType;
     try {
-      final payload =
-          (await _nestedXmlMapsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(NestedXmlMapsInputOutput),
-              )
-              as NestedXmlMapsInputOutput);
+      final payload = (await _nestedXmlMapsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(NestedXmlMapsInputOutput),
+      ) as NestedXmlMapsInputOutput);
       final input = NestedXmlMapsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -2428,10 +2403,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _noInputAndNoOutputProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.noInputAndNoOutput(input, context);
       const statusCode = 200;
@@ -2457,10 +2431,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _noInputAndOutputProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.noInputAndOutput(input, context);
       const statusCode = 200;
@@ -2490,10 +2463,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _nullAndEmptyHeadersClientProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(NullAndEmptyHeadersIoPayload),
-              )
-              as NullAndEmptyHeadersIoPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(NullAndEmptyHeadersIoPayload),
+          ) as NullAndEmptyHeadersIoPayload);
       final input = NullAndEmptyHeadersIo.fromRequest(
         payload,
         awsRequest,
@@ -2539,10 +2511,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _nullAndEmptyHeadersServerProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(NullAndEmptyHeadersIoPayload),
-              )
-              as NullAndEmptyHeadersIoPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(NullAndEmptyHeadersIoPayload),
+          ) as NullAndEmptyHeadersIoPayload);
       final input = NullAndEmptyHeadersIo.fromRequest(
         payload,
         awsRequest,
@@ -2628,12 +2599,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _putWithContentEncodingProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  PutWithContentEncodingInputPayload,
-                ),
-              )
-              as PutWithContentEncodingInputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(PutWithContentEncodingInputPayload),
+          ) as PutWithContentEncodingInputPayload);
       final input = PutWithContentEncodingInput.fromRequest(
         payload,
         awsRequest,
@@ -2708,12 +2676,11 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _queryParamsAsStringListMapProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  QueryParamsAsStringListMapInputPayload,
-                ),
-              )
-              as QueryParamsAsStringListMapInputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(
+              QueryParamsAsStringListMapInputPayload,
+            ),
+          ) as QueryParamsAsStringListMapInputPayload);
       final input = QueryParamsAsStringListMapInput.fromRequest(
         payload,
         awsRequest,
@@ -2744,10 +2711,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _queryPrecedenceProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(QueryPrecedenceInputPayload),
-              )
-              as QueryPrecedenceInputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(QueryPrecedenceInputPayload),
+          ) as QueryPrecedenceInputPayload);
       final input = QueryPrecedenceInput.fromRequest(
         payload,
         awsRequest,
@@ -2777,10 +2743,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _recursiveShapesProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(RecursiveShapesInputOutput),
-              )
-              as RecursiveShapesInputOutput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(RecursiveShapesInputOutput),
+          ) as RecursiveShapesInputOutput);
       final input = RecursiveShapesInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -2812,12 +2777,11 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _simpleScalarPropertiesProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  SimpleScalarPropertiesInputOutputPayload,
-                ),
-              )
-              as SimpleScalarPropertiesInputOutputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(
+              SimpleScalarPropertiesInputOutputPayload,
+            ),
+          ) as SimpleScalarPropertiesInputOutputPayload);
       final input = SimpleScalarPropertiesInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -2853,10 +2817,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _timestampFormatHeadersProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(TimestampFormatHeadersIoPayload),
-              )
-              as TimestampFormatHeadersIoPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(TimestampFormatHeadersIoPayload),
+          ) as TimestampFormatHeadersIoPayload);
       final input = TimestampFormatHeadersIo.fromRequest(
         payload,
         awsRequest,
@@ -2922,12 +2885,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _xmlAttributesProtocol.contentType;
     try {
-      final payload =
-          (await _xmlAttributesProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlAttributesInputOutput),
-              )
-              as XmlAttributesInputOutput);
+      final payload = (await _xmlAttributesProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlAttributesInputOutput),
+      ) as XmlAttributesInputOutput);
       final input = XmlAttributesInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -2959,12 +2920,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _xmlAttributesOnPayloadProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType.nullable(
-                  XmlAttributesInputOutput,
-                ),
-              )
-              as XmlAttributesInputOutput?);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType.nullable(XmlAttributesInputOutput),
+          ) as XmlAttributesInputOutput?);
       final input = XmlAttributesOnPayloadInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -2994,12 +2952,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _xmlBlobsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlBlobsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlBlobsInputOutput),
-              )
-              as XmlBlobsInputOutput);
+      final payload = (await _xmlBlobsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlBlobsInputOutput),
+      ) as XmlBlobsInputOutput);
       final input = XmlBlobsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3029,12 +2985,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _xmlEmptyBlobsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlEmptyBlobsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlBlobsInputOutput),
-              )
-              as XmlBlobsInputOutput);
+      final payload = (await _xmlEmptyBlobsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlBlobsInputOutput),
+      ) as XmlBlobsInputOutput);
       final input = XmlBlobsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3064,12 +3018,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _xmlEmptyListsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlEmptyListsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlListsInputOutput),
-              )
-              as XmlListsInputOutput);
+      final payload = (await _xmlEmptyListsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlListsInputOutput),
+      ) as XmlListsInputOutput);
       final input = XmlListsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3099,12 +3051,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _xmlEmptyMapsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlEmptyMapsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlMapsInputOutput),
-              )
-              as XmlMapsInputOutput);
+      final payload = (await _xmlEmptyMapsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlMapsInputOutput),
+      ) as XmlMapsInputOutput);
       final input = XmlMapsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3136,10 +3086,9 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     try {
       final payload =
           (await _xmlEmptyStringsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlEmptyStringsInputOutput),
-              )
-              as XmlEmptyStringsInputOutput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(XmlEmptyStringsInputOutput),
+          ) as XmlEmptyStringsInputOutput);
       final input = XmlEmptyStringsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3168,12 +3117,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _xmlEnumsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlEnumsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlEnumsInputOutput),
-              )
-              as XmlEnumsInputOutput);
+      final payload = (await _xmlEnumsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlEnumsInputOutput),
+      ) as XmlEnumsInputOutput);
       final input = XmlEnumsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3202,12 +3149,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _xmlIntEnumsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlIntEnumsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlIntEnumsInputOutput),
-              )
-              as XmlIntEnumsInputOutput);
+      final payload = (await _xmlIntEnumsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlIntEnumsInputOutput),
+      ) as XmlIntEnumsInputOutput);
       final input = XmlIntEnumsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3236,12 +3181,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _xmlListsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlListsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlListsInputOutput),
-              )
-              as XmlListsInputOutput);
+      final payload = (await _xmlListsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlListsInputOutput),
+      ) as XmlListsInputOutput);
       final input = XmlListsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3270,12 +3213,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _xmlMapsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlMapsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlMapsInputOutput),
-              )
-              as XmlMapsInputOutput);
+      final payload = (await _xmlMapsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlMapsInputOutput),
+      ) as XmlMapsInputOutput);
       final input = XmlMapsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3305,12 +3246,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _xmlMapsXmlNameProtocol.contentType;
     try {
-      final payload =
-          (await _xmlMapsXmlNameProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlMapsXmlNameInputOutput),
-              )
-              as XmlMapsXmlNameInputOutput);
+      final payload = (await _xmlMapsXmlNameProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlMapsXmlNameInputOutput),
+      ) as XmlMapsXmlNameInputOutput);
       final input = XmlMapsXmlNameInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3340,12 +3279,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _xmlNamespacesProtocol.contentType;
     try {
-      final payload =
-          (await _xmlNamespacesProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlNamespacesInputOutput),
-              )
-              as XmlNamespacesInputOutput);
+      final payload = (await _xmlNamespacesProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlNamespacesInputOutput),
+      ) as XmlNamespacesInputOutput);
       final input = XmlNamespacesInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3375,12 +3312,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _xmlTimestampsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlTimestampsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlTimestampsInputOutput),
-              )
-              as XmlTimestampsInputOutput);
+      final payload = (await _xmlTimestampsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlTimestampsInputOutput),
+      ) as XmlTimestampsInputOutput);
       final input = XmlTimestampsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -3409,12 +3344,10 @@ class _RestXmlProtocolServer extends _i1.HttpServer<RestXmlProtocolServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _xmlUnionsProtocol.contentType;
     try {
-      final payload =
-          (await _xmlUnionsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(XmlUnionsInputOutput),
-              )
-              as XmlUnionsInputOutput);
+      final payload = (await _xmlUnionsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(XmlUnionsInputOutput),
+      ) as XmlUnionsInputOutput);
       final input = XmlUnionsInputOutput.fromRequest(
         payload,
         awsRequest,

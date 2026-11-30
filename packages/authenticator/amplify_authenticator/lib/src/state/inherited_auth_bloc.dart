@@ -3,7 +3,7 @@
 
 import 'package:amplify_authenticator/src/blocs/auth/auth_bloc.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class InheritedAuthBloc extends InheritedWidget {
   const InheritedAuthBloc({

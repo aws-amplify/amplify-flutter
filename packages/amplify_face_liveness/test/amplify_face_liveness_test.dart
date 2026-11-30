@@ -147,9 +147,8 @@ void main() {
       return [null];
     });
 
-    await liveness(
-      TemporaryCredentials('akid', 'secret', 'token', expiration),
-    ).start(sessionId: 'session', region: 'us-east-1');
+    await liveness(TemporaryCredentials('akid', 'secret', 'token', expiration))
+        .start(sessionId: 'session', region: 'us-east-1');
 
     expect(fetched?.accessKeyId, 'akid');
     expect(fetched?.secretAccessKey, 'secret');
@@ -191,15 +190,13 @@ void main() {
       return [null];
     });
 
-    final first = liveness(
-      const StaticCredentials('first', 'secret'),
-    ).start(sessionId: 'session', region: 'us-east-1');
+    final first = liveness(const StaticCredentials('first', 'secret'))
+        .start(sessionId: 'session', region: 'us-east-1');
     await pumpEventQueue();
 
     await expectLater(
-      liveness(
-        const StaticCredentials('second', 'secret'),
-      ).start(sessionId: 'other', region: 'us-east-1'),
+      liveness(const StaticCredentials('second', 'secret'))
+          .start(sessionId: 'other', region: 'us-east-1'),
       throwsA(
         isA<FaceLivenessException>().having(
           (e) => e.code,

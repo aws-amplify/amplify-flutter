@@ -62,16 +62,15 @@ class CognitoAuthStateMachine
   @override
   StateMachineToken mapEventToMachine(AuthEvent event) {
     return switch (event) {
-          ConfigurationEvent _ => ConfigurationStateMachine.type,
-          CredentialStoreEvent _ => CredentialStoreStateMachine.type,
-          FetchAuthSessionEvent _ => FetchAuthSessionStateMachine.type,
-          HostedUiEvent _ => HostedUiStateMachine.type,
-          SignInEvent _ => SignInStateMachine.type,
-          SignOutEvent _ => SignOutStateMachine.type,
-          SignUpEvent _ => SignUpStateMachine.type,
-          TotpSetupEvent _ => TotpSetupStateMachine.type,
-        }
-        as StateMachineToken;
+      ConfigurationEvent _ => ConfigurationStateMachine.type,
+      CredentialStoreEvent _ => CredentialStoreStateMachine.type,
+      FetchAuthSessionEvent _ => FetchAuthSessionStateMachine.type,
+      HostedUiEvent _ => HostedUiStateMachine.type,
+      SignInEvent _ => SignInStateMachine.type,
+      SignOutEvent _ => SignOutStateMachine.type,
+      SignUpEvent _ => SignUpStateMachine.type,
+      TotpSetupEvent _ => TotpSetupStateMachine.type,
+    } as StateMachineToken;
   }
 
   /// Loads credentials from the credential store (which may be

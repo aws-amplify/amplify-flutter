@@ -18,9 +18,7 @@ import 'package:amplify_record_cache_dart/src/client/record_client.dart';
 /// {@endtemplate}
 final class AutoFlushScheduler {
   /// {@macro amplify_record_cache.auto_flush_scheduler}
-  AutoFlushScheduler({required Duration interval, required RecordClient client})
-    : _interval = interval,
-      _client = client;
+  AutoFlushScheduler({required this._interval, required this._client});
 
   final Duration _interval;
   final RecordClient _client;

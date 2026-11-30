@@ -60,13 +60,8 @@ void main() {
     test('keeps controller alive', () async {
       final controller = StreamController<int>();
       expect(
-        Stream.fromIterable([
-          1,
-          2,
-          3,
-          4,
-          5,
-        ]).forward(controller, closeWhenDone: false),
+        Stream.fromIterable([1, 2, 3, 4, 5])
+            .forward(controller, closeWhenDone: false),
         completes,
       );
       await expectLater(controller.stream, emitsInOrder([1, 2, 3, 4, 5]));

@@ -31,18 +31,15 @@ class SessionManager {
   /// {@template amplify_analytics_pinpoint_dart.session_manager_constructor}
   /// {@macro amplify_analytics_pinpoint_dart.session_manager}
   ///
-  /// The parameters: [onSessionStart] and [onSessionEnd] are callbacks to
+  /// The parameters: [_onSessionStart] and [_onSessionEnd] are callbacks to
   /// allow parent classes to react to session events.
   /// {@endtemplate}
   SessionManager({
-    required String fixedEndpointId,
-    AppLifecycleProvider? appLifecycleProvider,
-    required OnSessionUpdated onSessionStart,
-    required OnSessionUpdated onSessionEnd,
-  }) : _fixedEndpointId = fixedEndpointId,
-       _appLifecycleProvider = appLifecycleProvider,
-       _onSessionStart = onSessionStart,
-       _onSessionEnd = onSessionEnd {
+    required this._fixedEndpointId,
+    this._appLifecycleProvider,
+    required this._onSessionStart,
+    required this._onSessionEnd,
+  }) {
     _appLifecycleProvider?.setOnForegroundListener(startSession);
     _appLifecycleProvider?.setOnBackgroundListener(stopSession);
   }
@@ -110,10 +107,9 @@ class SessionManager {
 class _SessionCreator {
   @visibleForTesting
   const _SessionCreator({
-    required int startTimeMilliseconds,
-    required SessionBuilder sessionBuilder,
-  }) : _startTimeMilliseconds = startTimeMilliseconds,
-       _sessionBuilder = sessionBuilder;
+    required this._startTimeMilliseconds,
+    required this._sessionBuilder,
+  });
 
   factory _SessionCreator.createSession(String fixedEndpointId) {
     final curTime = DateTime.now();

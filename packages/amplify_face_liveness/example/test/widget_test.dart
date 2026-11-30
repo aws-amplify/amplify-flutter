@@ -4,10 +4,9 @@
 import 'package:amplify_face_liveness/amplify_face_liveness.dart';
 import 'package:amplify_face_liveness_example/main.dart';
 import 'package:amplify_foundation_dart/amplify_foundation_dart.dart';
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _startChannel =
     'dev.flutter.pigeon.amplify_face_liveness.AmplifyFaceLivenessHostApi.start';

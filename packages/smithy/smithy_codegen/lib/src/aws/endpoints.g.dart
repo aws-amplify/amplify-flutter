@@ -10263,8 +10263,7 @@ const _$_awsEndpointsJsonLiteral = {
             'ca-central-1': {
               'variants': [
                 {
-                  'hostname':
-                      'servicecatalog-appregistry-fips.ca-central-1.amazonaws.com',
+                  'hostname': 'servicecatalog-appregistry-fips.ca-central-1.amazonaws.com',
                   'tags': ['fips'],
                 },
               ],

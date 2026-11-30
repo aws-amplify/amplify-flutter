@@ -35,45 +35,41 @@ void main() {
     expect(clearFuture, completes);
   });
 
-  test(
-    'A PlatformException for a failed API call results in the corresponding DataStoreException',
-    () async {
-      binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        dataStoreChannel,
-        (MethodCall methodCall) async {
-          throw PlatformException(
-            code: 'DataStoreException',
-            details: {
-              'message': 'Clear failed for whatever known reason',
-              'recoverySuggestion': 'some insightful suggestion',
-              'underlyingException': 'Act of God',
-            },
-          );
+  test('A PlatformException for a failed API call results in the corresponding DataStoreException', () async {
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(dataStoreChannel, (
+      MethodCall methodCall,
+    ) async {
+      throw PlatformException(
+        code: 'DataStoreException',
+        details: {
+          'message': 'Clear failed for whatever known reason',
+          'recoverySuggestion': 'some insightful suggestion',
+          'underlyingException': 'Act of God',
         },
       );
-      expect(
-        () => dataStore.clear(),
-        throwsA(
-          isA<DataStoreException>()
-              .having(
-                (exception) => exception.message,
-                'message',
-                'Clear failed for whatever known reason',
-              )
-              .having(
-                (exception) => exception.recoverySuggestion,
-                'recoverySuggestion',
-                'some insightful suggestion',
-              )
-              .having(
-                (exception) => exception.underlyingException,
-                'underlyingException',
-                'Act of God',
-              ),
-        ),
-      );
-    },
-  );
+    });
+    expect(
+      () => dataStore.clear(),
+      throwsA(
+        isA<DataStoreException>()
+            .having(
+              (exception) => exception.message,
+              'message',
+              'Clear failed for whatever known reason',
+            )
+            .having(
+              (exception) => exception.recoverySuggestion,
+              'recoverySuggestion',
+              'some insightful suggestion',
+            )
+            .having(
+              (exception) => exception.underlyingException,
+              'underlyingException',
+              'Act of God',
+            ),
+      ),
+    );
+  });
 
   test(
     'An unrecognized PlatformException results in a generic DataStoreException',

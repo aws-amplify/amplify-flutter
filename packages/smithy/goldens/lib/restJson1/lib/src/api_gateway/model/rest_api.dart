@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v1.api_gateway.model.rest_api; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -137,106 +137,80 @@ class RestApiRestJson1Serializer
       }
       switch (key) {
         case 'apiKeySource':
-          result.apiKeySource =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(ApiKeySourceType),
-                  )
-                  as ApiKeySourceType);
+          result.apiKeySource = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(ApiKeySourceType),
+          ) as ApiKeySourceType);
         case 'binaryMediaTypes':
           result.binaryMediaTypes.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i2.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i2.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i2.BuiltList, [FullType(String)]),
+            ) as _i2.BuiltList<String>),
           );
         case 'createdDate':
-          result.createdDate =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DateTime),
-                  )
-                  as DateTime);
+          result.createdDate = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime);
         case 'description':
-          result.description =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.description = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'disableExecuteApiEndpoint':
-          result.disableExecuteApiEndpoint =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.disableExecuteApiEndpoint = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'endpointConfiguration':
           result.endpointConfiguration.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EndpointConfiguration),
-                )
-                as EndpointConfiguration),
+              value,
+              specifiedType: const FullType(EndpointConfiguration),
+            ) as EndpointConfiguration),
           );
         case 'id':
-          result.id =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.id = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'minimumCompressionSize':
-          result.minimumCompressionSize =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.minimumCompressionSize = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'name':
-          result.name =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.name = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'policy':
-          result.policy =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.policy = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'tags':
           result.tags.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i2.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i2.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i2.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i2.BuiltMap<String, String>),
           );
         case 'version':
-          result.version =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.version = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'warnings':
           result.warnings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i2.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i2.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i2.BuiltList, [FullType(String)]),
+            ) as _i2.BuiltList<String>),
           );
       }
     }

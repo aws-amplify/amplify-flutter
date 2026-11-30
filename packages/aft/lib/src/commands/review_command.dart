@@ -61,8 +61,7 @@ class ReviewCommand extends AmplifyCommand {
       ..addOption(
         'ref',
         abbr: 'r',
-        help:
-            'The PR reference. Can be a PR number or URL. Defaults to the current branch.',
+        help: 'The PR reference. Can be a PR number or URL. Defaults to the current branch.',
       )
       ..addOption(
         'priority',

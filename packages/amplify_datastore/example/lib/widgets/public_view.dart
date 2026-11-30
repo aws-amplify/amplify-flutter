@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:amplify_datastore_example/main.dart';
 import 'package:amplify_datastore_example/models/ModelProvider.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PublicView extends StatefulWidget {
   const PublicView({super.key, this.isAmplifyConfigured = false});
@@ -83,21 +83,19 @@ class _PublicViewState extends State<PublicView>
       });
     });
 
-    Amplify.DataStore.observeQuery(Post.classType).listen((
-      QuerySnapshot<Post> snapshot,
-    ) {
-      setState(() {
-        _posts = snapshot.items;
-      });
-    });
+    Amplify.DataStore.observeQuery(Post.classType)
+        .listen((QuerySnapshot<Post> snapshot) {
+          setState(() {
+            _posts = snapshot.items;
+          });
+        });
 
-    Amplify.DataStore.observeQuery(Comment.classType).listen((
-      QuerySnapshot<Comment> snapshot,
-    ) {
-      setState(() {
-        _comments = snapshot.items;
-      });
-    });
+    Amplify.DataStore.observeQuery(Comment.classType)
+        .listen((QuerySnapshot<Comment> snapshot) {
+          setState(() {
+            _comments = snapshot.items;
+          });
+        });
 
     // setup streams
     postStream = Amplify.DataStore.observe(Post.classType);

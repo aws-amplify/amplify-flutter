@@ -259,14 +259,12 @@ class Repo {
         continue;
       }
       affectedPackages.add(package);
-      await File(
-        p.join(package.path, 'pubspec.yaml'),
-      ).writeAsString(package.pubspecInfo.pubspecYamlEditor.toString());
+      await File(p.join(package.path, 'pubspec.yaml'))
+          .writeAsString(package.pubspecInfo.pubspecYamlEditor.toString());
       final changelogUpdate = changelogUpdates[package];
       if (changelogUpdate != null && changelogUpdate.hasUpdate) {
-        await File(
-          p.join(package.path, 'CHANGELOG.md'),
-        ).writeAsString(changelogUpdate.toString());
+        await File(p.join(package.path, 'CHANGELOG.md'))
+            .writeAsString(changelogUpdate.toString());
       }
     }
     return affectedPackages;

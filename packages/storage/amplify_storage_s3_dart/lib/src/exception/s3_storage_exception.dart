@@ -12,12 +12,13 @@ const _httpErrorRecoveryMessage =
     'HTTP error returned from service, review the `underlyingException` for details.';
 
 /// The exception thrown when cancel a controllable operation.
-const s3ControllableOperationCanceledException = StorageOperationCanceledException(
-  'The operation has been canceled.',
-  recoverySuggestion:
-      'This is expected when you call cancel() on a storage operation. This'
-      ' exception allows you to take further action when an operation is canceled.',
-);
+const s3ControllableOperationCanceledException =
+    StorageOperationCanceledException(
+      'The operation has been canceled.',
+      recoverySuggestion:
+          'This is expected when you call cancel() on a storage operation. This'
+          ' exception allows you to take further action when an operation is canceled.',
+    );
 
 /// The exception thrown when attempt to use acceleration endpoint with a bucket
 /// that has dots in its name.

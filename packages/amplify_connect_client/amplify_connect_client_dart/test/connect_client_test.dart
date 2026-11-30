@@ -269,9 +269,9 @@ void main() {
       expect(capture, hasLength(1));
     });
 
-    Future<void> identify(UserProfile profile) => _client(
-      httpClient: _mock(capture: []),
-    ).identifyUser(userProfile: profile);
+    Future<void> identify(UserProfile profile) =>
+        _client(httpClient: _mock(capture: []))
+            .identifyUser(userProfile: profile);
 
     final overLimitProfiles = <String, UserProfile>{
       'email': UserProfile(email: tooLong),

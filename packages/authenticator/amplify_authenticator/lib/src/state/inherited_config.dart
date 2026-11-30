@@ -3,7 +3,7 @@
 
 import 'package:amplify_flutter/amplify_flutter.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class InheritedConfig extends InheritedWidget {
   const InheritedConfig({

@@ -41,19 +41,16 @@ void main() {
       },
     );
 
-    test(
-      'converts RecordCacheLimitExceededException to KinesisLimitExceededException',
-      () {
-        const cause = RecordCacheLimitExceededException(
-          'cache full',
-          'flush first',
-        );
-        final result = AmplifyKinesisException.from(cause);
-        expect(result, isA<KinesisLimitExceededException>());
-        expect(result.message, 'cache full');
-        expect(result.recoverySuggestion, 'flush first');
-      },
-    );
+    test('converts RecordCacheLimitExceededException to KinesisLimitExceededException', () {
+      const cause = RecordCacheLimitExceededException(
+        'cache full',
+        'flush first',
+      );
+      final result = AmplifyKinesisException.from(cause);
+      expect(result, isA<KinesisLimitExceededException>());
+      expect(result.message, 'cache full');
+      expect(result.recoverySuggestion, 'flush first');
+    });
 
     test('converts unknown Exception to KinesisUnknownException', () {
       final cause = Exception('something unexpected');

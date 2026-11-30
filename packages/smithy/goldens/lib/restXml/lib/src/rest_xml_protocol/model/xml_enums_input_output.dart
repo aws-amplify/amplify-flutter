@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v1.rest_xml_protocol.model.xml_enums_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -121,36 +121,27 @@ class XmlEnumsInputOutputRestXmlSerializer
       }
       switch (key) {
         case 'fooEnum1':
-          result.fooEnum1 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum1 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'fooEnum2':
-          result.fooEnum2 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum2 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'fooEnum3':
-          result.fooEnum3 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum3 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'fooEnumList':
           result.fooEnumList.replace(
             (const _i1.XmlBuiltListSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i3.BuiltList<FooEnum>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [FullType(FooEnum)]),
+            ) as _i3.BuiltList<FooEnum>),
           );
         case 'fooEnumMap':
           result.fooEnumMap.replace(
@@ -166,13 +157,10 @@ class XmlEnumsInputOutputRestXmlSerializer
         case 'fooEnumSet':
           result.fooEnumSet.replace(
             (const _i1.XmlBuiltSetSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltSet, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i3.BuiltSet<FooEnum>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltSet, [FullType(FooEnum)]),
+            ) as _i3.BuiltSet<FooEnum>),
           );
       }
     }

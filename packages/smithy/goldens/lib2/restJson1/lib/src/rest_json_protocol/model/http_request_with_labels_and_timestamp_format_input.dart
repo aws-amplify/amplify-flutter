@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v2.rest_json_protocol.model.http_request_with_labels_and_timestamp_format_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -115,33 +115,33 @@ abstract class HttpRequestWithLabelsAndTimestampFormatInput
   String labelFor(String key) {
     switch (key) {
       case 'memberEpochSeconds':
-        return _i1.Timestamp(
-          memberEpochSeconds,
-        ).format(_i1.TimestampFormat.epochSeconds).toString();
+        return _i1.Timestamp(memberEpochSeconds)
+            .format(_i1.TimestampFormat.epochSeconds)
+            .toString();
       case 'memberHttpDate':
-        return _i1.Timestamp(
-          memberHttpDate,
-        ).format(_i1.TimestampFormat.httpDate).toString();
+        return _i1.Timestamp(memberHttpDate)
+            .format(_i1.TimestampFormat.httpDate)
+            .toString();
       case 'memberDateTime':
-        return _i1.Timestamp(
-          memberDateTime,
-        ).format(_i1.TimestampFormat.dateTime).toString();
+        return _i1.Timestamp(memberDateTime)
+            .format(_i1.TimestampFormat.dateTime)
+            .toString();
       case 'defaultFormat':
-        return _i1.Timestamp(
-          defaultFormat,
-        ).format(_i1.TimestampFormat.dateTime).toString();
+        return _i1.Timestamp(defaultFormat)
+            .format(_i1.TimestampFormat.dateTime)
+            .toString();
       case 'targetEpochSeconds':
-        return _i1.Timestamp(
-          targetEpochSeconds,
-        ).format(_i1.TimestampFormat.epochSeconds).toString();
+        return _i1.Timestamp(targetEpochSeconds)
+            .format(_i1.TimestampFormat.epochSeconds)
+            .toString();
       case 'targetHttpDate':
-        return _i1.Timestamp(
-          targetHttpDate,
-        ).format(_i1.TimestampFormat.httpDate).toString();
+        return _i1.Timestamp(targetHttpDate)
+            .format(_i1.TimestampFormat.httpDate)
+            .toString();
       case 'targetDateTime':
-        return _i1.Timestamp(
-          targetDateTime,
-        ).format(_i1.TimestampFormat.dateTime).toString();
+        return _i1.Timestamp(targetDateTime)
+            .format(_i1.TimestampFormat.dateTime)
+            .toString();
     }
     throw _i1.MissingLabelException(this, key);
   }

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v2.rest_xml_protocol.test.xml_unions_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -24,8 +24,7 @@ void main() {
         documentation: 'Serializes union struct member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlUnionsInputOutput>\n    <unionValue>\n       <structValue>\n          <stringValue>string</stringValue>\n          <booleanValue>true</booleanValue>\n          <byteValue>1</byteValue>\n          <shortValue>2</shortValue>\n          <integerValue>3</integerValue>\n          <longValue>4</longValue>\n          <floatValue>5.5</floatValue>\n          <doubleValue>6.5</doubleValue>\n       </structValue>\n    </unionValue>\n</XmlUnionsInputOutput>\n',
+        body: '<XmlUnionsInputOutput>\n    <unionValue>\n       <structValue>\n          <stringValue>string</stringValue>\n          <booleanValue>true</booleanValue>\n          <byteValue>1</byteValue>\n          <shortValue>2</shortValue>\n          <integerValue>3</integerValue>\n          <longValue>4</longValue>\n          <floatValue>5.5</floatValue>\n          <doubleValue>6.5</doubleValue>\n       </structValue>\n    </unionValue>\n</XmlUnionsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'unionValue': {
@@ -70,8 +69,7 @@ void main() {
         documentation: 'serialize union string member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlUnionsInputOutput>\n   <unionValue>\n      <stringValue>some string</stringValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
+        body: '<XmlUnionsInputOutput>\n   <unionValue>\n      <stringValue>some string</stringValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'unionValue': {'stringValue': 'some string'},
@@ -105,8 +103,7 @@ void main() {
         documentation: 'Serializes union boolean member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlUnionsInputOutput>\n   <unionValue>\n      <booleanValue>true</booleanValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
+        body: '<XmlUnionsInputOutput>\n   <unionValue>\n      <booleanValue>true</booleanValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'unionValue': {'booleanValue': true},
@@ -140,8 +137,7 @@ void main() {
         documentation: 'Serializes union member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlUnionsInputOutput>\n   <unionValue>\n      <unionValue>\n         <booleanValue>true</booleanValue>\n      </unionValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
+        body: '<XmlUnionsInputOutput>\n   <unionValue>\n      <unionValue>\n         <booleanValue>true</booleanValue>\n      </unionValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'unionValue': {
@@ -177,8 +173,7 @@ void main() {
         documentation: 'Serializes union struct member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlUnionsInputOutput>\n    <unionValue>\n       <structValue>\n          <stringValue>string</stringValue>\n          <booleanValue>true</booleanValue>\n          <byteValue>1</byteValue>\n          <shortValue>2</shortValue>\n          <integerValue>3</integerValue>\n          <longValue>4</longValue>\n          <floatValue>5.5</floatValue>\n          <doubleValue>6.5</doubleValue>\n       </structValue>\n    </unionValue>\n</XmlUnionsInputOutput>\n',
+        body: '<XmlUnionsInputOutput>\n    <unionValue>\n       <structValue>\n          <stringValue>string</stringValue>\n          <booleanValue>true</booleanValue>\n          <byteValue>1</byteValue>\n          <shortValue>2</shortValue>\n          <integerValue>3</integerValue>\n          <longValue>4</longValue>\n          <floatValue>5.5</floatValue>\n          <doubleValue>6.5</doubleValue>\n       </structValue>\n    </unionValue>\n</XmlUnionsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'unionValue': {
@@ -217,8 +212,7 @@ void main() {
         documentation: 'Serializes union string member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlUnionsInputOutput>\n   <unionValue>\n      <stringValue>some string</stringValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
+        body: '<XmlUnionsInputOutput>\n   <unionValue>\n      <stringValue>some string</stringValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'unionValue': {'stringValue': 'some string'},
@@ -246,8 +240,7 @@ void main() {
         documentation: 'Serializes union boolean member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlUnionsInputOutput>\n   <unionValue>\n      <booleanValue>true</booleanValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
+        body: '<XmlUnionsInputOutput>\n   <unionValue>\n      <booleanValue>true</booleanValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'unionValue': {'booleanValue': true},
@@ -275,8 +268,7 @@ void main() {
         documentation: 'Serializes union member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlUnionsInputOutput>\n   <unionValue>\n      <unionValue>\n         <booleanValue>true</booleanValue>\n      </unionValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
+        body: '<XmlUnionsInputOutput>\n   <unionValue>\n      <unionValue>\n         <booleanValue>true</booleanValue>\n      </unionValue>\n   </unionValue>\n</XmlUnionsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'unionValue': {
@@ -326,12 +318,10 @@ class XmlUnionsInputOutputRestXmlSerializer
       }
       switch (key) {
         case 'unionValue':
-          result.unionValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(XmlUnionShape),
-                  )
-                  as XmlUnionShape);
+          result.unionValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(XmlUnionShape),
+          ) as XmlUnionShape);
       }
     }
 

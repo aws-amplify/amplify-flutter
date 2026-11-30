@@ -3,8 +3,8 @@ description: Demonstrates how to use the amplify_push_notifications_pinpoint plu
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 environment:
-  sdk: ^3.11.0
-  flutter: ">=3.41.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   amplify_auth_cognito: ">=1.0.0-next.8 <1.0.0-next.9"
@@ -12,6 +12,7 @@ dependencies:
   amplify_push_notifications_pinpoint: ">=1.0.0-next.0 <1.0.0-next.1"
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
 
 dev_dependencies:
   amplify_lints: ^3.1.0
