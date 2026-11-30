@@ -36,9 +36,9 @@ import 'package:meta/meta.dart';
 class AmplifyConnectClient {
   /// {@macro amplify_connect_client.amplify_connect_client}
   ///
-  /// [_channelType] is the push channel for device registration, resolved by
+  /// `channelType` is the push channel for device registration, resolved by
   /// the wrapper from the platform and build mode; when null, [registerDevice]
-  /// throws [ConnectUnsupportedOperationException]. [_platform] and [_appVersion]
+  /// throws [ConnectUnsupportedOperationException]. `platform` and `appVersion`
   /// are optional device context.
   AmplifyConnectClient({
     required ConnectClientConfiguration configuration,

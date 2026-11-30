@@ -21,31 +21,26 @@ class S3DownloadTask {
   /// {@macro amplify_storage_s3_dart.download_task}
   ///
   /// {@template amplify_storage_s3_dart.download_task.pre_start}
-  /// [_preStart] is a function to run before starting the download task,
-  /// can be used as a precondition check. This function can throw exception
-  /// to terminate the download task, the exception will be forwarded to the
-  /// [result] Future.
+  /// `preStart` runs before the download and may enforce a precondition. If it
+  /// throws an exception, [result] completes with it.
   /// {@endtemplate}
   ///
   /// {@template amplify_storage_s3_dart.download_task.on_progress}
-  /// [_onProgress] is a function to receive [S3TransferProgress].
+  /// `onProgress` receives transfer progress updates.
   /// {@endtemplate}
   ///
   /// {@template amplify_storage_s3_dart.download_task.on_receiving_bytes}
-  /// [_onData] is a function to receive bytes from download response
-  /// body stream.
+  /// `onData` receives bytes from the download response body.
   /// {@endtemplate}
   ///
   /// {@template amplify_storage_s3_dart.download_task.on_done}
-  /// [_onDone] is a function to run when the download response body stream is
-  /// completed. This function can throw exception, which will be forwarded
-  /// to the [result] future.
+  /// `onDone` runs after the response body stream completes. If it throws an
+  /// exception, [result] completes with it.
   /// {@endtemplate}
   ///
   /// {@template amplify_storage_s3_dart.download_task.on_error}
-  /// [_onError] is a function to run when an error occurred during download.
-  /// This function doesn't handle the actual error, but only serves as a job
-  /// cleaner.
+  /// `onError` performs cleanup after a download error; it does not handle the
+  /// error.
   /// {@endtemplate}
   S3DownloadTask({
     required this._s3Client,

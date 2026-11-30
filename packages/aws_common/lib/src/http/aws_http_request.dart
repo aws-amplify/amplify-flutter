@@ -329,7 +329,7 @@ class AWSStreamedHttpRequest extends AWSBaseHttpRequest {
   ///
   /// {@template aws_common.aws_http_streamed_request_desc}
   /// For signed requests, [body] is read once, in chunks, as it is sent to AWS.
-  /// It is recommended that [_contentLength] be provided so that [body] does not
+  /// It is recommended that `contentLength` be provided so that [body] does not
   /// have to be read twice, since the content length must be known when
   /// calculating the signature.
   /// {@endtemplate}

@@ -31,7 +31,7 @@ class SessionManager {
   /// {@template amplify_analytics_pinpoint_dart.session_manager_constructor}
   /// {@macro amplify_analytics_pinpoint_dart.session_manager}
   ///
-  /// The parameters: [_onSessionStart] and [_onSessionEnd] are callbacks to
+  /// The `onSessionStart` and `onSessionEnd` parameters are callbacks that
   /// allow parent classes to react to session events.
   /// {@endtemplate}
   SessionManager({
