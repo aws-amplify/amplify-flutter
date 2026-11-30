@@ -1,6 +1,9 @@
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
 
+import 'package:amplify_foundation_dart/amplify_foundation_dart.dart';
+import 'package:meta/meta.dart';
+
 /// {@template amplify_record_cache.record_cache_exception}
 /// Internal error type used by RecordClient / RecordStorage.
 ///
@@ -60,4 +63,16 @@ final class RecordCacheValidationException extends RecordCacheException {
     super.recoverySuggestion, [
     super.cause,
   ]);
+}
+
+/// The credentials provider threw a [CredentialsException], which stopped
+/// the flush. Carries the provider's message and recovery suggestion.
+@experimental
+final class RecordCacheCredentialsException extends RecordCacheException {
+  /// Creates a [RecordCacheCredentialsException] wrapping [cause].
+  RecordCacheCredentialsException(CredentialsException cause)
+    : super(cause.message, cause.recoverySuggestion, cause);
+
+  @override
+  CredentialsException get cause => super.cause! as CredentialsException;
 }

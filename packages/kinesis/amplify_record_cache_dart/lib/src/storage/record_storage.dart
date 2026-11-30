@@ -95,6 +95,21 @@ abstract class RecordStorage {
         cachedSize = await doQueryCacheSize();
       });
 
+  /// Returns the largest record ID in storage, or `null` when it is empty.
+  ///
+  /// IDs only grow, so every record stored so far has an ID at or below it
+  /// and every later record an ID above it.
+  Future<int?> maxRecordId() =>
+      _wrap('Failed to read the largest record id', doMaxRecordId);
+
+  /// Deletes every record whose ID is at or below [id], in every stream,
+  /// and refreshes [cachedSize].
+  Future<void> deleteRecordsUpTo(int id) =>
+      _wrap('Failed to delete records from cache', () async {
+        await doDeleteRecordsUpTo(id);
+        cachedSize = await doQueryCacheSize();
+      });
+
   /// Increments the retry count for the specified records.
   Future<void> incrementRetryCount(Iterable<int> ids) => _wrap(
     'Failed to increment retry count',
@@ -125,6 +140,14 @@ abstract class RecordStorage {
   /// Deletes records by their IDs.
   @protected
   Future<void> doDeleteRecords(Iterable<int> ids);
+
+  /// Returns the largest record ID, or `null` when there are no records.
+  @protected
+  Future<int?> doMaxRecordId();
+
+  /// Deletes every record whose ID is at or below [id].
+  @protected
+  Future<void> doDeleteRecordsUpTo(int id);
 
   /// Increments the retry count for the specified records.
   @protected
