@@ -25,6 +25,7 @@ export 'src/model/record_input.dart';
 // Sender
 export 'src/sender/sender.dart';
 // Storage
+export 'src/storage/cache_identifier.dart';
 export 'src/storage/platform/record_storage_platform.dart';
 export 'src/storage/record_storage.dart';
 export 'src/storage/record_storage_memory.dart';

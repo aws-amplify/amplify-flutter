@@ -15,6 +15,7 @@ void main() {
     setUp(() {
       mockClient = _MockRecordClient();
       when(() => mockClient.flush()).thenAnswer((_) async => const FlushData());
+      when(() => mockClient.credentialsFailureStreak).thenReturn(0);
     });
 
     tearDown(() {

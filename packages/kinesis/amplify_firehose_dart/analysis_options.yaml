@@ -7,3 +7,5 @@ analyzer:
   exclude:
     - "lib/src/sdk/src/**"
     - 'lib/src/version.dart'
+  errors:
+    experimental_member_use: ignore
