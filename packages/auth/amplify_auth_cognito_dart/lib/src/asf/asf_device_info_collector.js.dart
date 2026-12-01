@@ -27,9 +27,8 @@ final class ASFDeviceInfoPlatform extends NativeASFDeviceInfoCollector {
   final AsyncMemoizer<PackageInfo> _packageInfoMemo = AsyncMemoizer();
   Future<PackageInfo> get _packageInfo => _packageInfoMemo.runOnce(() async {
     final cacheBuster = DateTime.now().millisecondsSinceEpoch;
-    final uri = Uri.parse(
-      url.join(_baseUrl, 'version.json'),
-    ).replace(queryParameters: {'cachebuster': cacheBuster.toString()});
+    final uri = Uri.parse(url.join(_baseUrl, 'version.json'))
+        .replace(queryParameters: {'cachebuster': cacheBuster.toString()});
     try {
       final versionResp = await AWSHttpRequest.get(uri).send().response;
       final versionJson = await versionResp.decodeBody();

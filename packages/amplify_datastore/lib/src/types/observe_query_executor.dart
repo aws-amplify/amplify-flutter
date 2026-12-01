@@ -9,16 +9,16 @@ import 'package:amplify_datastore_plugin_interface/amplify_datastore_plugin_inte
 import 'package:async/async.dart';
 import 'package:meta/meta.dart';
 
-typedef Query<T extends Model> =
-    Future<List<T>> Function(
-      ModelType<T> modelType, {
-      QueryPredicate? where,
-      QueryPagination? pagination,
-      List<QuerySortBy>? sortBy,
-    });
+typedef Query<T extends Model> = Future<List<T>> Function(
+  ModelType<T> modelType, {
+  QueryPredicate? where,
+  QueryPagination? pagination,
+  List<QuerySortBy>? sortBy,
+});
 
-typedef Observe<T extends Model> =
-    Stream<SubscriptionEvent<T>> Function(ModelType<T> modelType);
+typedef Observe<T extends Model> = Stream<SubscriptionEvent<T>> Function(
+  ModelType<T> modelType,
+);
 
 /// A class for handling observeQuery operations
 class ObserveQueryExecutor {

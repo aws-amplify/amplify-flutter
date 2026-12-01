@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.http_response_code_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -20,8 +20,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonHttpResponseCode',
-        documentation:
-            'Binds the http response code to an output structure. Note that\neven though all members are bound outside of the payload, an\nempty JSON object is serialized in the response. However,\nclients should be able to handle an empty JSON object or an\nempty payload without failing to deserialize a response.',
+        documentation: 'Binds the http response code to an output structure. Note that\neven though all members are bound outside of the payload, an\nempty JSON object is serialized in the response. However,\nclients should be able to handle an empty JSON object or an\nempty payload without failing to deserialize a response.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{}',
@@ -47,8 +46,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonHttpResponseCodeWithNoPayload',
-        documentation:
-            'This test ensures that clients gracefully handle cases where\nthe service responds with no payload rather than an empty JSON\nobject.',
+        documentation: 'This test ensures that clients gracefully handle cases where\nthe service responds with no payload rather than an empty JSON\nobject.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '',
@@ -98,12 +96,10 @@ class HttpResponseCodeOutputRestJson1Serializer
       }
       switch (key) {
         case 'Status':
-          result.status =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.status = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 

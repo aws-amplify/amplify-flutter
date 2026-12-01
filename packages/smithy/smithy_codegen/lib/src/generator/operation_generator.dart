@@ -246,9 +246,8 @@ class OperationGenerator extends LibraryGenerator<OperationShape>
   /// Adds the prefixed headers to the request's headers map.
   Code _httpPrefixedHeaders(HttpPrefixHeaders headers) {
     final mapShape = context.shapeFor(headers.member.target) as MapShape;
-    final mapRef = refer(
-      'input',
-    ).property(headers.member.dartName(ShapeType.structure));
+    final mapRef = refer('input')
+        .property(headers.member.dartName(ShapeType.structure));
     final isNullableMap = headers.member.isNullable(context, inputShape);
     final valueTarget = context.shapeFor(mapShape.value.target);
     return Block.of([
@@ -324,9 +323,8 @@ class OperationGenerator extends LibraryGenerator<OperationShape>
     final targetShape = context.shapeFor(queryParameters.target) as MapShape;
     final valueShape = context.shapeFor(targetShape.value.target);
     final isNullable = queryParameters.isNullable(context, inputShape);
-    final mapRef = refer(
-      'input',
-    ).property(queryParameters.dartName(ShapeType.structure));
+    final mapRef = refer('input')
+        .property(queryParameters.dartName(ShapeType.structure));
     var entriesRef = mapRef;
     if (isNullable) {
       entriesRef = entriesRef.nullChecked;
@@ -495,9 +493,9 @@ class OperationGenerator extends LibraryGenerator<OperationShape>
             ..returns = DartTypes.core.uri
             ..name = 'baseUri'
             ..type = MethodType.getter
-            ..body = refer(
-              '_baseUri',
-            ).ifNullThen(refer('endpoint').property('uri')).code,
+            ..body = refer('_baseUri')
+                .ifNullThen(refer('endpoint').property('uri'))
+                .code,
         );
       }
 

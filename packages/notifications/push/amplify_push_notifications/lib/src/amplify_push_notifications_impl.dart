@@ -60,9 +60,8 @@ final _needsConfigurationException = ConfigurationError(
   recoverySuggestion: 'Configure Amplify first.',
 );
 
-final AmplifyLogger _logger = AmplifyLogger.category(
-  Category.pushNotifications,
-).createChild('AmplifyPushNotification');
+final AmplifyLogger _logger = AmplifyLogger.category(Category.pushNotifications)
+    .createChild('AmplifyPushNotification');
 
 /// {@template amplify_push_notifications.amplify_push_notifications}
 /// Implementation of the Amplify Push Notifications category.
@@ -74,11 +73,10 @@ abstract class AmplifyPushNotifications
     extends PushNotificationsPluginInterface {
   /// {@macro amplify_push_notifications.amplify_push_notifications}
   AmplifyPushNotifications({
-    required ServiceProviderClient serviceProviderClient,
-    required Future<void> Function() backgroundProcessor,
+    required this._serviceProviderClient,
+    required this._backgroundProcessor,
     @visibleForTesting DependencyManager? dependencyManager,
-  }) : _serviceProviderClient = serviceProviderClient,
-       _backgroundProcessor = backgroundProcessor {
+  }) {
     if (dependencyManager == null) {
       _dependencyManager = DependencyManager();
       _dependencyManager
@@ -171,8 +169,7 @@ abstract class AmplifyPushNotifications
       if (callbackHandle == null) {
         throw const PushNotificationException(
           'Callback is not a global or static function',
-          recoverySuggestion:
-              'Make the callback function given to the API a top-level or a static function.',
+          recoverySuggestion: 'Make the callback function given to the API a top-level or a static function.',
         );
       }
       unawaited(
@@ -223,8 +220,7 @@ abstract class AmplifyPushNotifications
     if (notificationsConfig == null) {
       throw const PushNotificationException(
         'No Pinpoint plugin config available',
-        recoverySuggestion:
-            'Make sure to include missing or valid Push Notification configuration values',
+        recoverySuggestion: 'Make sure to include missing or valid Push Notification configuration values',
       );
     }
 

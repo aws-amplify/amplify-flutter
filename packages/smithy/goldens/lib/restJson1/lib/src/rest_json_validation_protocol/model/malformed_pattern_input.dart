@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v1.rest_json_validation_protocol.model.malformed_pattern_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -105,47 +105,37 @@ class MalformedPatternInputRestJson1Serializer
       }
       switch (key) {
         case 'evilString':
-          result.evilString =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.evilString = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'list':
           result.list.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [FullType(String)]),
+            ) as _i3.BuiltList<String>),
           );
         case 'map':
           result.map.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i3.BuiltMap<String, String>),
           );
         case 'string':
-          result.string =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.string = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'union':
-          result.union =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(PatternUnion),
-                  )
-                  as PatternUnion);
+          result.union = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(PatternUnion),
+          ) as PatternUnion);
       }
     }
 

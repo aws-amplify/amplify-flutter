@@ -66,21 +66,17 @@ void main() {
     },
   );
 
-  test(
-    'Unknown DataStoreException from MethodChannel is properly serialized and called',
-    () async {
-      await dataStoreChannel.invokeMockMethod("errorHandler", {
-        'badErrorFormat': 'badErrorFormat',
-      });
-      expect(
-        receivedException,
-        DataStoreException(
-          AmplifyExceptionMessages.missingExceptionMessage,
-          recoverySuggestion:
-              AmplifyExceptionMessages.missingRecoverySuggestion,
-          underlyingException: {'badErrorFormat': 'badErrorFormat'}.toString(),
-        ),
-      );
-    },
-  );
+  test('Unknown DataStoreException from MethodChannel is properly serialized and called', () async {
+    await dataStoreChannel.invokeMockMethod("errorHandler", {
+      'badErrorFormat': 'badErrorFormat',
+    });
+    expect(
+      receivedException,
+      DataStoreException(
+        AmplifyExceptionMessages.missingExceptionMessage,
+        recoverySuggestion: AmplifyExceptionMessages.missingRecoverySuggestion,
+        underlyingException: {'badErrorFormat': 'badErrorFormat'}.toString(),
+      ),
+    );
+  });
 }

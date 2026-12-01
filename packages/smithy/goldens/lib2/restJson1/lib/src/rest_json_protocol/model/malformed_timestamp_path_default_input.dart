@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v2.rest_json_protocol.model.malformed_timestamp_path_default_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -55,9 +55,9 @@ abstract class MalformedTimestampPathDefaultInput
   String labelFor(String key) {
     switch (key) {
       case 'timestamp':
-        return _i1.Timestamp(
-          timestamp,
-        ).format(_i1.TimestampFormat.dateTime).toString();
+        return _i1.Timestamp(timestamp)
+            .format(_i1.TimestampFormat.dateTime)
+            .toString();
     }
     throw _i1.MissingLabelException(this, key);
   }

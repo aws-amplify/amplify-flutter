@@ -58,36 +58,30 @@ void main() {
       fakePlatform.controller.sink.add([ConnectivityResult.none]);
     });
 
-    test(
-      'returns disconnected/connected while changing connection status among several states',
-      () {
-        expect(
-          stream,
-          emitsInOrder([
-            ConnectivityStatus.connected,
-            ConnectivityStatus.connected,
-            ConnectivityStatus.disconnected,
-            ConnectivityStatus.connected,
-          ]),
-        );
-        stream.listen(null);
-        fakePlatform.controller.sink.add([ConnectivityResult.wifi]);
-        fakePlatform.controller.sink.add([ConnectivityResult.vpn]);
-        fakePlatform.controller.sink.add([ConnectivityResult.none]);
-        fakePlatform.controller.sink.add([ConnectivityResult.mobile]);
-      },
-    );
+    test('returns disconnected/connected while changing connection status among several states', () {
+      expect(
+        stream,
+        emitsInOrder([
+          ConnectivityStatus.connected,
+          ConnectivityStatus.connected,
+          ConnectivityStatus.disconnected,
+          ConnectivityStatus.connected,
+        ]),
+      );
+      stream.listen(null);
+      fakePlatform.controller.sink.add([ConnectivityResult.wifi]);
+      fakePlatform.controller.sink.add([ConnectivityResult.vpn]);
+      fakePlatform.controller.sink.add([ConnectivityResult.none]);
+      fakePlatform.controller.sink.add([ConnectivityResult.mobile]);
+    });
 
-    test(
-      'returns connected when ConnectivityPlus returns multiple type of connection.',
-      () {
-        expect(stream, emitsInOrder([ConnectivityStatus.connected]));
-        stream.listen(null);
-        fakePlatform.controller.sink.add([
-          ConnectivityResult.wifi,
-          ConnectivityResult.vpn,
-        ]);
-      },
-    );
+    test('returns connected when ConnectivityPlus returns multiple type of connection.', () {
+      expect(stream, emitsInOrder([ConnectivityStatus.connected]));
+      stream.listen(null);
+      fakePlatform.controller.sink.add([
+        ConnectivityResult.wifi,
+        ConnectivityResult.vpn,
+      ]);
+    });
   });
 }

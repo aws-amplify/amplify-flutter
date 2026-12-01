@@ -11,6 +11,7 @@ const List<String> _ignoredRules = [
   'avoid_unused_constructor_parameters',
   'deprecated_member_use_from_same_package',
   'non_constant_identifier_names',
+  'prefer_initializing_formals',
   'unnecessary_library_name',
 ];
 

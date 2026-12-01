@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v1.api_gateway.api_gateway_client; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -60,12 +60,10 @@ class _ApiGatewayServer extends _i1.HttpServer<ApiGatewayServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _getRestApisProtocol.contentType;
     try {
-      final payload =
-          (await _getRestApisProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(GetRestApisRequestPayload),
-              )
-              as GetRestApisRequestPayload);
+      final payload = (await _getRestApisProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(GetRestApisRequestPayload),
+      ) as GetRestApisRequestPayload);
       final input = GetRestApisRequest.fromRequest(
         payload,
         awsRequest,

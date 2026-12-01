@@ -120,10 +120,9 @@ class TemporalDateTime implements Comparable<TemporalDateTime> {
 
   const TemporalDateTime._(
     this._dateTime, {
-    int nanoseconds = 0,
-    Duration? offset,
-  }) : _nanoseconds = nanoseconds,
-       _offset = offset;
+    this._nanoseconds = 0,
+    this._offset,
+  });
   final DateTime _dateTime;
   final int _nanoseconds;
   final Duration? _offset;

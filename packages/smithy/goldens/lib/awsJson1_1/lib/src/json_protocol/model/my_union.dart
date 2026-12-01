@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_1_v1.json_protocol.model.my_union; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -261,55 +261,47 @@ class MyUnionAwsJson11Serializer
       case 'blobValue':
         return MyUnionBlobValue$(
           (serializers.deserialize(
-                value,
-                specifiedType: const FullType(_i2.Uint8List),
-              )
-              as _i2.Uint8List),
+            value,
+            specifiedType: const FullType(_i2.Uint8List),
+          ) as _i2.Uint8List),
         );
       case 'timestampValue':
         return MyUnionTimestampValue$(
           (serializers.deserialize(
-                value,
-                specifiedType: const FullType(DateTime),
-              )
-              as DateTime),
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime),
         );
       case 'enumValue':
         return MyUnionEnumValue$(
           (serializers.deserialize(
-                value,
-                specifiedType: const FullType(FooEnum),
-              )
-              as FooEnum),
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum),
         );
       case 'listValue':
         return MyUnionListValue$._(
           (serializers.deserialize(
-                value,
-                specifiedType: const FullType(_i3.BuiltList, [
-                  FullType(String),
-                ]),
-              )
-              as _i3.BuiltList<String>),
+            value,
+            specifiedType: const FullType(_i3.BuiltList, [FullType(String)]),
+          ) as _i3.BuiltList<String>),
         );
       case 'mapValue':
         return MyUnionMapValue$._(
           (serializers.deserialize(
-                value,
-                specifiedType: const FullType(_i3.BuiltMap, [
-                  FullType(String),
-                  FullType(String),
-                ]),
-              )
-              as _i3.BuiltMap<String, String>),
+            value,
+            specifiedType: const FullType(_i3.BuiltMap, [
+              FullType(String),
+              FullType(String),
+            ]),
+          ) as _i3.BuiltMap<String, String>),
         );
       case 'structureValue':
         return MyUnionStructureValue$(
           (serializers.deserialize(
-                value,
-                specifiedType: const FullType(GreetingStruct),
-              )
-              as GreetingStruct),
+            value,
+            specifiedType: const FullType(GreetingStruct),
+          ) as GreetingStruct),
         );
     }
     return MyUnion.sdkUnknown(key, value);

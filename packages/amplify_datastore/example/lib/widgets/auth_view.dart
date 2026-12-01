@@ -1,7 +1,7 @@
 import 'package:amplify_authenticator/amplify_authenticator.dart';
 import 'package:amplify_datastore_example/main.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/ModelProvider.dart';
 
@@ -37,20 +37,18 @@ class _AuthViewState extends State<AuthView> {
   }
 
   Future<void> initPageState() async {
-    Amplify.DataStore.observeQuery(PrivateTodo.classType).listen((
-      QuerySnapshot<PrivateTodo> snapshot,
-    ) {
-      setState(() {
-        _privateTodos = snapshot.items;
-      });
-    });
-    Amplify.DataStore.observeQuery(MultiAuthTodo.classType).listen((
-      QuerySnapshot<MultiAuthTodo> snapshot,
-    ) {
-      setState(() {
-        _multiAuthTodos = snapshot.items;
-      });
-    });
+    Amplify.DataStore.observeQuery(PrivateTodo.classType)
+        .listen((QuerySnapshot<PrivateTodo> snapshot) {
+          setState(() {
+            _privateTodos = snapshot.items;
+          });
+        });
+    Amplify.DataStore.observeQuery(MultiAuthTodo.classType)
+        .listen((QuerySnapshot<MultiAuthTodo> snapshot) {
+          setState(() {
+            _multiAuthTodos = snapshot.items;
+          });
+        });
 
     _privateTodoStream = Amplify.DataStore.observe(PrivateTodo.classType);
     _privateTodoStream

@@ -29,8 +29,7 @@ void main() {
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -52,8 +51,7 @@ void main() {
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -98,8 +96,7 @@ void main() {
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -121,8 +118,7 @@ void main() {
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -168,8 +164,7 @@ name = value''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -192,8 +187,7 @@ name = value''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -216,8 +210,7 @@ name = val=ue''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"val=ue","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -240,8 +233,7 @@ name = 😂''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"😂","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -265,8 +257,7 @@ name2 = value2''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}},"name2":{"name":"name2","value":"value2","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -290,8 +281,7 @@ name2 = value2''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}},"name2":{"name":"name2","value":"value2","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -314,8 +304,7 @@ name 	=  	value 	''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -338,8 +327,7 @@ name =''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -410,8 +398,7 @@ key : value''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{}},"bar":{"name":"bar","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -436,8 +423,7 @@ name2 = value2''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}},"bar":{"name":"bar","properties":{"name2":{"name":"name2","value":"value2","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -466,8 +452,7 @@ name = value
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}},"bar":{"name":"bar","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -491,8 +476,7 @@ name = value # Comment with # sign''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -516,8 +500,7 @@ name = value ; Comment with ; sign''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -541,8 +524,7 @@ name = value # Comment with ; sign''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -567,8 +549,7 @@ name = value ;
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -591,8 +572,7 @@ name = value ;
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{}},"bar":{"name":"bar","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -616,8 +596,7 @@ name2 = value# Adjacent pound signs''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value; Adjacent semicolons","subProperties":{}},"name2":{"name":"name2","value":"value# Adjacent pound signs","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -641,8 +620,7 @@ name = value
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value\n-continued","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -667,8 +645,7 @@ name = value
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value\n-continued\n-and-continued","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -692,8 +669,7 @@ name = value
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value\n-continued","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -717,8 +693,7 @@ name = value
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value\n-continued # Comment","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -742,8 +717,7 @@ name = value
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value\n-continued ; Comment","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -841,8 +815,7 @@ name2 = value2''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}},"name2":{"name":"name2","value":"value2","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -866,8 +839,7 @@ name = value2''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value2","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -894,8 +866,7 @@ name = value2''';
         final expected = AWSProfileFile.fromJson(
           jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value2","subProperties":{}}}}}}
-''')
-              as Map<String, Object?>,
+''') as Map<String, Object?>,
         );
         expect(
           loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -903,64 +874,56 @@ name = value2''';
         );
       },
     );
-    test(
-      r'Default profile with profile prefix overrides default profile without prefix when profile prefix is first.',
-      () {
-        const configContents = r'''
+    test(r'Default profile with profile prefix overrides default profile without prefix when profile prefix is first.', () {
+      const configContents = r'''
 [profile default]
 name = value
 [default]
 name2 = value2''';
-        const configFile = ResolvedFile(
-          AWSProfileFileType.config,
-          configContents,
-        );
+      const configFile = ResolvedFile(
+        AWSProfileFileType.config,
+        configContents,
+      );
 
-        const credentialsFile = ResolvedFile.empty(
-          AWSProfileFileType.credentials,
-        );
+      const credentialsFile = ResolvedFile.empty(
+        AWSProfileFileType.credentials,
+      );
 
-        final expected = AWSProfileFile.fromJson(
-          jsonDecode(r'''
+      final expected = AWSProfileFile.fromJson(
+        jsonDecode(r'''
 {"profiles":{"default":{"name":"default","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-              as Map<String, Object?>,
-        );
-        expect(
-          loader.load(configFile: configFile, credentialsFile: credentialsFile),
-          completion(equals(expected)),
-        );
-      },
-    );
-    test(
-      r'Default profile with profile prefix overrides default profile without prefix when profile prefix is last.',
-      () {
-        const configContents = r'''
+''') as Map<String, Object?>,
+      );
+      expect(
+        loader.load(configFile: configFile, credentialsFile: credentialsFile),
+        completion(equals(expected)),
+      );
+    });
+    test(r'Default profile with profile prefix overrides default profile without prefix when profile prefix is last.', () {
+      const configContents = r'''
 [default]
 name2 = value2
 [profile default]
 name = value''';
-        const configFile = ResolvedFile(
-          AWSProfileFileType.config,
-          configContents,
-        );
+      const configFile = ResolvedFile(
+        AWSProfileFileType.config,
+        configContents,
+      );
 
-        const credentialsFile = ResolvedFile.empty(
-          AWSProfileFileType.credentials,
-        );
+      const credentialsFile = ResolvedFile.empty(
+        AWSProfileFileType.credentials,
+      );
 
-        final expected = AWSProfileFile.fromJson(
-          jsonDecode(r'''
+      final expected = AWSProfileFile.fromJson(
+        jsonDecode(r'''
 {"profiles":{"default":{"name":"default","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-              as Map<String, Object?>,
-        );
-        expect(
-          loader.load(configFile: configFile, credentialsFile: credentialsFile),
-          completion(equals(expected)),
-        );
-      },
-    );
+''') as Map<String, Object?>,
+      );
+      expect(
+        loader.load(configFile: configFile, credentialsFile: credentialsFile),
+        completion(equals(expected)),
+      );
+    });
     test(r'Invalid profile names are ignored.', () {
       const configContents = r'''
 [profile in valid]
@@ -981,8 +944,7 @@ name2 = value2''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1005,8 +967,7 @@ in valid = value''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1028,8 +989,7 @@ in valid = value''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_":{"name":"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1052,8 +1012,7 @@ ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_ = value''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_":{"name":"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1077,8 +1036,7 @@ s3 =
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"s3":{"name":"s3","value":"","subProperties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1127,8 +1085,7 @@ s3 =
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"s3":{"name":"s3","value":"","subProperties":{"name":{"name":"name","value":"","subProperties":{}}}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1177,8 +1134,7 @@ s3 =
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"s3":{"name":"s3","value":"","subProperties":{"in valid":{"name":"in valid","value":"value","subProperties":{}}}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1204,8 +1160,7 @@ s3 =
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"s3":{"name":"s3","value":"","subProperties":{"name":{"name":"name","value":"value","subProperties":{}},"name2":{"name":"name2","value":"value2","subProperties":{}}}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1232,45 +1187,40 @@ name2 = value2''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}},"name2":{"name":"name2","value":"value2","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
         completion(equals(expected)),
       );
     });
-    test(
-      r'Default profiles with mixed prefixes in the config file ignore the one without prefix when merging.',
-      () {
-        const configContents = r'''
+    test(r'Default profiles with mixed prefixes in the config file ignore the one without prefix when merging.', () {
+      const configContents = r'''
 [profile default]
 name = value
 [default]
 name2 = value2
 [profile default]
 name3 = value3''';
-        const configFile = ResolvedFile(
-          AWSProfileFileType.config,
-          configContents,
-        );
+      const configFile = ResolvedFile(
+        AWSProfileFileType.config,
+        configContents,
+      );
 
-        const credentialsFile = ResolvedFile.empty(
-          AWSProfileFileType.credentials,
-        );
+      const credentialsFile = ResolvedFile.empty(
+        AWSProfileFileType.credentials,
+      );
 
-        final expected = AWSProfileFile.fromJson(
-          jsonDecode(r'''
+      final expected = AWSProfileFile.fromJson(
+        jsonDecode(r'''
 {"profiles":{"default":{"name":"default","properties":{"name":{"name":"name","value":"value","subProperties":{}},"name3":{"name":"name3","value":"value3","subProperties":{}}}}}}
-''')
-              as Map<String, Object?>,
-        );
-        expect(
-          loader.load(configFile: configFile, credentialsFile: credentialsFile),
-          completion(equals(expected)),
-        );
-      },
-    );
+''') as Map<String, Object?>,
+      );
+      expect(
+        loader.load(configFile: configFile, credentialsFile: credentialsFile),
+        completion(equals(expected)),
+      );
+    });
     test(r'Default profiles with mixed prefixes merge with credentials', () {
       const configContents = r'''
 [profile default]
@@ -1295,8 +1245,7 @@ secret=foo''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"default":{"name":"default","properties":{"name":{"name":"name","value":"value","subProperties":{}},"name3":{"name":"name3","value":"value3","subProperties":{}},"secret":{"name":"secret","value":"foo","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1323,8 +1272,7 @@ name = value2''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value2","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1347,8 +1295,7 @@ name = value''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1369,8 +1316,7 @@ name = value''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1393,8 +1339,7 @@ name = value''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{}},"bar":{"name":"bar","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1444,8 +1389,7 @@ name = value
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"bar":{"name":"bar","properties":{}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1469,8 +1413,7 @@ name = value
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"bar":{"name":"bar","properties":{}},"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1492,8 +1435,7 @@ name = value
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),
@@ -1520,8 +1462,7 @@ name = value2''';
       final expected = AWSProfileFile.fromJson(
         jsonDecode(r'''
 {"profiles":{"bar":{"name":"bar","properties":{"name":{"name":"name","value":"value2","subProperties":{}}}},"foo":{"name":"foo","properties":{"name":{"name":"name","value":"value","subProperties":{}}}}}}
-''')
-            as Map<String, Object?>,
+''') as Map<String, Object?>,
       );
       expect(
         loader.load(configFile: configFile, credentialsFile: credentialsFile),

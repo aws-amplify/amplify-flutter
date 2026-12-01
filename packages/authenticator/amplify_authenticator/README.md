@@ -15,6 +15,7 @@ dependencies:
   amplify_auth_cognito: ^2.0.0
   amplify_authenticator: ^2.0.0
   amplify_flutter: ^2.0.0
+  material_ui: ^1.11.1
 ```
 
 Then, wrap your app's logged in component with an `Authenticator` widget, and you're good to go. You can use the `SignOutButton` to sign out the user from anywhere in your app.
@@ -25,7 +26,7 @@ Then, wrap your app's logged in component with an `Authenticator` widget, and yo
 import 'package:amplify_auth_cognito/amplify_auth_cognito.dart';
 import 'package:amplify_authenticator/amplify_authenticator.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'amplify_outputs.dart';
 
@@ -87,6 +88,12 @@ class LoggedInScreen extends StatelessWidget {
   }
 }
 ```
+
+### Theming
+
+The Authenticator reads `Theme` and `ThemeData` from `package:material_ui`, so a theme set with `package:flutter/material.dart` does not apply to it. Build your `MaterialApp` and theme with `package:material_ui/material_ui.dart`.
+
+`MaterialUiCompatibilityBridge` works in the other direction: it passes a `material_ui` theme to descendant widgets that still use `package:flutter/material.dart`. The bridge is [deprecated and intended only for migration](https://pub.dev/packages/material_ui#migrating-existing-code-to-this-package).
 
 ## Setting up & Troubleshooting AutoFill
 

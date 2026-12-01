@@ -41,39 +41,32 @@ void main() {
     },
   );
 
-  test(
-    'modelIdentifier getter of a model with id field as a part of composite custom primary key',
-    () {
-      // type Warehouse @model {
-      //   id: ID! @primaryKey(sortKeyFields: ["name", "region"])
-      //   name: String!
-      //   region: String!
-      // }
-      final testData = {
-        'id': testId,
-        'name': 'warehouse A',
-        'region': 'west-ca',
-      };
-      var warehouse = Warehouse.fromJson(testData);
-      expect(
-        warehouse.modelIdentifier,
-        WarehouseModelIdentifier(
-          id: testData['id']!,
-          name: testData['name']!,
-          region: testData['region']!,
-        ),
-      );
-      expect(warehouse.modelIdentifier.serializeAsMap(), testData);
-      expect(
-        warehouse.modelIdentifier.serializeAsList(),
-        testData.entries.map((e) => ({e.key: e.value})).toList(),
-      );
-      expect(
-        warehouse.modelIdentifier.serializeAsString(),
-        testData.values.join('#'),
-      );
-    },
-  );
+  test('modelIdentifier getter of a model with id field as a part of composite custom primary key', () {
+    // type Warehouse @model {
+    //   id: ID! @primaryKey(sortKeyFields: ["name", "region"])
+    //   name: String!
+    //   region: String!
+    // }
+    final testData = {'id': testId, 'name': 'warehouse A', 'region': 'west-ca'};
+    var warehouse = Warehouse.fromJson(testData);
+    expect(
+      warehouse.modelIdentifier,
+      WarehouseModelIdentifier(
+        id: testData['id']!,
+        name: testData['name']!,
+        region: testData['region']!,
+      ),
+    );
+    expect(warehouse.modelIdentifier.serializeAsMap(), testData);
+    expect(
+      warehouse.modelIdentifier.serializeAsList(),
+      testData.entries.map((e) => ({e.key: e.value})).toList(),
+    );
+    expect(
+      warehouse.modelIdentifier.serializeAsString(),
+      testData.values.join('#'),
+    );
+  });
 
   test('modelIdentifier getter of a model with custom primary key', () {
     // type Product @model {

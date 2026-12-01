@@ -21,9 +21,8 @@ class MessagePortChannel<T>
   MessagePortChannel(
     this.messagePort, {
     Serializers? serializers,
-    FullType specifiedType = FullType.unspecified,
-  }) : _serializers = serializers ?? workerBeeSerializers,
-       _specifiedType = specifiedType {
+    this._specifiedType = FullType.unspecified,
+  }) : _serializers = serializers ?? workerBeeSerializers {
     messagePort.onmessage = _addEvent.toJS;
   }
 

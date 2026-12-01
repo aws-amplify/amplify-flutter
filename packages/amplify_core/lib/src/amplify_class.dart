@@ -107,8 +107,7 @@ abstract class AmplifyClass {
     if (isConfigured) {
       throw const AmplifyAlreadyConfiguredException(
         'Amplify has already been configured and re-configuration is not supported.',
-        recoverySuggestion:
-            'Check if Amplify is already configured using Amplify.isConfigured.',
+        recoverySuggestion: 'Check if Amplify is already configured using Amplify.isConfigured.',
       );
     }
     late final AmplifyOutputs amplifyOutputs;

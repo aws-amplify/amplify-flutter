@@ -3,7 +3,7 @@
 
 // Checks for errors and print the response on screen
 import 'package:amplify_flutter/amplify_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 String handleResponse(GraphQLResponse<Model> response) {
   final data = response.data;

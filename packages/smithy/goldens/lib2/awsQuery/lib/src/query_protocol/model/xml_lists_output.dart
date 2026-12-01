@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_query_v2.query_protocol.model.xml_lists_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -295,34 +295,30 @@ class XmlListsOutputAwsQuerySerializer
         case 'flattenedList':
           result.flattenedList.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(String),
-                )
-                as String),
+              value,
+              specifiedType: const FullType(String),
+            ) as String),
           );
         case 'customName':
           result.flattenedList2.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(String),
-                )
-                as String),
+              value,
+              specifiedType: const FullType(String),
+            ) as String),
           );
         case 'flattenedListWithMemberNamespace':
           result.flattenedListWithMemberNamespace.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(String),
-                )
-                as String),
+              value,
+              specifiedType: const FullType(String),
+            ) as String),
           );
         case 'flattenedListWithNamespace':
           result.flattenedListWithNamespace.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(String),
-                )
-                as String),
+              value,
+              specifiedType: const FullType(String),
+            ) as String),
           );
         case 'myStructureList':
           result.structureList.replace(
@@ -389,39 +385,36 @@ class XmlListsOutputAwsQuerySerializer
       result$
         ..add(const _i3.XmlElementName('stringSet'))
         ..add(
-          const _i3.XmlBuiltSetSerializer(
-            indexer: _i3.XmlIndexer.awsQueryList,
-          ).serialize(
-            serializers,
-            stringSet,
-            specifiedType: const FullType(_i2.BuiltSet, [FullType(String)]),
-          ),
+          const _i3.XmlBuiltSetSerializer(indexer: _i3.XmlIndexer.awsQueryList)
+              .serialize(
+                serializers,
+                stringSet,
+                specifiedType: const FullType(_i2.BuiltSet, [FullType(String)]),
+              ),
         );
     }
     if (integerList != null) {
       result$
         ..add(const _i3.XmlElementName('integerList'))
         ..add(
-          const _i3.XmlBuiltListSerializer(
-            indexer: _i3.XmlIndexer.awsQueryList,
-          ).serialize(
-            serializers,
-            integerList,
-            specifiedType: const FullType(_i2.BuiltList, [FullType(int)]),
-          ),
+          const _i3.XmlBuiltListSerializer(indexer: _i3.XmlIndexer.awsQueryList)
+              .serialize(
+                serializers,
+                integerList,
+                specifiedType: const FullType(_i2.BuiltList, [FullType(int)]),
+              ),
         );
     }
     if (booleanList != null) {
       result$
         ..add(const _i3.XmlElementName('booleanList'))
         ..add(
-          const _i3.XmlBuiltListSerializer(
-            indexer: _i3.XmlIndexer.awsQueryList,
-          ).serialize(
-            serializers,
-            booleanList,
-            specifiedType: const FullType(_i2.BuiltList, [FullType(bool)]),
-          ),
+          const _i3.XmlBuiltListSerializer(indexer: _i3.XmlIndexer.awsQueryList)
+              .serialize(
+                serializers,
+                booleanList,
+                specifiedType: const FullType(_i2.BuiltList, [FullType(bool)]),
+              ),
         );
     }
     if (timestampList != null) {
@@ -454,30 +447,28 @@ class XmlListsOutputAwsQuerySerializer
       result$
         ..add(const _i3.XmlElementName('intEnumList'))
         ..add(
-          const _i3.XmlBuiltListSerializer(
-            indexer: _i3.XmlIndexer.awsQueryList,
-          ).serialize(
-            serializers,
-            intEnumList,
-            specifiedType: const FullType(_i2.BuiltList, [
-              FullType(IntegerEnum),
-            ]),
-          ),
+          const _i3.XmlBuiltListSerializer(indexer: _i3.XmlIndexer.awsQueryList)
+              .serialize(
+                serializers,
+                intEnumList,
+                specifiedType: const FullType(_i2.BuiltList, [
+                  FullType(IntegerEnum),
+                ]),
+              ),
         );
     }
     if (nestedStringList != null) {
       result$
         ..add(const _i3.XmlElementName('nestedStringList'))
         ..add(
-          const _i3.XmlBuiltListSerializer(
-            indexer: _i3.XmlIndexer.awsQueryList,
-          ).serialize(
-            serializers,
-            nestedStringList,
-            specifiedType: const FullType(_i2.BuiltList, [
-              FullType(_i2.BuiltList, [FullType(String)]),
-            ]),
-          ),
+          const _i3.XmlBuiltListSerializer(indexer: _i3.XmlIndexer.awsQueryList)
+              .serialize(
+                serializers,
+                nestedStringList,
+                specifiedType: const FullType(_i2.BuiltList, [
+                  FullType(_i2.BuiltList, [FullType(String)]),
+                ]),
+              ),
         );
     }
     if (renamedListMembers != null) {

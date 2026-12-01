@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library ec2_query_v1.ec2_protocol.model.xml_int_enums_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -106,26 +106,20 @@ class XmlIntEnumsOutputEc2QuerySerializer
       }
       switch (key) {
         case 'intEnum1':
-          result.intEnum1 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.intEnum1 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'intEnum2':
-          result.intEnum2 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.intEnum2 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'intEnum3':
-          result.intEnum3 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.intEnum3 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'intEnumList':
           result.intEnumList.replace(
             (const _i3.XmlBuiltListSerializer(
@@ -210,26 +204,24 @@ class XmlIntEnumsOutputEc2QuerySerializer
       result$
         ..add(const _i3.XmlElementName('IntEnumList'))
         ..add(
-          const _i3.XmlBuiltListSerializer(
-            indexer: _i3.XmlIndexer.ec2QueryList,
-          ).serialize(
-            serializers,
-            intEnumList,
-            specifiedType: const FullType(_i2.BuiltList, [FullType(int)]),
-          ),
+          const _i3.XmlBuiltListSerializer(indexer: _i3.XmlIndexer.ec2QueryList)
+              .serialize(
+                serializers,
+                intEnumList,
+                specifiedType: const FullType(_i2.BuiltList, [FullType(int)]),
+              ),
         );
     }
     if (intEnumSet != null) {
       result$
         ..add(const _i3.XmlElementName('IntEnumSet'))
         ..add(
-          const _i3.XmlBuiltSetSerializer(
-            indexer: _i3.XmlIndexer.ec2QueryList,
-          ).serialize(
-            serializers,
-            intEnumSet,
-            specifiedType: const FullType(_i2.BuiltSet, [FullType(int)]),
-          ),
+          const _i3.XmlBuiltSetSerializer(indexer: _i3.XmlIndexer.ec2QueryList)
+              .serialize(
+                serializers,
+                intEnumSet,
+                specifiedType: const FullType(_i2.BuiltSet, [FullType(int)]),
+              ),
         );
     }
     if (intEnumMap != null) {

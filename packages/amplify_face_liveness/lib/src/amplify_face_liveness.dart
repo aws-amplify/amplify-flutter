@@ -42,12 +42,10 @@ class AmplifyFaceLiveness {
   /// Injects platform-channel dependencies for tests.
   @visibleForTesting
   AmplifyFaceLiveness.withHostApi({
-    required AWSCredentialsProvider credentialsProvider,
-    required AmplifyFaceLivenessHostApi hostApi,
-    BinaryMessenger? binaryMessenger,
-  }) : _credentialsProvider = credentialsProvider,
-       _hostApi = hostApi,
-       _binaryMessenger = binaryMessenger;
+    required this._credentialsProvider,
+    required this._hostApi,
+    this._binaryMessenger,
+  });
 
   final AWSCredentialsProvider _credentialsProvider;
   final AmplifyFaceLivenessHostApi _hostApi;

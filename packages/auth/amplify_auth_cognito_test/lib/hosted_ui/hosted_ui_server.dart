@@ -82,13 +82,12 @@ class HostedUiServer implements Closeable {
         // ignore: invalid_use_of_visible_for_testing_member
         secureStorageFactory: (scope) => AmplifySecureStorageWorker(
           config:
-              AmplifySecureStorageConfig.byNamespace(
-                namespace: webDatabaseName,
-              ).rebuild((config) {
-                // enabling useDataProtection requires adding the app to an
-                // app group, which requires setting a development team
-                config.macOSOptions.useDataProtection = false;
-              }),
+              AmplifySecureStorageConfig.byNamespace(namespace: webDatabaseName)
+                  .rebuild((config) {
+                    // enabling useDataProtection requires adding the app to an
+                    // app group, which requires setting a development team
+                    config.macOSOptions.useDataProtection = false;
+                  }),
         ),
         hostedUiPlatformFactory: (manager) => _HostedUiPlatform(manager, this),
       ),

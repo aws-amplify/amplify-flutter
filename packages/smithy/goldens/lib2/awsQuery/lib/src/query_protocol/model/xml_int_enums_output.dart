@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_query_v2.query_protocol.model.xml_int_enums_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -115,26 +115,20 @@ class XmlIntEnumsOutputAwsQuerySerializer
       }
       switch (key) {
         case 'intEnum1':
-          result.intEnum1 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum1 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnum2':
-          result.intEnum2 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum2 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnum3':
-          result.intEnum3 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum3 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnumList':
           result.intEnumList.replace(
             (const _i3.XmlBuiltListSerializer(
@@ -163,16 +157,15 @@ class XmlIntEnumsOutputAwsQuerySerializer
           );
         case 'intEnumMap':
           result.intEnumMap.replace(
-            const _i3.XmlBuiltMapSerializer(
-              indexer: _i3.XmlIndexer.awsQueryMap,
-            ).deserialize(
-              serializers,
-              value is String ? const [] : (value as Iterable<Object?>),
-              specifiedType: const FullType(_i2.BuiltMap, [
-                FullType(String),
-                FullType(IntegerEnum),
-              ]),
-            ),
+            const _i3.XmlBuiltMapSerializer(indexer: _i3.XmlIndexer.awsQueryMap)
+                .deserialize(
+                  serializers,
+                  value is String ? const [] : (value as Iterable<Object?>),
+                  specifiedType: const FullType(_i2.BuiltMap, [
+                    FullType(String),
+                    FullType(IntegerEnum),
+                  ]),
+                ),
           );
       }
     }
@@ -234,46 +227,43 @@ class XmlIntEnumsOutputAwsQuerySerializer
       result$
         ..add(const _i3.XmlElementName('intEnumList'))
         ..add(
-          const _i3.XmlBuiltListSerializer(
-            indexer: _i3.XmlIndexer.awsQueryList,
-          ).serialize(
-            serializers,
-            intEnumList,
-            specifiedType: const FullType(_i2.BuiltList, [
-              FullType(IntegerEnum),
-            ]),
-          ),
+          const _i3.XmlBuiltListSerializer(indexer: _i3.XmlIndexer.awsQueryList)
+              .serialize(
+                serializers,
+                intEnumList,
+                specifiedType: const FullType(_i2.BuiltList, [
+                  FullType(IntegerEnum),
+                ]),
+              ),
         );
     }
     if (intEnumSet != null) {
       result$
         ..add(const _i3.XmlElementName('intEnumSet'))
         ..add(
-          const _i3.XmlBuiltSetSerializer(
-            indexer: _i3.XmlIndexer.awsQueryList,
-          ).serialize(
-            serializers,
-            intEnumSet,
-            specifiedType: const FullType(_i2.BuiltSet, [
-              FullType(IntegerEnum),
-            ]),
-          ),
+          const _i3.XmlBuiltSetSerializer(indexer: _i3.XmlIndexer.awsQueryList)
+              .serialize(
+                serializers,
+                intEnumSet,
+                specifiedType: const FullType(_i2.BuiltSet, [
+                  FullType(IntegerEnum),
+                ]),
+              ),
         );
     }
     if (intEnumMap != null) {
       result$
         ..add(const _i3.XmlElementName('intEnumMap'))
         ..add(
-          const _i3.XmlBuiltMapSerializer(
-            indexer: _i3.XmlIndexer.awsQueryMap,
-          ).serialize(
-            serializers,
-            intEnumMap,
-            specifiedType: const FullType(_i2.BuiltMap, [
-              FullType(String),
-              FullType(IntegerEnum),
-            ]),
-          ),
+          const _i3.XmlBuiltMapSerializer(indexer: _i3.XmlIndexer.awsQueryMap)
+              .serialize(
+                serializers,
+                intEnumMap,
+                specifiedType: const FullType(_i2.BuiltMap, [
+                  FullType(String),
+                  FullType(IntegerEnum),
+                ]),
+              ),
         );
     }
     return result$;

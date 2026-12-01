@@ -91,9 +91,9 @@ class WithChecksum extends HttpRequestInterceptor {
     if (request.headers.containsKey(_header)) {
       return request;
     }
-    final digest = await _converterForAlgorithm(
-      _algorithm,
-    ).bind(request.split()).last;
+    final digest = await _converterForAlgorithm(_algorithm)
+        .bind(request.split())
+        .last;
     request.headers[_header] = digest;
     return request;
   }

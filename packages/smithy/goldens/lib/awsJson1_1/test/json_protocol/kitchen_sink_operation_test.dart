@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_json1_1_v1.json_protocol.test.kitchen_sink_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -80,12 +80,10 @@ void main() {
         documentation: 'Serializes string shapes with jsonvalue trait',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"JsonValue":"{\\"string\\":\\"value\\",\\"number\\":1234.5,\\"boolTrue\\":true,\\"boolFalse\\":false,\\"array\\":[1,2,3,4],\\"object\\":{\\"key\\":\\"value\\"},\\"null\\":null}"}',
+        body: '{"JsonValue":"{\\"string\\":\\"value\\",\\"number\\":1234.5,\\"boolTrue\\":true,\\"boolFalse\\":false,\\"array\\":[1,2,3,4],\\"object\\":{\\"key\\":\\"value\\"},\\"null\\":null}"}',
         bodyMediaType: 'application/json',
         params: {
-          'JsonValue':
-              '{"string":"value","number":1234.5,"boolTrue":true,"boolFalse":false,"array":[1,2,3,4],"object":{"key":"value"},"null":null}',
+          'JsonValue': '{"string":"value","number":1234.5,"boolTrue":true,"boolFalse":false,"array":[1,2,3,4],"object":{"key":"value"},"null":null}',
         },
         vendorParamsShape: null,
         vendorParams: {},
@@ -718,8 +716,7 @@ void main() {
         documentation: 'Serializes list of map shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"ListOfMapsOfStrings":[{"foo":"bar"},{"abc":"xyz"},{"red":"blue"}]}',
+        body: '{"ListOfMapsOfStrings":[{"foo":"bar"},{"abc":"xyz"},{"red":"blue"}]}',
         bodyMediaType: 'application/json',
         params: {
           'ListOfMapsOfStrings': [
@@ -768,8 +765,7 @@ void main() {
         documentation: 'Serializes list of structure shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"ListOfStructs":[{"Value":"abc"},{"Value":"mno"},{"Value":"xyz"}]}',
+        body: '{"ListOfStructs":[{"Value":"abc"},{"Value":"mno"},{"Value":"xyz"}]}',
         bodyMediaType: 'application/json',
         params: {
           'ListOfStructs': [
@@ -818,8 +814,7 @@ void main() {
         documentation: 'Serializes list of recursive structure shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"RecursiveList":[{"RecursiveList":[{"RecursiveList":[{"Integer":123}]}]}]}',
+        body: '{"RecursiveList":[{"RecursiveList":[{"RecursiveList":[{"Integer":123}]}]}]}',
         bodyMediaType: 'application/json',
         params: {
           'RecursiveList': [
@@ -1011,8 +1006,7 @@ void main() {
         documentation: 'Serializes map of structure shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"MapOfStructs":{"key1":{"Value":"value-1"},"key2":{"Value":"value-2"}}}',
+        body: '{"MapOfStructs":{"key1":{"Value":"value-1"},"key2":{"Value":"value-2"}}}',
         bodyMediaType: 'application/json',
         params: {
           'MapOfStructs': {
@@ -1060,8 +1054,7 @@ void main() {
         documentation: 'Serializes map of recursive structure shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"RecursiveMap":{"key1":{"RecursiveMap":{"key2":{"RecursiveMap":{"key3":{"Boolean":false}}}}}}}',
+        body: '{"RecursiveMap":{"key1":{"RecursiveMap":{"key2":{"RecursiveMap":{"key3":{"Boolean":false}}}}}}}',
         bodyMediaType: 'application/json',
         params: {
           'RecursiveMap': {
@@ -1302,8 +1295,7 @@ void main() {
         documentation: 'Serializes recursive structure shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"String":"top-value","Boolean":false,"RecursiveStruct":{"String":"nested-value","Boolean":true,"RecursiveList":[{"String":"string-only"},{"RecursiveStruct":{"MapOfStrings":{"color":"red","size":"large"}}}]}}',
+        body: '{"String":"top-value","Boolean":false,"RecursiveStruct":{"String":"nested-value","Boolean":true,"RecursiveList":[{"String":"string-only"},{"RecursiveStruct":{"MapOfStrings":{"color":"red","size":"large"}}}]}}',
         bodyMediaType: 'application/json',
         params: {
           'String': 'top-value',
@@ -1922,8 +1914,7 @@ void main() {
         documentation: 'Parses list of recursive structure shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"RecursiveList":[{"RecursiveList":[{"RecursiveList":[{"String":"value"}]}]}]}',
+        body: '{"RecursiveList":[{"RecursiveList":[{"RecursiveList":[{"String":"value"}]}]}]}',
         bodyMediaType: 'application/json',
         params: {
           'RecursiveList': [
@@ -2005,8 +1996,7 @@ void main() {
         documentation: 'Parses map of list shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"MapOfListsOfStrings":{"sizes":["large","small"],"colors":["red","green"]}}',
+        body: '{"MapOfListsOfStrings":{"sizes":["large","small"],"colors":["red","green"]}}',
         bodyMediaType: 'application/json',
         params: {
           'MapOfListsOfStrings': {
@@ -2045,8 +2035,7 @@ void main() {
         documentation: 'Parses map of map shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"MapOfMaps":{"sizes":{"large":"L","medium":"M"},"colors":{"red":"R","blue":"B"}}}',
+        body: '{"MapOfMaps":{"sizes":{"large":"L","medium":"M"},"colors":{"red":"R","blue":"B"}}}',
         bodyMediaType: 'application/json',
         params: {
           'MapOfMaps': {
@@ -2085,8 +2074,7 @@ void main() {
         documentation: 'Parses map of structure shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"MapOfStructs":{"size":{"Value":"small"},"color":{"Value":"red"}}}',
+        body: '{"MapOfStructs":{"size":{"Value":"small"},"color":{"Value":"red"}}}',
         bodyMediaType: 'application/json',
         params: {
           'MapOfStructs': {
@@ -2125,8 +2113,7 @@ void main() {
         documentation: 'Parses map of recursive structure shapes',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"RecursiveMap":{"key-1":{"RecursiveMap":{"key-2":{"RecursiveMap":{"key-3":{"String":"value"}}}}}}}',
+        body: '{"RecursiveMap":{"key-1":{"RecursiveMap":{"key-2":{"RecursiveMap":{"key-3":{"String":"value"}}}}}}}',
         bodyMediaType: 'application/json',
         params: {
           'RecursiveMap': {
@@ -2226,209 +2213,171 @@ class KitchenSinkAwsJson11Serializer
       }
       switch (key) {
         case 'Blob':
-          result.blob =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i5.Uint8List),
-                  )
-                  as _i5.Uint8List);
+          result.blob = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i5.Uint8List),
+          ) as _i5.Uint8List);
         case 'Boolean':
-          result.boolean =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.boolean = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'Double':
-          result.double_ =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.double_ = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'EmptyStruct':
           result.emptyStruct.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EmptyStruct),
-                )
-                as EmptyStruct),
+              value,
+              specifiedType: const FullType(EmptyStruct),
+            ) as EmptyStruct),
           );
         case 'Float':
-          result.float =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.float = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'HttpdateTimestamp':
           result.httpdateTimestamp = _i4.TimestampSerializer.epochSeconds
               .deserialize(serializers, value);
         case 'Integer':
-          result.integer =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.integer = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'Iso8601Timestamp':
           result.iso8601Timestamp = _i4.TimestampSerializer.epochSeconds
               .deserialize(serializers, value);
         case 'JsonValue':
-          result.jsonValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i6.JsonObject),
-                  )
-                  as _i6.JsonObject);
+          result.jsonValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i6.JsonObject),
+          ) as _i6.JsonObject);
         case 'ListOfLists':
           result.listOfLists.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltList, [
-                    FullType(_i7.BuiltList, [FullType(String)]),
-                  ]),
-                )
-                as _i7.BuiltList<_i7.BuiltList<String>>),
+              value,
+              specifiedType: const FullType(_i7.BuiltList, [
+                FullType(_i7.BuiltList, [FullType(String)]),
+              ]),
+            ) as _i7.BuiltList<_i7.BuiltList<String>>),
           );
         case 'ListOfMapsOfStrings':
           result.listOfMapsOfStrings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltList, [
-                    FullType(_i7.BuiltMap, [
-                      FullType(String),
-                      FullType(String),
-                    ]),
-                  ]),
-                )
-                as _i7.BuiltList<_i7.BuiltMap<String, String>>),
+              value,
+              specifiedType: const FullType(_i7.BuiltList, [
+                FullType(_i7.BuiltMap, [FullType(String), FullType(String)]),
+              ]),
+            ) as _i7.BuiltList<_i7.BuiltMap<String, String>>),
           );
         case 'ListOfStrings':
           result.listOfStrings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i7.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i7.BuiltList, [FullType(String)]),
+            ) as _i7.BuiltList<String>),
           );
         case 'ListOfStructs':
           result.listOfStructs.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltList, [
-                    FullType(SimpleStruct),
-                  ]),
-                )
-                as _i7.BuiltList<SimpleStruct>),
+              value,
+              specifiedType: const FullType(_i7.BuiltList, [
+                FullType(SimpleStruct),
+              ]),
+            ) as _i7.BuiltList<SimpleStruct>),
           );
         case 'Long':
-          result.long =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i8.Int64),
-                  )
-                  as _i8.Int64);
+          result.long = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i8.Int64),
+          ) as _i8.Int64);
         case 'MapOfListsOfStrings':
           result.mapOfListsOfStrings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltListMultimap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i7.BuiltListMultimap<String, String>),
+              value,
+              specifiedType: const FullType(_i7.BuiltListMultimap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i7.BuiltListMultimap<String, String>),
           );
         case 'MapOfMaps':
           result.mapOfMaps.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltMap, [
-                    FullType(String),
-                    FullType(_i7.BuiltMap, [
-                      FullType(String),
-                      FullType(String),
-                    ]),
-                  ]),
-                )
-                as _i7.BuiltMap<String, _i7.BuiltMap<String, String>>),
+              value,
+              specifiedType: const FullType(_i7.BuiltMap, [
+                FullType(String),
+                FullType(_i7.BuiltMap, [FullType(String), FullType(String)]),
+              ]),
+            ) as _i7.BuiltMap<String, _i7.BuiltMap<String, String>>),
           );
         case 'MapOfStrings':
           result.mapOfStrings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i7.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i7.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i7.BuiltMap<String, String>),
           );
         case 'MapOfStructs':
           result.mapOfStructs.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltMap, [
-                    FullType(String),
-                    FullType(SimpleStruct),
-                  ]),
-                )
-                as _i7.BuiltMap<String, SimpleStruct>),
+              value,
+              specifiedType: const FullType(_i7.BuiltMap, [
+                FullType(String),
+                FullType(SimpleStruct),
+              ]),
+            ) as _i7.BuiltMap<String, SimpleStruct>),
           );
         case 'RecursiveList':
           result.recursiveList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltList, [
-                    FullType(KitchenSink),
-                  ]),
-                )
-                as _i7.BuiltList<KitchenSink>),
+              value,
+              specifiedType: const FullType(_i7.BuiltList, [
+                FullType(KitchenSink),
+              ]),
+            ) as _i7.BuiltList<KitchenSink>),
           );
         case 'RecursiveMap':
           result.recursiveMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltMap, [
-                    FullType(String),
-                    FullType(KitchenSink),
-                  ]),
-                )
-                as _i7.BuiltMap<String, KitchenSink>),
+              value,
+              specifiedType: const FullType(_i7.BuiltMap, [
+                FullType(String),
+                FullType(KitchenSink),
+              ]),
+            ) as _i7.BuiltMap<String, KitchenSink>),
           );
         case 'RecursiveStruct':
           result.recursiveStruct.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(KitchenSink),
-                )
-                as KitchenSink),
+              value,
+              specifiedType: const FullType(KitchenSink),
+            ) as KitchenSink),
           );
         case 'SimpleStruct':
           result.simpleStruct.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(SimpleStruct),
-                )
-                as SimpleStruct),
+              value,
+              specifiedType: const FullType(SimpleStruct),
+            ) as SimpleStruct),
           );
         case 'String':
-          result.string =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.string = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'StructWithJsonName':
           result.structWithJsonName.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(StructWithJsonName),
-                )
-                as StructWithJsonName),
+              value,
+              specifiedType: const FullType(StructWithJsonName),
+            ) as StructWithJsonName),
           );
         case 'Timestamp':
           result.timestamp = _i4.TimestampSerializer.epochSeconds.deserialize(
@@ -2514,12 +2463,10 @@ class SimpleStructAwsJson11Serializer
       }
       switch (key) {
         case 'Value':
-          result.value =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.value = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -2565,12 +2512,10 @@ class StructWithJsonNameAwsJson11Serializer
       }
       switch (key) {
         case 'Value':
-          result.value =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.value = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -2616,62 +2561,49 @@ class ErrorWithMembersAwsJson11Serializer
       }
       switch (key) {
         case 'Code':
-          result.code =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.code = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'ComplexData':
           result.complexData.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(KitchenSink),
-                )
-                as KitchenSink),
+              value,
+              specifiedType: const FullType(KitchenSink),
+            ) as KitchenSink),
           );
         case 'IntegerField':
-          result.integerField =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.integerField = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'ListField':
           result.listField.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i7.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i7.BuiltList, [FullType(String)]),
+            ) as _i7.BuiltList<String>),
           );
         case 'MapField':
           result.mapField.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i7.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i7.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i7.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i7.BuiltMap<String, String>),
           );
         case 'Message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'StringField':
-          result.stringField =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.stringField = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

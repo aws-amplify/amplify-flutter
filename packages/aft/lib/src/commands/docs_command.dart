@@ -156,9 +156,8 @@ abstract class _DocsSubcommand extends AmplifyCommand
       buildOutputs.add(
         failFast
             ? buildFuture.then((res) => (package, progress, ValueResult(res)))
-            : Result.capture(
-                buildFuture,
-              ).then((res) => (package, progress, res)),
+            : Result.capture(buildFuture)
+                  .then((res) => (package, progress, res)),
       );
     }
     buildOutputs.close();
@@ -179,9 +178,8 @@ abstract class _DocsSubcommand extends AmplifyCommand
             ..err(stackTrace.toString());
       }
     }
-    final renderedHtml = Template(
-      _indexTmpl,
-    ).renderString({'packages': packageOutputs});
+    final renderedHtml = Template(_indexTmpl)
+        .renderString({'packages': packageOutputs});
     final indexFile = File(p.join(outputDir, 'index.html'));
     await indexFile.create();
     await indexFile.writeAsString(renderedHtml);

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v2.rest_json_protocol.operation.malformed_timestamp_header_date_time_operation; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -76,9 +76,9 @@ class MalformedTimestampHeaderDateTimeOperation
       _i1.HttpRequest((b) {
         b.method = 'POST';
         b.path = r'/MalformedTimestampHeaderDateTime';
-        b.headers['timestamp'] = _i1.Timestamp(
-          input.timestamp,
-        ).format(_i1.TimestampFormat.dateTime).toString();
+        b.headers['timestamp'] = _i1.Timestamp(input.timestamp)
+            .format(_i1.TimestampFormat.dateTime)
+            .toString();
       });
 
   @override

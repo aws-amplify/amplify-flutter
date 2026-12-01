@@ -79,16 +79,14 @@ abstract class HttpProtocol<InputPayload, Input, OutputPayload, Output>
   /// Deserializes an HTTP [response] body to an [OutputPayload].
   Future<OutputPayload> deserialize(Stream<List<int>> response) async {
     return switch (OutputPayload) {
-          const (Stream<List<int>>) => response,
-          const (List<int>) ||
-          const (Uint8List) => await collectBytes(response),
-          const (String) => await utf8.decodeStream(response),
-          _ => await wireSerializer.deserialize(
-            await collectBytes(response),
-            specifiedType: FullType(OutputPayload),
-          ),
-        }
-        as OutputPayload;
+      const (Stream<List<int>>) => response,
+      const (List<int>) || const (Uint8List) => await collectBytes(response),
+      const (String) => await utf8.decodeStream(response),
+      _ => await wireSerializer.deserialize(
+        await collectBytes(response),
+        specifiedType: FullType(OutputPayload),
+      ),
+    } as OutputPayload;
   }
 }
 

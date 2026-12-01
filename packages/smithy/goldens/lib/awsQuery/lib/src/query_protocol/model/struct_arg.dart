@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_query_v1.query_protocol.model.struct_arg; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -87,26 +87,21 @@ class StructArgAwsQuerySerializer
       }
       switch (key) {
         case 'StringArg':
-          result.stringArg =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.stringArg = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'OtherArg':
-          result.otherArg =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.otherArg = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'RecursiveArg':
           result.recursiveArg.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(StructArg),
-                )
-                as StructArg),
+              value,
+              specifiedType: const FullType(StructArg),
+            ) as StructArg),
           );
       }
     }

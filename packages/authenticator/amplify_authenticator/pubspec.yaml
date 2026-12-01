@@ -6,8 +6,8 @@ repository: https://github.com/aws-amplify/amplify-flutter/tree/main/packages/au
 issue_tracker: https://github.com/aws-amplify/amplify-flutter/issues
 
 environment:
-  sdk: ^3.11.0
-  flutter: ">=3.41.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   amplify_auth_cognito: ">=2.16.0 <2.17.0"
@@ -16,11 +16,13 @@ dependencies:
   async: ^2.10.0
   aws_common: ">=0.7.15 <0.8.0"
   collection: ^1.18.0
+  cupertino_ui: ^1.1.7
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
+  material_ui: ^1.11.1
   meta: ^1.16.0
   # TODO(equartey): Remove this once we have our own method of getting the app name
   package_info_plus: ^10.1.0

@@ -5,7 +5,7 @@ import 'package:amplify_analytics_pinpoint/src/device_context_info_provider/app_
 import 'package:amplify_analytics_pinpoint/src/device_context_info_provider/device_info_provider/device_info_provider.dart';
 // ignore: implementation_imports
 import 'package:amplify_analytics_pinpoint_dart/src/impl/flutter_provider_interfaces/device_context_info_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// {@template amplify_analytics_pinpoint.flutter_device_context_info_provider}
 /// Provide information required for Pinpoint EndpointDemographic object.

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v1.rest_json_protocol.model.json_lists_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -155,98 +155,80 @@ class JsonListsInputOutputRestJson1Serializer
         case 'booleanList':
           result.booleanList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(bool),
-                  ]),
-                )
-                as _i3.BuiltList<bool>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [FullType(bool)]),
+            ) as _i3.BuiltList<bool>),
           );
         case 'enumList':
           result.enumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i3.BuiltList<FooEnum>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [FullType(FooEnum)]),
+            ) as _i3.BuiltList<FooEnum>),
           );
         case 'intEnumList':
           result.intEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [FullType(int)]),
-                )
-                as _i3.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [FullType(int)]),
+            ) as _i3.BuiltList<int>),
           );
         case 'integerList':
           result.integerList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [FullType(int)]),
-                )
-                as _i3.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [FullType(int)]),
+            ) as _i3.BuiltList<int>),
           );
         case 'nestedStringList':
           result.nestedStringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(_i3.BuiltList, [FullType(String)]),
-                  ]),
-                )
-                as _i3.BuiltList<_i3.BuiltList<String>>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(_i3.BuiltList, [FullType(String)]),
+              ]),
+            ) as _i3.BuiltList<_i3.BuiltList<String>>),
           );
         case 'sparseStringList':
           result.sparseStringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType.nullable(String),
-                  ]),
-                )
-                as _i3.BuiltList<String?>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType.nullable(String),
+              ]),
+            ) as _i3.BuiltList<String?>),
           );
         case 'stringList':
           result.stringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [FullType(String)]),
+            ) as _i3.BuiltList<String>),
           );
         case 'stringSet':
           result.stringSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltSet, [
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltSet<String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltSet, [FullType(String)]),
+            ) as _i3.BuiltSet<String>),
           );
         case 'myStructureList':
           result.structureList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(StructureListMember),
-                  ]),
-                )
-                as _i3.BuiltList<StructureListMember>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(StructureListMember),
+              ]),
+            ) as _i3.BuiltList<StructureListMember>),
           );
         case 'timestampList':
           result.timestampList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i3.BuiltList<DateTime>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(DateTime),
+              ]),
+            ) as _i3.BuiltList<DateTime>),
           );
       }
     }

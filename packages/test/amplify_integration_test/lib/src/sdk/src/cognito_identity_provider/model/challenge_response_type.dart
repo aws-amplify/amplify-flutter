@@ -85,19 +85,15 @@ class ChallengeResponseTypeAwsJson11Serializer
       }
       switch (key) {
         case 'ChallengeName':
-          result.challengeName =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(ChallengeName),
-                  )
-                  as ChallengeName);
+          result.challengeName = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(ChallengeName),
+          ) as ChallengeName);
         case 'ChallengeResponse':
-          result.challengeResponse =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(ChallengeResponse),
-                  )
-                  as ChallengeResponse);
+          result.challengeResponse = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(ChallengeResponse),
+          ) as ChallengeResponse);
       }
     }
 

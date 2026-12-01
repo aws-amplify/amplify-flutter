@@ -5,9 +5,13 @@ import 'dart:async';
 
 import 'package:amplify_authenticator/src/l10n/generated/country_localizations_en.dart'
     deferred as country_localizations_en;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:intl/intl.dart' as intl;
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
 /// Callers can lookup localized strings with an instance of AuthenticatorCountryLocalizations
 /// returned by `AuthenticatorCountryLocalizations.of(context)`.

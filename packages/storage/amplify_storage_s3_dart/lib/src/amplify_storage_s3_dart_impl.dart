@@ -31,9 +31,7 @@ bool get _zIsTest => Zone.current[zIsTest] as bool? ?? false;
 class AmplifyStorageS3Dart extends StoragePluginInterface
     with AWSDebuggable, AWSLoggerMixin {
   /// {@macro amplify_storage_s3_dart.amplify_storage_s3_plugin_dart}
-  AmplifyStorageS3Dart({
-    @visibleForTesting DependencyManager? dependencyManagerOverride,
-  }) : _dependencyManagerOverride = dependencyManagerOverride;
+  AmplifyStorageS3Dart({@visibleForTesting this._dependencyManagerOverride});
 
   /// {@template amplify_storage_s3_dart.plugin_key}
   /// A plugin key which can be used with `Amplify.Storage.getPlugin` to retrieve
@@ -77,8 +75,7 @@ class AmplifyStorageS3Dart extends StoragePluginInterface
     if (identityProvider == null) {
       throw ConfigurationError(
         'No Cognito User Pool provider found for Storage.',
-        recoverySuggestion:
-            "If you haven't already, please add amplify_auth_cognito plugin to your App.",
+        recoverySuggestion: "If you haven't already, please add amplify_auth_cognito plugin to your App.",
       );
     }
 
@@ -93,8 +90,7 @@ class AmplifyStorageS3Dart extends StoragePluginInterface
     if (credentialsProvider == null) {
       throw ConfigurationError(
         'No credential provider found for Storage.',
-        recoverySuggestion:
-            "If you haven't already, please add amplify_auth_cognito plugin to your App.",
+        recoverySuggestion: "If you haven't already, please add amplify_auth_cognito plugin to your App.",
       );
     }
 

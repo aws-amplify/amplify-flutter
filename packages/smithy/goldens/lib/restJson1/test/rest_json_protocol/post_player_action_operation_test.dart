@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.post_player_action_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -22,8 +22,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'RestJsonInputUnionWithUnitMember',
-        documentation:
-            'Unit types in unions are serialized like normal structures in requests.',
+        documentation: 'Unit types in unions are serialized like normal structures in requests.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{\n    "action": {\n        "quit": {}\n    }\n}',
@@ -57,8 +56,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonOutputUnionWithUnitMember',
-        documentation:
-            'Unit types in unions are serialized like normal structures in responses.',
+        documentation: 'Unit types in unions are serialized like normal structures in responses.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{\n    "action": {\n        "quit": {}\n    }\n}',
@@ -110,12 +108,10 @@ class PostPlayerActionInputRestJson1Serializer
       }
       switch (key) {
         case 'action':
-          result.action =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(PlayerAction),
-                  )
-                  as PlayerAction);
+          result.action = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(PlayerAction),
+          ) as PlayerAction);
       }
     }
 
@@ -162,12 +158,10 @@ class PostPlayerActionOutputRestJson1Serializer
       }
       switch (key) {
         case 'action':
-          result.action =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(PlayerAction),
-                  )
-                  as PlayerAction);
+          result.action = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(PlayerAction),
+          ) as PlayerAction);
       }
     }
 

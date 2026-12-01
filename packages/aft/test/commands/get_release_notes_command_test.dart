@@ -488,9 +488,8 @@ void main() {}
       );
 
       test('standard_changelog.md: extracts 2.10.1', () {
-        final md = File(
-          p.join(fixturesDir, 'standard_changelog.md'),
-        ).readAsStringSync();
+        final md = File(p.join(fixturesDir, 'standard_changelog.md'))
+            .readAsStringSync();
         final result = extractReleaseNotes(md, '2.10.1');
         expect(result, isA<ReleaseNotesFound>());
         final notes = (result as ReleaseNotesFound).notes;
@@ -502,9 +501,8 @@ void main() {}
       test(
         'standard_changelog.md: extracts last version (no trailing header)',
         () {
-          final md = File(
-            p.join(fixturesDir, 'standard_changelog.md'),
-          ).readAsStringSync();
+          final md = File(p.join(fixturesDir, 'standard_changelog.md'))
+              .readAsStringSync();
           final result = extractReleaseNotes(md, '2.0.0');
           expect(result, isA<ReleaseNotesFound>());
           final notes = (result as ReleaseNotesFound).notes;
@@ -513,9 +511,8 @@ void main() {}
       );
 
       test('code_block_changelog.md: `## ` inside code block is ignored', () {
-        final md = File(
-          p.join(fixturesDir, 'code_block_changelog.md'),
-        ).readAsStringSync();
+        final md = File(p.join(fixturesDir, 'code_block_changelog.md'))
+            .readAsStringSync();
         final result = extractReleaseNotes(md, '1.0.0');
         expect(result, isA<ReleaseNotesFound>());
         final notes = (result as ReleaseNotesFound).notes;
@@ -525,16 +522,14 @@ void main() {}
       });
 
       test('empty_section_changelog.md: empty section detected', () {
-        final md = File(
-          p.join(fixturesDir, 'empty_section_changelog.md'),
-        ).readAsStringSync();
+        final md = File(p.join(fixturesDir, 'empty_section_changelog.md'))
+            .readAsStringSync();
         expect(extractReleaseNotes(md, '1.0.0'), isA<ReleaseNotesEmpty>());
       });
 
       test('prerelease_changelog.md: extracts 1.0.0-next.0', () {
-        final md = File(
-          p.join(fixturesDir, 'prerelease_changelog.md'),
-        ).readAsStringSync();
+        final md = File(p.join(fixturesDir, 'prerelease_changelog.md'))
+            .readAsStringSync();
         final result = extractReleaseNotes(md, '1.0.0-next.0');
         expect(result, isA<ReleaseNotesFound>());
         expect(
@@ -544,9 +539,8 @@ void main() {}
       });
 
       test('out_of_order_changelog.md: matches regardless of order', () {
-        final md = File(
-          p.join(fixturesDir, 'out_of_order_changelog.md'),
-        ).readAsStringSync();
+        final md = File(p.join(fixturesDir, 'out_of_order_changelog.md'))
+            .readAsStringSync();
         final result = extractReleaseNotes(md, '1.5.0');
         expect(result, isA<ReleaseNotesFound>());
         expect((result as ReleaseNotesFound).notes, contains('late addition'));

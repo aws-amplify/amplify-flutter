@@ -65,21 +65,18 @@ void main() {
       },
     );
 
-    test(
-      'when rating between AND id contains AND title begins_with AND created equals',
-      () async {
-        QueryPredicate testPredicate = Post.RATING
-            .between(1, 4)
-            .and(Post.ID.contains("abc"))
-            .and(Post.TITLE.beginsWith("def"))
-            .and(Post.CREATED.eq("2020-02-20T20:20:20-08:00"));
+    test('when rating between AND id contains AND title begins_with AND created equals', () async {
+      QueryPredicate testPredicate = Post.RATING
+          .between(1, 4)
+          .and(Post.ID.contains("abc"))
+          .and(Post.TITLE.beginsWith("def"))
+          .and(Post.CREATED.eq("2020-02-20T20:20:20-08:00"));
 
-        expect(
-          testPredicate.serializeAsMap(),
-          await getJsonFromFile('group_with_only_and.json'),
-        );
-      },
-    );
+      expect(
+        testPredicate.serializeAsMap(),
+        await getJsonFromFile('group_with_only_and.json'),
+      );
+    });
 
     test('when rating lt AND id eq OR title contains', () async {
       QueryPredicate testPredicate = Post.RATING

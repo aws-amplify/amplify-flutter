@@ -17,8 +17,8 @@ class S3UploadDataOperation
   S3UploadDataOperation({
     required super.request,
     required super.result,
-    required Future<void> Function() cancel,
-  }) : _cancel = cancel;
+    required this._cancel,
+  });
 
   final Future<void> Function() _cancel;
 

@@ -20,13 +20,11 @@ import 'package:built_collection/built_collection.dart';
 class EndpointClient {
   /// {@macro amplify_analytics_pinpoint_dart.endpoint_client}
   EndpointClient({
-    required String pinpointAppId,
-    required PinpointClient pinpointClient,
+    required this._pinpointAppId,
+    required this._pinpointClient,
     required EndpointInfoStoreManager endpointInfoStoreManager,
     DeviceContextInfo? deviceContextInfo,
-  }) : _pinpointAppId = pinpointAppId,
-       _pinpointClient = pinpointClient,
-       _fixedEndpointId = endpointInfoStoreManager.endpointId,
+  }) : _fixedEndpointId = endpointInfoStoreManager.endpointId,
        _globalFieldsManager = endpointInfoStoreManager.endpointFields,
        _endpointBuilder = PublicEndpoint(
          effectiveDate: DateTime.now().toUtc().toIso8601String(),

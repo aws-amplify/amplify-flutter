@@ -29,9 +29,10 @@ Future<void> httpRequestTest<InputPayload, Input, OutputPayload, Output>({
       protocol.serializers,
       inputSerializers,
     );
-    final input =
-        serializers.deserialize(testCase.params, specifiedType: FullType(Input))
-            as Input;
+    final input = serializers.deserialize(
+      testCase.params,
+      specifiedType: FullType(Input),
+    ) as Input;
     final request = await operation
         .createRequest(operation.buildRequest(input), protocol, input)
         .transformRequest();

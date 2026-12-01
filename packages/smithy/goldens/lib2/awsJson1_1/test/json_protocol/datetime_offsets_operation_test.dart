@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_json1_1_v2.json_protocol.test.datetime_offsets_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -24,12 +24,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'AwsJson11DateTimeWithNegativeOffset',
-        documentation:
-            'Ensures that clients can correctly parse datetime (timestamps) with offsets',
+        documentation: 'Ensures that clients can correctly parse datetime (timestamps) with offsets',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '      {\n          "datetime": "2019-12-16T22:48:18-01:00"\n      }\n',
+        body: '      {\n          "datetime": "2019-12-16T22:48:18-01:00"\n      }\n',
         bodyMediaType: 'application/json',
         params: {'datetime': 1576540098},
         vendorParamsShape: null,
@@ -55,12 +53,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'AwsJson11DateTimeWithPositiveOffset',
-        documentation:
-            'Ensures that clients can correctly parse datetime (timestamps) with offsets',
+        documentation: 'Ensures that clients can correctly parse datetime (timestamps) with offsets',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '      {\n          "datetime": "2019-12-17T00:48:18+01:00"\n      }\n',
+        body: '      {\n          "datetime": "2019-12-17T00:48:18+01:00"\n      }\n',
         bodyMediaType: 'application/json',
         params: {'datetime': 1576540098},
         vendorParamsShape: null,

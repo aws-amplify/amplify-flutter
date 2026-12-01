@@ -180,9 +180,8 @@ class ServiceClientGenerator extends LibraryGenerator<ServiceShape> {
                     (p) => p.location.inClientMethod && p.location.inRun,
                   ))
                     param.name: param.location.inClientConstructor
-                        ? refer(
-                            param.name,
-                          ).ifNullThen(refer(private(param.name)))
+                        ? refer(param.name)
+                              .ifNullThen(refer(private(param.name)))
                         : refer(param.name),
                 },
               )

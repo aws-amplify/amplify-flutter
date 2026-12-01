@@ -11,7 +11,7 @@ abstract class CanonicalPath {
   ///
   /// Uses [url] to normalize the path.
   static String canonicalize(
-    final String path, {
+    String path, {
     required ServiceConfiguration serviceConfiguration,
   }) {
     var canonicalPath = path;

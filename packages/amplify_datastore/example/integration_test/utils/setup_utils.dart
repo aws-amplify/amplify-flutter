@@ -73,11 +73,12 @@ Future<void> waitForObserve() async {
   final blog = Blog(name: 'TEST BLOG - Used to wait for observe to start');
 
   // set up observe subscription and set isObserveSetUp to true when the first update event comes in
-  Amplify.DataStore.observe(
-    Blog.classType,
-  ).where((event) => event.item.id == blog.id).first.then((event) {
-    isObserveSetUp = true;
-  });
+  Amplify.DataStore.observe(Blog.classType)
+      .where((event) => event.item.id == blog.id)
+      .first
+      .then((event) {
+        isObserveSetUp = true;
+      });
 
   // update in a loop until observe is set up
   while (!isObserveSetUp) {

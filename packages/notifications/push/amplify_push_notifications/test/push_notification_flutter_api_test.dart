@@ -59,9 +59,8 @@ void main() {
     void externalCallback(PushNotificationMessage pushMessage) {
       expect(
         pushMessage.title,
-        PushNotificationMessage.fromJson(
-          standardAndroidPushMessage.cast(),
-        ).title,
+        PushNotificationMessage.fromJson(standardAndroidPushMessage.cast())
+            .title,
       );
     }
 
@@ -73,24 +72,21 @@ void main() {
     );
   });
 
-  test(
-    'should invoke the top-level or static external callback function on Android',
-    () async {
-      await overrideOperatingSystem(OperatingSystem('android', ''), () async {
-        final pref = await SharedPreferences.getInstance();
-        TestAmplifyPushNotifications(
-          serviceProviderClient: MockServiceProviderClient(),
-          backgroundProcessor: () async => {},
-        ).onNotificationReceivedInBackground(testGlobalCallbackFunction);
+  test('should invoke the top-level or static external callback function on Android', () async {
+    await overrideOperatingSystem(OperatingSystem('android', ''), () async {
+      final pref = await SharedPreferences.getInstance();
+      TestAmplifyPushNotifications(
+        serviceProviderClient: MockServiceProviderClient(),
+        backgroundProcessor: () async => {},
+      ).onNotificationReceivedInBackground(testGlobalCallbackFunction);
 
-        // TODO(Samaritan1011001): Remove the wait time here by using expectAsync and completer if possible
-        await Future.delayed(const Duration(microseconds: 1), () {});
-        expect(pref.containsKey(externalHandleKey), true);
+      // TODO(Samaritan1011001): Remove the wait time here by using expectAsync and completer if possible
+      await Future.delayed(const Duration(microseconds: 1), () {});
+      expect(pref.containsKey(externalHandleKey), true);
 
-        await flutterApi.onNotificationReceivedInBackground(
-          standardAndroidPushMessage.cast(),
-        );
-      });
-    },
-  );
+      await flutterApi.onNotificationReceivedInBackground(
+        standardAndroidPushMessage.cast(),
+      );
+    });
+  });
 }

@@ -17,8 +17,7 @@ class AmplifyHybridImpl extends AmplifyClassImpl {
     if (isConfigured) {
       throw const AmplifyAlreadyConfiguredException(
         'Amplify has already been configured and adding plugins after configure is not supported.',
-        recoverySuggestion:
-            'Check if Amplify is already configured using Amplify.isConfigured.',
+        recoverySuggestion: 'Check if Amplify is already configured using Amplify.isConfigured.',
       );
     }
     try {

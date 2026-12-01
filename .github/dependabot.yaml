@@ -85,6 +85,9 @@ updates:
       connectivity_plus:
         patterns:
           - "connectivity_plus"
+      cupertino_ui:
+        patterns:
+          - "cupertino_ui"
       dart_style:
         patterns:
           - "dart_style"
@@ -121,6 +124,9 @@ updates:
       json_serializable:
         patterns:
           - "json_serializable"
+      material_ui:
+        patterns:
+          - "material_ui"
       mime:
         patterns:
           - "mime"
@@ -236,6 +242,11 @@ updates:
       - dependency-name: "amplify_datastore_plugin_interface"
       - dependency-name: "amplify_storage_s3"
       - dependency-name: "amplify_storage_s3_dart"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "infra"
     schedule:
@@ -379,6 +390,11 @@ updates:
       - dependency-name: "amplify_datastore_plugin_interface"
       - dependency-name: "amplify_storage_s3"
       - dependency-name: "amplify_storage_s3_dart"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/amplify_connect_client/amplify_connect_client"
     schedule:
@@ -445,6 +461,11 @@ updates:
       - dependency-name: "amplify_connect_client"
       - dependency-name: "amplify_connect_client_dart"
       - dependency-name: "amplify_foundation_dart"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/amplify_connect_client/amplify_connect_client_dart"
     schedule:
@@ -635,6 +656,11 @@ updates:
       - dependency-name: "amplify_auth_cognito_dart"
       - dependency-name: "smithy_codegen"
       - dependency-name: "amplify_authenticator"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/amplify_datastore_plugin_interface"
     schedule:
@@ -721,6 +747,11 @@ updates:
       - dependency-name: "amplify_authenticator"
       - dependency-name: "amplify_face_liveness"
       - dependency-name: "amplify_foundation_dart"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/amplify_foundation/amplify_foundation_dart"
     schedule:
@@ -831,6 +862,11 @@ updates:
       - dependency-name: "amplify_native_legacy_wrapper"
       - dependency-name: "amplify_lints"
       - dependency-name: "aws_common"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/analytics/amplify_analytics_pinpoint"
     schedule:
@@ -917,6 +953,11 @@ updates:
       - dependency-name: "amplify_auth_cognito"
       - dependency-name: "amplify_auth_cognito_dart"
       - dependency-name: "smithy_codegen"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/analytics/amplify_analytics_pinpoint_dart"
     schedule:
@@ -1030,6 +1071,9 @@ updates:
       async:
         patterns:
           - "async"
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/api/amplify_api_dart"
     schedule:
@@ -1152,6 +1196,9 @@ updates:
       - dependency-name: "amplify_native_legacy_wrapper"
     # Group dependencies which have a constraint set in the global "pubspec.yaml"
     groups:
+      material_ui:
+        patterns:
+          - "material_ui"
       async:
         patterns:
           - "async"
@@ -1348,9 +1395,15 @@ updates:
       async:
         patterns:
           - "async"
+      cupertino_ui:
+        patterns:
+          - "cupertino_ui"
       intl:
         patterns:
           - "intl"
+      material_ui:
+        patterns:
+          - "material_ui"
       package_info_plus:
         patterns:
           - "package_info_plus"
@@ -1393,6 +1446,15 @@ updates:
       - dependency-name: "amplify_api_dart"
     # Group dependencies which have a constraint set in the global "pubspec.yaml"
     groups:
+      cupertino_ui:
+        patterns:
+          - "cupertino_ui"
+      intl:
+        patterns:
+          - "intl"
+      material_ui:
+        patterns:
+          - "material_ui"
       uuid:
         patterns:
           - "uuid"
@@ -1425,6 +1487,11 @@ updates:
       - dependency-name: "amplify_auth_cognito_dart"
       - dependency-name: "smithy_codegen"
       - dependency-name: "amplify_flutter"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/authenticator/amplify_authenticator_test/example"
     schedule:
@@ -1625,6 +1692,9 @@ updates:
       drift:
         patterns:
           - "drift"
+      material_ui:
+        patterns:
+          - "material_ui"
       drift_dev:
         patterns:
           - "drift_dev"
@@ -1789,6 +1859,11 @@ updates:
       - dependency-name: "amplify_foundation_dart"
       - dependency-name: "amplify_foundation_dart_bridge"
       - dependency-name: "amplify_record_cache_dart"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/kinesis/amplify_firehose_dart"
     schedule:
@@ -1878,6 +1953,11 @@ updates:
       - dependency-name: "amplify_kinesis"
       - dependency-name: "amplify_kinesis_dart"
       - dependency-name: "amplify_record_cache_dart"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/kinesis/amplify_kinesis_dart"
     schedule:
@@ -2022,6 +2102,11 @@ updates:
       - dependency-name: "amplify_secure_storage_dart"
       - dependency-name: "worker_bee"
       - dependency-name: "worker_bee_builder"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/notifications/push/amplify_push_notifications_pinpoint"
     schedule:
@@ -2092,6 +2177,11 @@ updates:
       - dependency-name: "amplify_flutter"
       - dependency-name: "amplify_push_notifications_pinpoint"
       - dependency-name: "amplify_push_notifications"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/secure_storage/amplify_secure_storage"
     schedule:
@@ -2156,6 +2246,11 @@ updates:
       - dependency-name: "amplify_lints"
       - dependency-name: "worker_bee"
       - dependency-name: "worker_bee_builder"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
   - package-ecosystem: "pub"
     directory: "packages/secure_storage/amplify_secure_storage_dart"
     schedule:
@@ -2991,6 +3086,9 @@ updates:
       - dependency-name: "amplify_storage_s3_dart"
     # Group dependencies which have a constraint set in the global "pubspec.yaml"
     groups:
+      material_ui:
+        patterns:
+          - "material_ui"
       drift:
         patterns:
           - "drift"
@@ -3348,6 +3446,9 @@ updates:
       - dependency-name: "worker_bee_builder"
     # Group dependencies which have a constraint set in the global "pubspec.yaml"
     groups:
+      material_ui:
+        patterns:
+          - "material_ui"
       built_value:
         patterns:
           - "built_value"

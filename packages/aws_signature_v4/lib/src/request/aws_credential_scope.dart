@@ -21,11 +21,9 @@ class AWSCredentialScope {
   /// {@macro aws_signature_v4.aws_credential_scope}
   AWSCredentialScope.raw({
     AWSDateTime? dateTime,
-    required String region,
-    required String service,
-  }) : _region = region,
-       _service = service,
-       dateTime = dateTime ?? AWSDateTime.now();
+    required this._region,
+    required this._service,
+  }) : dateTime = dateTime ?? AWSDateTime.now();
 
   /// The time of the request.
   final AWSDateTime dateTime;

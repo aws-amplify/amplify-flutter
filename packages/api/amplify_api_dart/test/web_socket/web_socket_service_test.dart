@@ -25,9 +25,9 @@ void main() {
         final service = AmplifyWebSocketService();
         final protocols = await service.generateProtocols(outputs, repo);
         final encodedHeaders = protocols[1].replaceFirst('header-', '');
-        final headers =
-            json.decode(String.fromCharCodes(base64Url.decode(encodedHeaders)))
-                as Map<String, dynamic>;
+        final headers = json.decode(
+          String.fromCharCodes(base64Url.decode(encodedHeaders)),
+        ) as Map<String, dynamic>;
         expect(headers[xApiKey], apiKey);
         expect(headers.containsKey(AWSHeaders.accept), true);
         expect(headers.containsKey(AWSHeaders.contentEncoding), true);

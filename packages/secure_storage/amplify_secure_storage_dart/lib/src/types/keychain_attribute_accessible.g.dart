@@ -39,14 +39,15 @@ KeychainAttributeAccessible _$KeychainAttributeAccessibleValueOf(String name) {
 }
 
 final BuiltSet<KeychainAttributeAccessible>
-_$KeychainAttributeAccessibleValues =
-    BuiltSet<KeychainAttributeAccessible>(const <KeychainAttributeAccessible>[
-      _$accessibleWhenPasscodeSetThisDeviceOnly,
-      _$accessibleWhenUnlockedThisDeviceOnly,
-      _$accessibleWhenUnlocked,
-      _$accessibleAfterFirstUnlockThisDeviceOnly,
-      _$accessibleAfterFirstUnlock,
-    ]);
+_$KeychainAttributeAccessibleValues = BuiltSet<KeychainAttributeAccessible>(
+  const <KeychainAttributeAccessible>[
+    _$accessibleWhenPasscodeSetThisDeviceOnly,
+    _$accessibleWhenUnlockedThisDeviceOnly,
+    _$accessibleWhenUnlocked,
+    _$accessibleAfterFirstUnlockThisDeviceOnly,
+    _$accessibleAfterFirstUnlock,
+  ],
+);
 
 Serializer<KeychainAttributeAccessible>
 _$keychainAttributeAccessibleSerializer =

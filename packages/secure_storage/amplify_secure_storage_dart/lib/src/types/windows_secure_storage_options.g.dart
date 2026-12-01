@@ -54,12 +54,10 @@ class _$WindowsSecureStorageOptionsSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'storagePath':
-          result.storagePath =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.storagePath = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
       }
     }

@@ -9,8 +9,7 @@
     kotlinOptions: KotlinOptions(
       package: 'com.amazonaws.amplify.amplify_native_legacy_wrapper.pigeons',
     ),
-    kotlinOut:
-        './android/src/main/kotlin/com/amazonaws/amplify/amplify_native_legacy_wrapper/pigeons/LegacyNativePluginPigeon.kt',
+    kotlinOut: './android/src/main/kotlin/com/amazonaws/amplify/amplify_native_legacy_wrapper/pigeons/LegacyNativePluginPigeon.kt',
   ),
 )
 library;

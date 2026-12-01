@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_query_v2.query_protocol.test.xml_empty_lists_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -27,8 +27,7 @@ void main() {
         documentation: 'Deserializes empty XML lists',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            '<XmlEmptyListsResponse xmlns="https://example.com/">\n    <XmlEmptyListsResult>\n        <stringList/>\n        <stringSet></stringSet>\n    </XmlEmptyListsResult>\n</XmlEmptyListsResponse>\n',
+        body: '<XmlEmptyListsResponse xmlns="https://example.com/">\n    <XmlEmptyListsResult>\n        <stringList/>\n        <stringSet></stringSet>\n    </XmlEmptyListsResult>\n</XmlEmptyListsResponse>\n',
         bodyMediaType: 'application/xml',
         params: {'stringList': [], 'stringSet': []},
         vendorParamsShape: null,
@@ -79,140 +78,108 @@ class XmlListsOutputAwsQuerySerializer
         case 'stringList':
           result.stringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'stringSet':
           result.stringSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltSet, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltSet<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltSet, [FullType(String)]),
+            ) as _i4.BuiltSet<String>),
           );
         case 'integerList':
           result.integerList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
-                )
-                as _i4.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
+            ) as _i4.BuiltList<int>),
           );
         case 'booleanList':
           result.booleanList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(bool),
-                  ]),
-                )
-                as _i4.BuiltList<bool>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(bool)]),
+            ) as _i4.BuiltList<bool>),
           );
         case 'timestampList':
           result.timestampList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i4.BuiltList<DateTime>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(DateTime),
+              ]),
+            ) as _i4.BuiltList<DateTime>),
           );
         case 'enumList':
           result.enumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i4.BuiltList<FooEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(FooEnum)]),
+            ) as _i4.BuiltList<FooEnum>),
           );
         case 'intEnumList':
           result.intEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i4.BuiltList<IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i4.BuiltList<IntegerEnum>),
           );
         case 'nestedStringList':
           result.nestedStringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(_i4.BuiltList, [FullType(String)]),
-                  ]),
-                )
-                as _i4.BuiltList<_i4.BuiltList<String>>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(_i4.BuiltList, [FullType(String)]),
+              ]),
+            ) as _i4.BuiltList<_i4.BuiltList<String>>),
           );
         case 'renamedListMembers':
           result.renamedListMembers.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'flattenedList':
           result.flattenedList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'flattenedList2':
           result.flattenedList2.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'flattenedListWithMemberNamespace':
           result.flattenedListWithMemberNamespace.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'flattenedListWithNamespace':
           result.flattenedListWithNamespace.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'structureList':
           result.structureList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(StructureListMember),
-                  ]),
-                )
-                as _i4.BuiltList<StructureListMember>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(StructureListMember),
+              ]),
+            ) as _i4.BuiltList<StructureListMember>),
           );
       }
     }
@@ -259,19 +226,15 @@ class StructureListMemberAwsQuerySerializer
       }
       switch (key) {
         case 'a':
-          result.a =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.a = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'b':
-          result.b =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.b = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

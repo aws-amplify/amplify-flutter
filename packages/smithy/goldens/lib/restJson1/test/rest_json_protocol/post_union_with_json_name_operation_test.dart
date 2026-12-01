@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.post_union_with_json_name_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -238,12 +238,10 @@ class PostUnionWithJsonNameInputRestJson1Serializer
       }
       switch (key) {
         case 'value':
-          result.value =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(UnionWithJsonName),
-                  )
-                  as UnionWithJsonName);
+          result.value = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(UnionWithJsonName),
+          ) as UnionWithJsonName);
       }
     }
 
@@ -290,12 +288,10 @@ class PostUnionWithJsonNameOutputRestJson1Serializer
       }
       switch (key) {
         case 'value':
-          result.value =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(UnionWithJsonName),
-                  )
-                  as UnionWithJsonName);
+          result.value = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(UnionWithJsonName),
+          ) as UnionWithJsonName);
       }
     }
 

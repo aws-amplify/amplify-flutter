@@ -6,7 +6,7 @@ import 'package:amplify_core/amplify_core.dart';
 // ignore: implementation_imports
 import 'package:amplify_core/src/config/amplify_outputs/auth/password_policy.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /* TODO: update `usernameRegex` expression to match Cognito requirements
 * Proposed expression `[\p{L}\p{M}\p{S}\p{N}\p{P}]+` does not work as 

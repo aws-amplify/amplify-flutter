@@ -47,15 +47,12 @@ void main() {
       tempRoot = await Directory.systemTemp.createTemp('aft_repo_test_');
       mainCheckout = Directory(p.join(tempRoot.path, 'main'))
         ..createSync(recursive: true);
-      File(
-        p.join(mainCheckout.path, 'pubspec.yaml'),
-      ).writeAsStringSync(_rootPubspec);
-      Directory(
-        p.join(mainCheckout.path, 'packages', 'my_pkg'),
-      ).createSync(recursive: true);
-      File(
-        p.join(mainCheckout.path, 'packages', 'my_pkg', 'pubspec.yaml'),
-      ).writeAsStringSync(_packagePubspec);
+      File(p.join(mainCheckout.path, 'pubspec.yaml'))
+          .writeAsStringSync(_rootPubspec);
+      Directory(p.join(mainCheckout.path, 'packages', 'my_pkg'))
+          .createSync(recursive: true);
+      File(p.join(mainCheckout.path, 'packages', 'my_pkg', 'pubspec.yaml'))
+          .writeAsStringSync(_packagePubspec);
 
       mainGit = await GitDir.init(
         mainCheckout.path,
@@ -77,9 +74,8 @@ void main() {
 
     test('opens a standard checkout', () async {
       final repo = await _open(mainCheckout);
-      check(
-        p.canonicalize(repo.rootDir.path),
-      ).equals(p.canonicalize(mainCheckout.path));
+      check(p.canonicalize(repo.rootDir.path))
+          .equals(p.canonicalize(mainCheckout.path));
       final (sha, _) = await repo.git.head;
       check(sha).equals(mainHead);
     });
@@ -88,9 +84,8 @@ void main() {
       final repo = await _open(
         Directory(p.join(mainCheckout.path, 'packages', 'my_pkg')),
       );
-      check(
-        p.canonicalize(repo.rootDir.path),
-      ).equals(p.canonicalize(mainCheckout.path));
+      check(p.canonicalize(repo.rootDir.path))
+          .equals(p.canonicalize(mainCheckout.path));
       final (sha, _) = await repo.git.head;
       check(sha).equals(mainHead);
     });
@@ -139,9 +134,8 @@ void main() {
 
         // Add a worktree-only commit so the worktree `HEAD` is distinct from
         // the main checkout `HEAD`.
-        File(
-          p.join(worktree.path, 'packages', 'my_pkg', 'lib.dart'),
-        ).writeAsStringSync('// worktree only\n');
+        File(p.join(worktree.path, 'packages', 'my_pkg', 'lib.dart'))
+            .writeAsStringSync('// worktree only\n');
         final worktreeGit = await GitDir.fromExisting(worktree.path);
         await worktreeGit.runCommand(['add', '.']);
         await worktreeGit.runCommand(['commit', '-m', 'feat: worktree change']);
@@ -151,18 +145,16 @@ void main() {
 
       test('opens a worktree checkout', () async {
         final repo = await _open(worktree);
-        check(
-          p.canonicalize(repo.rootDir.path),
-        ).equals(p.canonicalize(worktree.path));
+        check(p.canonicalize(repo.rootDir.path))
+            .equals(p.canonicalize(worktree.path));
       });
 
       test('opens from a nested package directory in a worktree', () async {
         final repo = await _open(
           Directory(p.join(worktree.path, 'packages', 'my_pkg')),
         );
-        check(
-          p.canonicalize(repo.rootDir.path),
-        ).equals(p.canonicalize(worktree.path));
+        check(p.canonicalize(repo.rootDir.path))
+            .equals(p.canonicalize(worktree.path));
       });
 
       test('resolves HEAD from the worktree, not the main checkout', () async {
@@ -170,9 +162,8 @@ void main() {
         final (sha, commit) = await repo.git.head;
         check(sha).equals(worktreeHead);
         check(commit.message.trim()).equals('feat: worktree change');
-        check(
-          await _git(repo.git, ['rev-parse', '--abbrev-ref', 'HEAD']),
-        ).equals('release');
+        check(await _git(repo.git, ['rev-parse', '--abbrev-ref', 'HEAD']))
+            .equals('release');
       });
 
       test('lists worktree-only commits via revList', () async {

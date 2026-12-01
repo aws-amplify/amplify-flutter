@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v1.rest_json_protocol.operation.all_query_string_types_operation; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -74,105 +74,109 @@ class AllQueryStringTypesOperation
   final List<_i1.HttpResponseInterceptor> _responseInterceptors;
 
   @override
-  _i1.HttpRequest buildRequest(
-    AllQueryStringTypesInput input,
-  ) => _i1.HttpRequest((b) {
-    b.method = 'GET';
-    b.path = r'/AllQueryStringTypesInput';
-    if (input.queryString != null) {
-      b.queryParameters.add('String', input.queryString!);
-    }
-    if (input.queryStringList != null) {
-      for (var value in input.queryStringList!) {
-        b.queryParameters.add('StringList', value);
-      }
-    }
-    if (input.queryStringSet != null) {
-      for (var value in input.queryStringSet!) {
-        b.queryParameters.add('StringSet', value);
-      }
-    }
-    if (input.queryByte != null) {
-      b.queryParameters.add('Byte', input.queryByte!.toString());
-    }
-    if (input.queryShort != null) {
-      b.queryParameters.add('Short', input.queryShort!.toString());
-    }
-    if (input.queryInteger != null) {
-      b.queryParameters.add('Integer', input.queryInteger!.toString());
-    }
-    if (input.queryIntegerList != null) {
-      for (var value in input.queryIntegerList!) {
-        b.queryParameters.add('IntegerList', value.toString());
-      }
-    }
-    if (input.queryIntegerSet != null) {
-      for (var value in input.queryIntegerSet!) {
-        b.queryParameters.add('IntegerSet', value.toString());
-      }
-    }
-    if (input.queryLong != null) {
-      b.queryParameters.add('Long', input.queryLong!.toString());
-    }
-    if (input.queryFloat != null) {
-      b.queryParameters.add('Float', input.queryFloat!.toString());
-    }
-    if (input.queryDouble != null) {
-      b.queryParameters.add('Double', input.queryDouble!.toString());
-    }
-    if (input.queryDoubleList != null) {
-      for (var value in input.queryDoubleList!) {
-        b.queryParameters.add('DoubleList', value.toString());
-      }
-    }
-    if (input.queryBoolean != null) {
-      b.queryParameters.add('Boolean', input.queryBoolean!.toString());
-    }
-    if (input.queryBooleanList != null) {
-      for (var value in input.queryBooleanList!) {
-        b.queryParameters.add('BooleanList', value.toString());
-      }
-    }
-    if (input.queryTimestamp != null) {
-      b.queryParameters.add(
-        'Timestamp',
-        _i1.Timestamp(
-          input.queryTimestamp!,
-        ).format(_i1.TimestampFormat.dateTime).toString(),
-      );
-    }
-    if (input.queryTimestampList != null) {
-      for (var value in input.queryTimestampList!) {
-        b.queryParameters.add(
-          'TimestampList',
-          _i1.Timestamp(value).format(_i1.TimestampFormat.dateTime).toString(),
-        );
-      }
-    }
-    if (input.queryEnum != null) {
-      b.queryParameters.add('Enum', input.queryEnum!.value);
-    }
-    if (input.queryEnumList != null) {
-      for (var value in input.queryEnumList!) {
-        b.queryParameters.add('EnumList', value.value);
-      }
-    }
-    if (input.queryIntegerEnum != null) {
-      b.queryParameters.add('IntegerEnum', input.queryIntegerEnum!.toString());
-    }
-    if (input.queryIntegerEnumList != null) {
-      for (var value in input.queryIntegerEnumList!) {
-        b.queryParameters.add('IntegerEnumList', value.toString());
-      }
-    }
-    if (input.queryParamsMapOfStringList != null) {
-      for (var entry in input.queryParamsMapOfStringList!.toMap().entries) {
-        for (var value in entry.value) {
-          b.queryParameters.add(entry.key, value);
+  _i1.HttpRequest buildRequest(AllQueryStringTypesInput input) =>
+      _i1.HttpRequest((b) {
+        b.method = 'GET';
+        b.path = r'/AllQueryStringTypesInput';
+        if (input.queryString != null) {
+          b.queryParameters.add('String', input.queryString!);
         }
-      }
-    }
-  });
+        if (input.queryStringList != null) {
+          for (var value in input.queryStringList!) {
+            b.queryParameters.add('StringList', value);
+          }
+        }
+        if (input.queryStringSet != null) {
+          for (var value in input.queryStringSet!) {
+            b.queryParameters.add('StringSet', value);
+          }
+        }
+        if (input.queryByte != null) {
+          b.queryParameters.add('Byte', input.queryByte!.toString());
+        }
+        if (input.queryShort != null) {
+          b.queryParameters.add('Short', input.queryShort!.toString());
+        }
+        if (input.queryInteger != null) {
+          b.queryParameters.add('Integer', input.queryInteger!.toString());
+        }
+        if (input.queryIntegerList != null) {
+          for (var value in input.queryIntegerList!) {
+            b.queryParameters.add('IntegerList', value.toString());
+          }
+        }
+        if (input.queryIntegerSet != null) {
+          for (var value in input.queryIntegerSet!) {
+            b.queryParameters.add('IntegerSet', value.toString());
+          }
+        }
+        if (input.queryLong != null) {
+          b.queryParameters.add('Long', input.queryLong!.toString());
+        }
+        if (input.queryFloat != null) {
+          b.queryParameters.add('Float', input.queryFloat!.toString());
+        }
+        if (input.queryDouble != null) {
+          b.queryParameters.add('Double', input.queryDouble!.toString());
+        }
+        if (input.queryDoubleList != null) {
+          for (var value in input.queryDoubleList!) {
+            b.queryParameters.add('DoubleList', value.toString());
+          }
+        }
+        if (input.queryBoolean != null) {
+          b.queryParameters.add('Boolean', input.queryBoolean!.toString());
+        }
+        if (input.queryBooleanList != null) {
+          for (var value in input.queryBooleanList!) {
+            b.queryParameters.add('BooleanList', value.toString());
+          }
+        }
+        if (input.queryTimestamp != null) {
+          b.queryParameters.add(
+            'Timestamp',
+            _i1.Timestamp(input.queryTimestamp!)
+                .format(_i1.TimestampFormat.dateTime)
+                .toString(),
+          );
+        }
+        if (input.queryTimestampList != null) {
+          for (var value in input.queryTimestampList!) {
+            b.queryParameters.add(
+              'TimestampList',
+              _i1.Timestamp(value)
+                  .format(_i1.TimestampFormat.dateTime)
+                  .toString(),
+            );
+          }
+        }
+        if (input.queryEnum != null) {
+          b.queryParameters.add('Enum', input.queryEnum!.value);
+        }
+        if (input.queryEnumList != null) {
+          for (var value in input.queryEnumList!) {
+            b.queryParameters.add('EnumList', value.value);
+          }
+        }
+        if (input.queryIntegerEnum != null) {
+          b.queryParameters.add(
+            'IntegerEnum',
+            input.queryIntegerEnum!.toString(),
+          );
+        }
+        if (input.queryIntegerEnumList != null) {
+          for (var value in input.queryIntegerEnumList!) {
+            b.queryParameters.add('IntegerEnumList', value.toString());
+          }
+        }
+        if (input.queryParamsMapOfStringList != null) {
+          for (var entry in input.queryParamsMapOfStringList!.toMap().entries) {
+            for (var value in entry.value) {
+              b.queryParameters.add(entry.key, value);
+            }
+          }
+        }
+      });
 
   @override
   int successCode([_i1.Unit? output]) => 200;

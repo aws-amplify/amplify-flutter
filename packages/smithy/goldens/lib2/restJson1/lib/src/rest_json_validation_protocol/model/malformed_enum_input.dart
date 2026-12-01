@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v2.rest_json_validation_protocol.model.malformed_enum_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -103,45 +103,37 @@ class MalformedEnumInputRestJson1Serializer
         case 'list':
           result.list.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(EnumString),
-                  ]),
-                )
-                as _i3.BuiltList<EnumString>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(EnumString),
+              ]),
+            ) as _i3.BuiltList<EnumString>),
           );
         case 'map':
           result.map.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(EnumString),
-                    FullType(EnumString),
-                  ]),
-                )
-                as _i3.BuiltMap<EnumString, EnumString>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(EnumString),
+                FullType(EnumString),
+              ]),
+            ) as _i3.BuiltMap<EnumString, EnumString>),
           );
         case 'string':
-          result.string =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(EnumString),
-                  )
-                  as EnumString);
+          result.string = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(EnumString),
+          ) as EnumString);
         case 'stringWithEnumTrait':
-          result.stringWithEnumTrait =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(EnumTraitString),
-                  )
-                  as EnumTraitString);
+          result.stringWithEnumTrait = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(EnumTraitString),
+          ) as EnumTraitString);
         case 'union':
-          result.union =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(EnumUnion),
-                  )
-                  as EnumUnion);
+          result.union = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(EnumUnion),
+          ) as EnumUnion);
       }
     }
 

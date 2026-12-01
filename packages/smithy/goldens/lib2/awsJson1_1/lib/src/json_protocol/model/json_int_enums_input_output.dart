@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_1_v2.json_protocol.model.json_int_enums_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -121,56 +121,47 @@ class JsonIntEnumsInputOutputAwsJson11Serializer
       }
       switch (key) {
         case 'intEnum1':
-          result.intEnum1 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum1 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnum2':
-          result.intEnum2 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum2 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnum3':
-          result.intEnum3 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum3 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnumList':
           result.intEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i3.BuiltList<IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i3.BuiltList<IntegerEnum>),
           );
         case 'intEnumSet':
           result.intEnumSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltSet, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i3.BuiltSet<IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i3.BuiltSet, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i3.BuiltSet<IntegerEnum>),
           );
         case 'intEnumMap':
           result.intEnumMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i3.BuiltMap<String, IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(IntegerEnum),
+              ]),
+            ) as _i3.BuiltMap<String, IntegerEnum>),
           );
       }
     }

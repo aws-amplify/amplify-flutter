@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v2.rest_xml_protocol.test.xml_attributes_on_payload_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -24,8 +24,7 @@ void main() {
         documentation: 'Serializes XML attributes on the synthesized document',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlAttributesInputOutput test="test">\n    <foo>hi</foo>\n</XmlAttributesInputOutput>\n',
+        body: '<XmlAttributesInputOutput test="test">\n    <foo>hi</foo>\n</XmlAttributesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'payload': {'foo': 'hi', 'attr': 'test'},
@@ -62,8 +61,7 @@ void main() {
         documentation: 'Serializes simple scalar properties',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlAttributesInputOutput test="test">\n    <foo>hi</foo>\n</XmlAttributesInputOutput>\n',
+        body: '<XmlAttributesInputOutput test="test">\n    <foo>hi</foo>\n</XmlAttributesInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {
           'payload': {'foo': 'hi', 'attr': 'test'},
@@ -117,10 +115,9 @@ class XmlAttributesOnPayloadInputOutputRestXmlSerializer
         case 'payload':
           result.payload.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(XmlAttributesInputOutput),
-                )
-                as XmlAttributesInputOutput),
+              value,
+              specifiedType: const FullType(XmlAttributesInputOutput),
+            ) as XmlAttributesInputOutput),
           );
       }
     }
@@ -168,19 +165,15 @@ class XmlAttributesInputOutputRestXmlSerializer
       }
       switch (key) {
         case 'foo':
-          result.foo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.foo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'attr':
-          result.attr =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.attr = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

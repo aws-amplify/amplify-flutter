@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v1.rest_json_protocol.model.json_maps_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -163,112 +163,102 @@ class JsonMapsInputOutputRestJson1Serializer
         case 'denseBooleanMap':
           result.denseBooleanMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType(bool),
-                  ]),
-                )
-                as _i3.BuiltMap<String, bool>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(bool),
+              ]),
+            ) as _i3.BuiltMap<String, bool>),
           );
         case 'denseNumberMap':
           result.denseNumberMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType(int),
-                  ]),
-                )
-                as _i3.BuiltMap<String, int>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(int),
+              ]),
+            ) as _i3.BuiltMap<String, int>),
           );
         case 'denseSetMap':
           result.denseSetMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltSetMultimap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltSetMultimap<String, String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltSetMultimap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i3.BuiltSetMultimap<String, String>),
           );
         case 'denseStringMap':
           result.denseStringMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i3.BuiltMap<String, String>),
           );
         case 'denseStructMap':
           result.denseStructMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType(GreetingStruct),
-                  ]),
-                )
-                as _i3.BuiltMap<String, GreetingStruct>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(GreetingStruct),
+              ]),
+            ) as _i3.BuiltMap<String, GreetingStruct>),
           );
         case 'sparseBooleanMap':
           result.sparseBooleanMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType.nullable(bool),
-                  ]),
-                )
-                as _i3.BuiltMap<String, bool?>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType.nullable(bool),
+              ]),
+            ) as _i3.BuiltMap<String, bool?>),
           );
         case 'sparseNumberMap':
           result.sparseNumberMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType.nullable(int),
-                  ]),
-                )
-                as _i3.BuiltMap<String, int?>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType.nullable(int),
+              ]),
+            ) as _i3.BuiltMap<String, int?>),
           );
         case 'sparseSetMap':
           result.sparseSetMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltSetMultimap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltSetMultimap<String, String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltSetMultimap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i3.BuiltSetMultimap<String, String>),
           );
         case 'sparseStringMap':
           result.sparseStringMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType.nullable(String),
-                  ]),
-                )
-                as _i3.BuiltMap<String, String?>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType.nullable(String),
+              ]),
+            ) as _i3.BuiltMap<String, String?>),
           );
         case 'sparseStructMap':
           result.sparseStructMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType.nullable(GreetingStruct),
-                  ]),
-                )
-                as _i3.BuiltMap<String, GreetingStruct?>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType.nullable(GreetingStruct),
+              ]),
+            ) as _i3.BuiltMap<String, GreetingStruct?>),
           );
       }
     }

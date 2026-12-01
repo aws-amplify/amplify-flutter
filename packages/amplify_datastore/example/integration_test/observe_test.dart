@@ -21,9 +21,8 @@ void main() {
     testWidgets('should emit an event for each item saved', (
       WidgetTester tester,
     ) async {
-      var itemStream = Amplify.DataStore.observe(
-        Blog.classType,
-      ).map((event) => event.item.name);
+      var itemStream = Amplify.DataStore.observe(Blog.classType)
+          .map((event) => event.item.name);
 
       expectLater(itemStream, emitsInOrder(['blog 1', 'blog 2', 'blog 3']));
 
@@ -38,9 +37,8 @@ void main() {
       Blog blog = Blog(name: 'blog');
       Blog updatedBlog = blog.copyWith(name: 'updated blog');
 
-      var eventTypeStream = Amplify.DataStore.observe(
-        Blog.classType,
-      ).map((event) => event.eventType);
+      var eventTypeStream = Amplify.DataStore.observe(Blog.classType)
+          .map((event) => event.eventType);
       expectLater(
         eventTypeStream,
         emitsInOrder([EventType.create, EventType.update, EventType.delete]),
@@ -56,9 +54,8 @@ void main() {
         Blog blog = Blog(name: 'blog');
         Blog updatedBlog = blog.copyWith(name: 'updated blog');
 
-        var eventItemStream = Amplify.DataStore.observe(
-          Blog.classType,
-        ).map((event) => event.item);
+        var eventItemStream = Amplify.DataStore.observe(Blog.classType)
+            .map((event) => event.item);
         expectLater(
           eventItemStream,
           emitsInOrder([blog, updatedBlog, updatedBlog]),

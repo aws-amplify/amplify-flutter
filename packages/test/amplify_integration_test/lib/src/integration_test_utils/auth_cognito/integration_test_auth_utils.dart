@@ -26,9 +26,8 @@ export 'package:amplify_integration_test/src/sdk/cognito_identity_provider.dart'
         RiskDecisionType,
         RiskDecisionTypeHelpers;
 
-final _logger = AmplifyLogger.category(
-  Category.auth,
-).createChild('IntegrationTestUtils');
+final _logger = AmplifyLogger.category(Category.auth)
+    .createChild('IntegrationTestUtils');
 
 Future<Map<String, Object?>> _graphQL(
   String document, {
@@ -78,12 +77,10 @@ query ListAuthEvents($username: String!) {
       jsonDecode(result['listAuthEvents'] as String) as List<Object?>;
   final events = <AuthEventType>[];
   for (final eventJson in eventsJson) {
-    final event =
-        _serializers.deserialize(
-              eventJson,
-              specifiedType: const FullType(AuthEventType),
-            )
-            as AuthEventType;
+    final event = _serializers.deserialize(
+      eventJson,
+      specifiedType: const FullType(AuthEventType),
+    ) as AuthEventType;
     events.add(event);
   }
   return events;

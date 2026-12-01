@@ -11,10 +11,8 @@ import 'package:pigeon/pigeon.dart';
     kotlinOptions: KotlinOptions(
       package: 'com.amazonaws.amplify.amplify_face_liveness.pigeons',
     ),
-    kotlinOut:
-        'android/src/main/kotlin/com/amazonaws/amplify/amplify_face_liveness/pigeons/AmplifyFaceLivenessPigeon.kt',
-    swiftOut:
-        'ios/amplify_face_liveness/Sources/amplify_face_liveness/pigeons/AmplifyFaceLivenessPigeon.swift',
+    kotlinOut: 'android/src/main/kotlin/com/amazonaws/amplify/amplify_face_liveness/pigeons/AmplifyFaceLivenessPigeon.kt',
+    swiftOut: 'ios/amplify_face_liveness/Sources/amplify_face_liveness/pigeons/AmplifyFaceLivenessPigeon.swift',
     copyrightHeader: 'pigeons/copyright.txt',
   ),
 )

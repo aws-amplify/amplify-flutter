@@ -32,15 +32,12 @@ void main() {
     setUp(() {
       mockRecordClient = MockRecordClient();
 
-      when(
-        () => mockRecordClient.record(any()),
-      ).thenAnswer((_) async => const RecordData());
-      when(
-        () => mockRecordClient.flush(),
-      ).thenAnswer((_) async => const FlushData());
-      when(
-        () => mockRecordClient.clearCache(),
-      ).thenAnswer((_) async => const ClearCacheData());
+      when(() => mockRecordClient.record(any()))
+          .thenAnswer((_) async => const RecordData());
+      when(() => mockRecordClient.flush())
+          .thenAnswer((_) async => const FlushData());
+      when(() => mockRecordClient.clearCache())
+          .thenAnswer((_) async => const ClearCacheData());
       when(() => mockRecordClient.close()).thenAnswer((_) async {});
     });
 
@@ -99,9 +96,8 @@ void main() {
 
     group('record()', () {
       test('delegates to RecordClient with correct KinesisRecord', () async {
-        when(
-          () => mockRecordClient.record(any()),
-        ).thenAnswer((_) async => const RecordData());
+        when(() => mockRecordClient.record(any()))
+            .thenAnswer((_) async => const RecordData());
 
         final client = AmplifyKinesisClient.withRecordClient(
           recordClient: mockRecordClient,
@@ -127,9 +123,8 @@ void main() {
       });
 
       test('creates record with correct data size', () async {
-        when(
-          () => mockRecordClient.record(any()),
-        ).thenAnswer((_) async => const RecordData());
+        when(() => mockRecordClient.record(any()))
+            .thenAnswer((_) async => const RecordData());
 
         final client = AmplifyKinesisClient.withRecordClient(
           recordClient: mockRecordClient,
@@ -171,9 +166,8 @@ void main() {
       test(
         'delegates to RecordClient and returns Result.ok with FlushData',
         () async {
-          when(
-            () => mockRecordClient.flush(),
-          ).thenAnswer((_) async => const FlushData(recordsFlushed: 5));
+          when(() => mockRecordClient.flush())
+              .thenAnswer((_) async => const FlushData(recordsFlushed: 5));
 
           final client = AmplifyKinesisClient.withRecordClient(
             recordClient: mockRecordClient,
@@ -192,9 +186,8 @@ void main() {
       test(
         'delegates to RecordClient and returns Result.ok with ClearCacheData',
         () async {
-          when(
-            () => mockRecordClient.clearCache(),
-          ).thenAnswer((_) async => const ClearCacheData(recordsCleared: 3));
+          when(() => mockRecordClient.clearCache())
+              .thenAnswer((_) async => const ClearCacheData(recordsCleared: 3));
 
           final client = AmplifyKinesisClient.withRecordClient(
             recordClient: mockRecordClient,

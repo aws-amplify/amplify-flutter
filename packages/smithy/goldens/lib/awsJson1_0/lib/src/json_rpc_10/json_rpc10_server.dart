@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_0_v1.json_rpc_10.json_rpc10_client; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -202,10 +202,9 @@ class _JsonRpc10Server extends _i1.HttpServer<JsonRpc10ServerBase> {
     try {
       final payload =
           (await _emptyInputAndEmptyOutputProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(EmptyInputAndEmptyOutputInput),
-              )
-              as EmptyInputAndEmptyOutputInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(EmptyInputAndEmptyOutputInput),
+          ) as EmptyInputAndEmptyOutputInput);
       final input = EmptyInputAndEmptyOutputInput.fromRequest(
         payload,
         awsRequest,
@@ -238,10 +237,9 @@ class _JsonRpc10Server extends _i1.HttpServer<JsonRpc10ServerBase> {
     try {
       final payload =
           (await _endpointOperationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.endpointOperation(input, context);
       const statusCode = 200;
@@ -309,10 +307,9 @@ class _JsonRpc10Server extends _i1.HttpServer<JsonRpc10ServerBase> {
     try {
       final payload =
           (await _greetingWithErrorsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(GreetingWithErrorsInput),
-              )
-              as GreetingWithErrorsInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(GreetingWithErrorsInput),
+          ) as GreetingWithErrorsInput);
       final input = GreetingWithErrorsInput.fromRequest(
         payload,
         awsRequest,
@@ -379,10 +376,9 @@ class _JsonRpc10Server extends _i1.HttpServer<JsonRpc10ServerBase> {
     try {
       final payload =
           (await _hostWithPathOperationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.hostWithPathOperation(input, context);
       const statusCode = 200;
@@ -406,12 +402,10 @@ class _JsonRpc10Server extends _i1.HttpServer<JsonRpc10ServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _jsonUnionsProtocol.contentType;
     try {
-      final payload =
-          (await _jsonUnionsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(JsonUnionsInput),
-              )
-              as JsonUnionsInput);
+      final payload = (await _jsonUnionsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(JsonUnionsInput),
+      ) as JsonUnionsInput);
       final input = JsonUnionsInput.fromRequest(
         payload,
         awsRequest,
@@ -443,10 +437,9 @@ class _JsonRpc10Server extends _i1.HttpServer<JsonRpc10ServerBase> {
     try {
       final payload =
           (await _noInputAndNoOutputProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.noInputAndNoOutput(input, context);
       const statusCode = 200;
@@ -472,10 +465,9 @@ class _JsonRpc10Server extends _i1.HttpServer<JsonRpc10ServerBase> {
     try {
       final payload =
           (await _noInputAndOutputProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.noInputAndOutput(input, context);
       const statusCode = 200;
@@ -503,10 +495,9 @@ class _JsonRpc10Server extends _i1.HttpServer<JsonRpc10ServerBase> {
     try {
       final payload =
           (await _putWithContentEncodingProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(PutWithContentEncodingInput),
-              )
-              as PutWithContentEncodingInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(PutWithContentEncodingInput),
+          ) as PutWithContentEncodingInput);
       final input = PutWithContentEncodingInput.fromRequest(
         payload,
         awsRequest,
@@ -537,10 +528,9 @@ class _JsonRpc10Server extends _i1.HttpServer<JsonRpc10ServerBase> {
     try {
       final payload =
           (await _simpleScalarPropertiesProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(SimpleScalarPropertiesInput),
-              )
-              as SimpleScalarPropertiesInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(SimpleScalarPropertiesInput),
+          ) as SimpleScalarPropertiesInput);
       final input = SimpleScalarPropertiesInput.fromRequest(
         payload,
         awsRequest,

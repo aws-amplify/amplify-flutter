@@ -117,26 +117,23 @@ void main() {
         await dataCompleter.future;
       });
 
-      test(
-        'should return a subscription stream with default connectivity (empty stream)',
-        () async {
-          final dataCompleter = Completer<String>();
-          final subscribeEvent = SubscribeEvent(subscriptionRequest, () {
-            service!.channel.sink.add(mockDataString);
-          });
+      test('should return a subscription stream with default connectivity (empty stream)', () async {
+        final dataCompleter = Completer<String>();
+        final subscribeEvent = SubscribeEvent(subscriptionRequest, () {
+          service!.channel.sink.add(mockDataString);
+        });
 
-          final bloc = getWebSocketBloc(noConnectivity: true);
-          bloc
-              .subscribe(subscribeEvent)
-              .listen(
-                expectAsync1((event) {
-                  expect(event.data, json.encode(mockSubscriptionData));
-                  dataCompleter.complete(event.data);
-                }),
-              );
-          await dataCompleter.future;
-        },
-      );
+        final bloc = getWebSocketBloc(noConnectivity: true);
+        bloc
+            .subscribe(subscribeEvent)
+            .listen(
+              expectAsync1((event) {
+                expect(event.data, json.encode(mockSubscriptionData));
+                dataCompleter.complete(event.data);
+              }),
+            );
+        await dataCompleter.future;
+      });
     });
 
     test('should reconnect when data turns on/off', () async {
@@ -265,8 +262,7 @@ void main() {
           isA<ConnectingState>(),
           isA<ConnectedState>(),
         ]),
-        reason:
-            'Bloc should debounce multiple reconnection triggers while reconnecting.',
+        reason: 'Bloc should debounce multiple reconnection triggers while reconnecting.',
       );
 
       bloc.subscribe(subscribeEvent);
@@ -409,8 +405,7 @@ void main() {
           isA<ConnectingState>(),
           isA<ConnectedState>(),
         ]),
-        reason:
-            'Bloc should debounce multiple reconnection triggers while resuming.',
+        reason: 'Bloc should debounce multiple reconnection triggers while resuming.',
       );
 
       bloc.subscribe(subscribeEvent);
@@ -478,26 +473,23 @@ void main() {
       await expectLater(bloc.stream, emitsThrough(isA<ConnectedState>()));
     });
 
-    test(
-      'subscribe() ignores a WebSocket message that comes while the bloc is disconnected',
-      () async {
-        final establishCompleter = Completer<void>();
-        final subscribeEvent = SubscribeEvent(
-          subscriptionRequest,
-          establishCompleter.complete,
-        );
+    test('subscribe() ignores a WebSocket message that comes while the bloc is disconnected', () async {
+      final establishCompleter = Completer<void>();
+      final subscribeEvent = SubscribeEvent(
+        subscriptionRequest,
+        establishCompleter.complete,
+      );
 
-        final bloc = getWebSocketBloc();
-        bloc.subscribe(subscribeEvent).listen(null);
-        await establishCompleter.future;
+      final bloc = getWebSocketBloc();
+      bloc.subscribe(subscribeEvent).listen(null);
+      await establishCompleter.future;
 
-        bloc.add(const ShutdownEvent());
-        await bloc.done.future;
+      bloc.add(const ShutdownEvent());
+      await bloc.done.future;
 
-        service!.channel.sink.add(mockDataString);
-        await expectLater(service!.channel.sink.done, completes);
-      },
-    );
+      service!.channel.sink.add(mockDataString);
+      await expectLater(service!.channel.sink.done, completes);
+    });
 
     group('should close when', () {
       tearDown(() async {

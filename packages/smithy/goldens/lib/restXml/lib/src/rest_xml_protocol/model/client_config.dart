@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v1.rest_xml_protocol.model.client_config; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -112,55 +112,43 @@ class ClientConfigRestXmlSerializer
       }
       switch (key) {
         case 'aws_access_key_id':
-          result.awsAccessKeyId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsAccessKeyId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'aws_profile':
-          result.awsProfile =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsProfile = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'aws_secret_access_key':
-          result.awsSecretAccessKey =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSecretAccessKey = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'aws_session_token':
-          result.awsSessionToken =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSessionToken = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'region':
-          result.region =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.region = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'retry_config':
           result.retryConfig.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(RetryConfig),
-                )
-                as RetryConfig),
+              value,
+              specifiedType: const FullType(RetryConfig),
+            ) as RetryConfig),
           );
         case 's3':
           result.s3.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(S3Config),
-                )
-                as S3Config),
+              value,
+              specifiedType: const FullType(S3Config),
+            ) as S3Config),
           );
       }
     }

@@ -28,9 +28,9 @@ class SmithyError<Payload extends Object?, T extends SmithyException>
     this.kind,
     this.type, {
     this.retryConfig,
-    int? statusCode,
+    this._statusCode,
     required this.builder,
-  }) : _statusCode = statusCode;
+  });
 
   final ShapeId shapeId;
   final ErrorKind kind;
@@ -110,10 +110,9 @@ class SmithyHttpRequest {
   /// {@macro smithy.http.smithy_http_request}
   SmithyHttpRequest(
     this._baseRequest, {
-    List<HttpRequestInterceptor> requestInterceptors = const [],
-    List<HttpResponseInterceptor> responseInterceptors = const [],
-  }) : _requestInterceptors = requestInterceptors,
-       _responseInterceptors = responseInterceptors;
+    this._requestInterceptors = const [],
+    this._responseInterceptors = const [],
+  });
 
   /// The pre-transformed [AWSBaseHttpRequest].
   final AWSBaseHttpRequest _baseRequest;

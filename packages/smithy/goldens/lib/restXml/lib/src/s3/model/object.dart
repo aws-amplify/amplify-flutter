@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v1.s3.model.object; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -98,48 +98,37 @@ class ObjectRestXmlSerializer extends _i2.StructuredSmithySerializer<S3Object> {
       }
       switch (key) {
         case 'ETag':
-          result.eTag =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.eTag = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Key':
-          result.key =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.key = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'LastModified':
-          result.lastModified =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DateTime),
-                  )
-                  as DateTime);
+          result.lastModified = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime);
         case 'Owner':
           result.owner.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(Owner),
-                )
-                as Owner),
+              value,
+              specifiedType: const FullType(Owner),
+            ) as Owner),
           );
         case 'Size':
-          result.size =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.size = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'StorageClass':
-          result.storageClass =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(ObjectStorageClass),
-                  )
-                  as ObjectStorageClass);
+          result.storageClass = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(ObjectStorageClass),
+          ) as ObjectStorageClass);
       }
     }
 

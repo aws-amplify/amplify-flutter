@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library ec2_query_v2.ec2_protocol.test.query_lists_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -26,8 +26,7 @@ void main() {
         documentation: 'Serializes query lists. All EC2 lists are flattened.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
-        body:
-            'Action=QueryLists&Version=2020-01-08&ListArg.1=foo&ListArg.2=bar&ListArg.3=baz&ComplexListArg.1.Hi=hello&ComplexListArg.2.Hi=hola',
+        body: 'Action=QueryLists&Version=2020-01-08&ListArg.1=foo&ListArg.2=bar&ListArg.3=baz&ComplexListArg.1.Hi=hello&ComplexListArg.2.Hi=hola',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {
           'ListArg': ['foo', 'bar', 'baz'],
@@ -102,12 +101,10 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'Ec2ListArgWithXmlNameMember',
-        documentation:
-            'An xmlName trait in the member of a list has no effect on the list serialization.',
+        documentation: 'An xmlName trait in the member of a list has no effect on the list serialization.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
-        body:
-            'Action=QueryLists&Version=2020-01-08&ListArgWithXmlNameMember.1=A&ListArgWithXmlNameMember.2=B',
+        body: 'Action=QueryLists&Version=2020-01-08&ListArgWithXmlNameMember.1=A&ListArgWithXmlNameMember.2=B',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {
           'ListArgWithXmlNameMember': ['A', 'B'],
@@ -183,8 +180,7 @@ void main() {
         documentation: 'Nested structure with a list member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
-        body:
-            'Action=QueryLists&Version=2020-01-08&NestedWithList.ListArg.1=A&NestedWithList.ListArg.2=B',
+        body: 'Action=QueryLists&Version=2020-01-08&NestedWithList.ListArg.1=A&NestedWithList.ListArg.2=B',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {
           'NestedWithList': {
@@ -246,50 +242,39 @@ class QueryListsInputEc2QuerySerializer
         case 'ListArg':
           result.listArg.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'ComplexListArg':
           result.complexListArg.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(GreetingStruct),
-                  ]),
-                )
-                as _i4.BuiltList<GreetingStruct>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(GreetingStruct),
+              ]),
+            ) as _i4.BuiltList<GreetingStruct>),
           );
         case 'ListArgWithXmlNameMember':
           result.listArgWithXmlNameMember.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'ListArgWithXmlName':
           result.listArgWithXmlName.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'NestedWithList':
           result.nestedWithList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(NestedStructWithList),
-                )
-                as NestedStructWithList),
+              value,
+              specifiedType: const FullType(NestedStructWithList),
+            ) as NestedStructWithList),
           );
       }
     }
@@ -336,12 +321,10 @@ class GreetingStructEc2QuerySerializer
       }
       switch (key) {
         case 'hi':
-          result.hi =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.hi = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -390,12 +373,9 @@ class NestedStructWithListEc2QuerySerializer
         case 'ListArg':
           result.listArg.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
       }
     }

@@ -391,9 +391,8 @@ bool promptUseAcceleration() {
   String input;
 
   do {
-    input = prompt(
-      'Use transfer acceleration for this operation? (y/n): ',
-    ).toLowerCase();
+    input = prompt('Use transfer acceleration for this operation? (y/n): ')
+        .toLowerCase();
   } while (input != 'y' && input != 'n');
 
   return input == 'y';

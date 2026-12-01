@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library custom_v2.custom.custom_client; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -173,12 +173,10 @@ class _CustomServer extends _i1.HttpServer<CustomServerBase> {
     context.response.headers['Content-Type'] =
         _defaultValuesProtocol.contentType;
     try {
-      final payload =
-          (await _defaultValuesProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(DefaultValuesInput),
-              )
-              as DefaultValuesInput);
+      final payload = (await _defaultValuesProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(DefaultValuesInput),
+      ) as DefaultValuesInput);
       final input = DefaultValuesInput.fromRequest(
         payload,
         awsRequest,
@@ -293,10 +291,9 @@ class _CustomServer extends _i1.HttpServer<CustomServerBase> {
     try {
       final payload =
           (await _httpChecksumReallyRequiredProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType.nullable(_i5.Uint8List),
-              )
-              as _i5.Uint8List?);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType.nullable(_i5.Uint8List),
+          ) as _i5.Uint8List?);
       final input = HttpChecksumReallyRequiredInput.fromRequest(
         payload,
         awsRequest,
@@ -327,10 +324,9 @@ class _CustomServer extends _i1.HttpServer<CustomServerBase> {
     try {
       final payload =
           (await _httpChecksumRequiredProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType.nullable(_i5.Uint8List),
-              )
-              as _i5.Uint8List?);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType.nullable(_i5.Uint8List),
+          ) as _i5.Uint8List?);
       final input = HttpChecksumRequiredInput.fromRequest(
         payload,
         awsRequest,
@@ -400,10 +396,9 @@ class _CustomServer extends _i1.HttpServer<CustomServerBase> {
     try {
       final payload =
           (await _nestedCollectionsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(NestedCollectionsInput),
-              )
-              as NestedCollectionsInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(NestedCollectionsInput),
+          ) as NestedCollectionsInput);
       final input = NestedCollectionsInput.fromRequest(
         payload,
         awsRequest,

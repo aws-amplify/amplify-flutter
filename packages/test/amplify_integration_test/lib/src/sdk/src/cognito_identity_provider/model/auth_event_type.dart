@@ -132,66 +132,54 @@ class AuthEventTypeAwsJson11Serializer
       }
       switch (key) {
         case 'EventId':
-          result.eventId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.eventId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'EventType':
-          result.eventType =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(EventType),
-                  )
-                  as EventType);
+          result.eventType = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(EventType),
+          ) as EventType);
         case 'CreationDate':
-          result.creationDate =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DateTime),
-                  )
-                  as DateTime);
+          result.creationDate = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime);
         case 'EventResponse':
-          result.eventResponse =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(EventResponseType),
-                  )
-                  as EventResponseType);
+          result.eventResponse = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(EventResponseType),
+          ) as EventResponseType);
         case 'EventRisk':
           result.eventRisk.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EventRiskType),
-                )
-                as EventRiskType),
+              value,
+              specifiedType: const FullType(EventRiskType),
+            ) as EventRiskType),
           );
         case 'ChallengeResponses':
           result.challengeResponses.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i2.BuiltList, [
-                    FullType(ChallengeResponseType),
-                  ]),
-                )
-                as _i2.BuiltList<ChallengeResponseType>),
+              value,
+              specifiedType: const FullType(_i2.BuiltList, [
+                FullType(ChallengeResponseType),
+              ]),
+            ) as _i2.BuiltList<ChallengeResponseType>),
           );
         case 'EventContextData':
           result.eventContextData.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EventContextDataType),
-                )
-                as EventContextDataType),
+              value,
+              specifiedType: const FullType(EventContextDataType),
+            ) as EventContextDataType),
           );
         case 'EventFeedback':
           result.eventFeedback.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EventFeedbackType),
-                )
-                as EventFeedbackType),
+              value,
+              specifiedType: const FullType(EventFeedbackType),
+            ) as EventFeedbackType),
           );
       }
     }

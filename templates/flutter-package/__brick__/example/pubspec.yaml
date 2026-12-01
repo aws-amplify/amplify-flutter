@@ -10,6 +10,7 @@ environment:
 dependencies:
   amplify_auth_cognito: '{{{amplifyFlutterConstraint}}}'
   amplify_flutter: '{{{amplifyFlutterConstraint}}}'
+  material_ui: ^1.11.1
   {{name}}:
     path: ../
   flutter:

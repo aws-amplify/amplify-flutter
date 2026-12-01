@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:amplify_authenticator/src/constants/authenticator_constants.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// {@template amplify_authenticator.adaptive_flex}
 /// Creates a [Flex] which changes direction based on the step size.

@@ -613,55 +613,56 @@ void main({
         );
       });
 
-      testWidgets('stream should emit response with error when subscription fails', (
-        WidgetTester tester,
-      ) async {
-        // Create a subscription we will ignore to keep the connection open after
-        // canceling a failed subscription.
-        final firstSubscriptionCompleter = Completer<void>();
-        final firstStream = Amplify.API.subscribe(
-          ModelSubscriptions.onCreate(Blog.classType),
-          onEstablished: firstSubscriptionCompleter.complete,
-        );
-        await firstSubscriptionCompleter.future;
+      testWidgets(
+        'stream should emit response with error when subscription fails',
+        (WidgetTester tester) async {
+          // Create a subscription we will ignore to keep the connection open after
+          // canceling a failed subscription.
+          final firstSubscriptionCompleter = Completer<void>();
+          final firstStream = Amplify.API.subscribe(
+            ModelSubscriptions.onCreate(Blog.classType),
+            onEstablished: firstSubscriptionCompleter.complete,
+          );
+          await firstSubscriptionCompleter.future;
 
-        // Then create a 2nd subscription with an error
-        const document = '''subscription MyInvalidSubscription {
+          // Then create a 2nd subscription with an error
+          const document = '''subscription MyInvalidSubscription {
             onCreateInvalidBlog {
               id
               name
               createdAt
             }
           }''';
-        final invalidSubscriptionRequest = GraphQLRequest<String>(
-          document: document,
-        );
-        final streamWithError = Amplify.API.subscribe(
-          invalidSubscriptionRequest,
-          onEstablished: () => fail(
-            'onEstablished should not be called during failed subscription',
-          ),
-        );
-
-        expect(
-          streamWithError,
-          emits(
-            predicate<GraphQLResponse<String>>(
-              (GraphQLResponse<String> response) =>
-                  response.hasErrors && response.data == null,
-              'Has GraphQL Errors',
+          final invalidSubscriptionRequest = GraphQLRequest<String>(
+            document: document,
+          );
+          final streamWithError = Amplify.API.subscribe(
+            invalidSubscriptionRequest,
+            onEstablished: () => fail(
+              'onEstablished should not be called during failed subscription',
             ),
-          ),
-        );
-        // Cancel subscription that had an error.
-        await streamWithError.listen(null).cancel();
-        // Give AppSync a few seconds to send an error, which happens when
-        // canceling a failed subscription and throws if not handled correctly.
-        // Needs to be on a canceled error subscription with an open connection.
-        await Future<void>.delayed(const Duration(seconds: 3));
-        // Cancel the first subscription, which will close the WebSocket connection.
-        await firstStream.listen(null).cancel();
-      });
+          );
+
+          expect(
+            streamWithError,
+            emits(
+              predicate<GraphQLResponse<String>>(
+                (GraphQLResponse<String> response) =>
+                    response.hasErrors && response.data == null,
+                'Has GraphQL Errors',
+              ),
+            ),
+          );
+          // Cancel subscription that had an error.
+          await streamWithError.listen(null).cancel();
+          // Give AppSync a few seconds to send an error, which happens when
+          // canceling a failed subscription and throws if not handled correctly.
+          // Needs to be on a canceled error subscription with an open connection.
+          await Future<void>.delayed(const Duration(seconds: 3));
+          // Cancel the first subscription, which will close the WebSocket connection.
+          await firstStream.listen(null).cancel();
+        },
+      );
     });
   });
 }

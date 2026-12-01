@@ -32,12 +32,10 @@ class ShapeMapSerializer extends StructuredSerializer<ShapeMap> {
     final applyTraits = ShapeMap({});
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
-      final shapeId =
-          serializers.deserializeWith(
-                ShapeId.serializer,
-                iterator.current as String,
-              )
-              as ShapeId;
+      final shapeId = serializers.deserializeWith(
+        ShapeId.serializer,
+        iterator.current as String,
+      ) as ShapeId;
       iterator.moveNext();
       final value = (iterator.current as Map).cast<String, Object?>();
       final type = value['type'] as String;

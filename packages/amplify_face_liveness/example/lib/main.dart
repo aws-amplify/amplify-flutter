@@ -11,8 +11,7 @@ import 'package:amplify_flutter/amplify_flutter.dart';
 import 'package:amplify_foundation_dart/amplify_foundation_dart.dart'
     as foundation
     show AWSCredentialsProvider, TemporaryCredentials;
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'amplify_outputs.dart';
 

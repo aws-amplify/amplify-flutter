@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library custom_v2.custom.model.environment_config; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -105,47 +105,35 @@ class EnvironmentConfigRestJson1Serializer
       }
       switch (key) {
         case 'AWS_ACCESS_KEY_ID':
-          result.awsAccessKeyId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsAccessKeyId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'AWS_DEFAULT_REGION':
-          result.awsDefaultRegion =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsDefaultRegion = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'AWS_PROFILE':
-          result.awsProfile =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsProfile = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'AWS_RETRY_MODE':
-          result.awsRetryMode =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(RetryMode),
-                  )
-                  as RetryMode);
+          result.awsRetryMode = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(RetryMode),
+          ) as RetryMode);
         case 'AWS_SECRET_ACCESS_KEY':
-          result.awsSecretAccessKey =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSecretAccessKey = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'AWS_SESSION_TOKEN':
-          result.awsSessionToken =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.awsSessionToken = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

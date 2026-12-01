@@ -4,8 +4,8 @@ version: 0.1.0
 publish_to: none
 
 environment:
-  sdk: ^3.11.0
-  flutter: ">=3.41.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   amplify_api: any
@@ -17,6 +17,7 @@ dependencies:
   flutter:
     sdk: flutter
   go_router: ^6.5.7
+  material_ui: ^1.11.1
 
 dev_dependencies:
   amplify_api_dart: any

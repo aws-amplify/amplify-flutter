@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v2.rest_json_validation_protocol.model.malformed_unique_items_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -179,154 +179,126 @@ class MalformedUniqueItemsInputRestJson1Serializer
         case 'blobList':
           result.blobList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(_i3.Uint8List),
-                  ]),
-                )
-                as _i5.BuiltSet<_i3.Uint8List>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [
+                FullType(_i3.Uint8List),
+              ]),
+            ) as _i5.BuiltSet<_i3.Uint8List>),
           );
         case 'booleanList':
           result.booleanList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [FullType(bool)]),
-                )
-                as _i5.BuiltSet<bool>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(bool)]),
+            ) as _i5.BuiltSet<bool>),
           );
         case 'byteList':
           result.byteList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [FullType(int)]),
-                )
-                as _i5.BuiltSet<int>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(int)]),
+            ) as _i5.BuiltSet<int>),
           );
         case 'dateTimeList':
           result.dateTimeList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i5.BuiltSet<DateTime>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(DateTime)]),
+            ) as _i5.BuiltSet<DateTime>),
           );
         case 'enumList':
           result.enumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i5.BuiltSet<FooEnum>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(FooEnum)]),
+            ) as _i5.BuiltSet<FooEnum>),
           );
         case 'httpDateList':
           result.httpDateList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i5.BuiltSet<DateTime>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(DateTime)]),
+            ) as _i5.BuiltSet<DateTime>),
           );
         case 'intEnumList':
           result.intEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i5.BuiltSet<IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i5.BuiltSet<IntegerEnum>),
           );
         case 'integerList':
           result.integerList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [FullType(int)]),
-                )
-                as _i5.BuiltSet<int>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(int)]),
+            ) as _i5.BuiltSet<int>),
           );
         case 'listList':
           result.listList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(_i5.BuiltList, [FullType(String)]),
-                  ]),
-                )
-                as _i5.BuiltSet<_i5.BuiltList<String>>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [
+                FullType(_i5.BuiltList, [FullType(String)]),
+              ]),
+            ) as _i5.BuiltSet<_i5.BuiltList<String>>),
           );
         case 'longList':
           result.longList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(_i4.Int64),
-                  ]),
-                )
-                as _i5.BuiltSet<_i4.Int64>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [
+                FullType(_i4.Int64),
+              ]),
+            ) as _i5.BuiltSet<_i4.Int64>),
           );
         case 'shortList':
           result.shortList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [FullType(int)]),
-                )
-                as _i5.BuiltSet<int>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(int)]),
+            ) as _i5.BuiltSet<int>),
           );
         case 'stringList':
           result.stringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(String),
-                  ]),
-                )
-                as _i5.BuiltSet<String>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(String)]),
+            ) as _i5.BuiltSet<String>),
           );
         case 'structureList':
           result.structureList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(GreetingStruct),
-                  ]),
-                )
-                as _i5.BuiltSet<GreetingStruct>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [
+                FullType(GreetingStruct),
+              ]),
+            ) as _i5.BuiltSet<GreetingStruct>),
           );
         case 'structureListWithNoKey':
           result.structureListWithNoKey.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(MissingKeyStructure),
-                  ]),
-                )
-                as _i5.BuiltSet<MissingKeyStructure>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [
+                FullType(MissingKeyStructure),
+              ]),
+            ) as _i5.BuiltSet<MissingKeyStructure>),
           );
         case 'timestampList':
           result.timestampList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i5.BuiltSet<DateTime>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(DateTime)]),
+            ) as _i5.BuiltSet<DateTime>),
           );
         case 'unionList':
           result.unionList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(FooUnion),
-                  ]),
-                )
-                as _i5.BuiltSet<FooUnion>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(FooUnion)]),
+            ) as _i5.BuiltSet<FooUnion>),
           );
       }
     }

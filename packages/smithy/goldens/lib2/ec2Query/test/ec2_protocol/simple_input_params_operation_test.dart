@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library ec2_query_v2.ec2_protocol.test.simple_input_params_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -311,8 +311,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'Ec2XmlNameIsUppercased',
-        documentation:
-            'xmlName is used with the ec2 protocol, but the first character is uppercased',
+        documentation: 'xmlName is used with the ec2 protocol, but the first character is uppercased',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
         body: 'Action=SimpleInputParams&Version=2020-01-08&C=Hi',
@@ -347,8 +346,7 @@ void main() {
         documentation: 'Supports handling NaN float values.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
-        body:
-            'Action=SimpleInputParams&Version=2020-01-08&FloatValue=NaN&Boo=NaN',
+        body: 'Action=SimpleInputParams&Version=2020-01-08&FloatValue=NaN&Boo=NaN',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {'FloatValue': 'NaN', 'Boo': 'NaN'},
         vendorParamsShape: null,
@@ -380,8 +378,7 @@ void main() {
         documentation: 'Supports handling Infinity float values.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
-        body:
-            'Action=SimpleInputParams&Version=2020-01-08&FloatValue=Infinity&Boo=Infinity',
+        body: 'Action=SimpleInputParams&Version=2020-01-08&FloatValue=Infinity&Boo=Infinity',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {'FloatValue': 'Infinity', 'Boo': 'Infinity'},
         vendorParamsShape: null,
@@ -413,8 +410,7 @@ void main() {
         documentation: 'Supports handling -Infinity float values.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
-        body:
-            'Action=SimpleInputParams&Version=2020-01-08&FloatValue=-Infinity&Boo=-Infinity',
+        body: 'Action=SimpleInputParams&Version=2020-01-08&FloatValue=-Infinity&Boo=-Infinity',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {'FloatValue': '-Infinity', 'Boo': '-Infinity'},
         vendorParamsShape: null,
@@ -467,82 +463,60 @@ class SimpleInputParamsInputEc2QuerySerializer
       }
       switch (key) {
         case 'Foo':
-          result.foo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.foo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Bar':
-          result.bar =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.bar = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Baz':
-          result.baz =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.baz = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'Bam':
-          result.bam =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.bam = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'FloatValue':
-          result.floatValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.floatValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'Boo':
-          result.boo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.boo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'Qux':
-          result.qux =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i4.Uint8List),
-                  )
-                  as _i4.Uint8List);
+          result.qux = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i4.Uint8List),
+          ) as _i4.Uint8List);
         case 'FooEnum':
-          result.fooEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'HasQueryName':
-          result.hasQueryName =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.hasQueryName = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'HasQueryAndXmlName':
-          result.hasQueryAndXmlName =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.hasQueryAndXmlName = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'UsesXmlName':
-          result.usesXmlName =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.usesXmlName = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

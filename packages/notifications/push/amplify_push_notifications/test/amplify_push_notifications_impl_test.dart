@@ -97,9 +97,8 @@ void main() {
     });
 
     test('should configure correctly', () async {
-      when(
-        mockPushNotificationsHostApi.getLaunchNotification(),
-      ).thenAnswer((_) async => standardAndroidPushMessage.cast());
+      when(mockPushNotificationsHostApi.getLaunchNotification())
+          .thenAnswer((_) async => standardAndroidPushMessage.cast());
 
       await onMobilePlatform(
         () => plugin.configure(
@@ -117,36 +116,31 @@ void main() {
       ).called(1);
     });
 
-    test(
-      'should fire both internal one time token and external token received listener',
-      () async {
-        when(
-          mockPushNotificationsHostApi.getLaunchNotification(),
-        ).thenAnswer((_) async => standardAndroidPushMessage.cast());
+    test('should fire both internal one time token and external token received listener', () async {
+      when(mockPushNotificationsHostApi.getLaunchNotification())
+          .thenAnswer((_) async => standardAndroidPushMessage.cast());
 
-        await onMobilePlatform(
-          () => plugin.configure(
-            authProviderRepo: authProviderRepo,
-            config: config,
-          ),
-        );
+      await onMobilePlatform(
+        () => plugin.configure(
+          authProviderRepo: authProviderRepo,
+          config: config,
+        ),
+      );
 
-        verify(mockPushNotificationsHostApi.requestInitialToken()).called(1);
-        verify(mockServiceProviderClient.registerDevice('123')).called(1);
+      verify(mockPushNotificationsHostApi.requestInitialToken()).called(1);
+      verify(mockServiceProviderClient.registerDevice('123')).called(1);
 
-        void tokenHandler(String token) {
-          expect(token, '123');
-        }
+      void tokenHandler(String token) {
+        expect(token, '123');
+      }
 
-        plugin.onTokenReceived.listen(tokenHandler);
-      },
-    );
+      plugin.onTokenReceived.listen(tokenHandler);
+    });
 
     test('should register background processor on Android', () async {
       await overrideOperatingSystem(OperatingSystem('android', ''), () async {
-        when(
-          mockPushNotificationsHostApi.getLaunchNotification(),
-        ).thenAnswer((_) async => standardAndroidPushMessage.cast());
+        when(mockPushNotificationsHostApi.getLaunchNotification())
+            .thenAnswer((_) async => standardAndroidPushMessage.cast());
         plugin = TestAmplifyPushNotifications(
           serviceProviderClient: mockServiceProviderClient,
           backgroundProcessor: testBackgroundProcessor,
@@ -157,16 +151,14 @@ void main() {
           config: config,
         );
 
-        verify(
-          mockPushNotificationsHostApi.registerCallbackFunction(any),
-        ).called(1);
+        verify(mockPushNotificationsHostApi.registerCallbackFunction(any))
+            .called(1);
       });
     });
 
     test('should invoke registered event listeners', () async {
-      when(
-        mockPushNotificationsHostApi.getLaunchNotification(),
-      ).thenAnswer((_) async => null);
+      when(mockPushNotificationsHostApi.getLaunchNotification())
+          .thenAnswer((_) async => null);
 
       plugin = TestAmplifyPushNotifications(
         serviceProviderClient: mockServiceProviderClient,
@@ -310,13 +302,11 @@ void main() {
     test(
       'configure should log an error if timed out awaiting for device token',
       () async {
-        when(
-          mockPushNotificationsHostApi.getLaunchNotification(),
-        ).thenAnswer((_) async => standardAndroidPushMessage.cast());
+        when(mockPushNotificationsHostApi.getLaunchNotification())
+            .thenAnswer((_) async => standardAndroidPushMessage.cast());
         final loggerPlugin = InMemoryLogger();
-        AmplifyLogger.category(
-          Category.pushNotifications,
-        ).registerPlugin(loggerPlugin);
+        AmplifyLogger.category(Category.pushNotifications)
+            .registerPlugin(loggerPlugin);
         await onMobilePlatform(
           () => plugin.configure(
             authProviderRepo: authProviderRepo,
@@ -336,9 +326,8 @@ void main() {
         backgroundProcessor: () async => {},
         dependencyManager: dependencyManager,
       );
-      when(
-        mockPushNotificationsHostApi.getLaunchNotification(),
-      ).thenAnswer((_) async => standardAndroidPushMessage.cast());
+      when(mockPushNotificationsHostApi.getLaunchNotification())
+          .thenAnswer((_) async => standardAndroidPushMessage.cast());
 
       Future.delayed(const Duration(microseconds: 1), () async {
         await testWidgetsFlutterBinding.defaultBinaryMessenger
@@ -377,9 +366,8 @@ void main() {
         dependencyManager: dependencyManager,
       );
 
-      when(
-        mockPushNotificationsHostApi.getLaunchNotification(),
-      ).thenAnswer((_) async => standardAndroidPushMessage.cast());
+      when(mockPushNotificationsHostApi.getLaunchNotification())
+          .thenAnswer((_) async => standardAndroidPushMessage.cast());
       Future.delayed(const Duration(microseconds: 1), () async {
         await testWidgetsFlutterBinding.defaultBinaryMessenger
             .handlePlatformMessage(
@@ -408,9 +396,8 @@ void main() {
     });
 
     test('requestPermissions returns a permission status', () async {
-      when(
-        mockPushNotificationsHostApi.requestPermissions(any),
-      ).thenAnswer((_) async => true);
+      when(mockPushNotificationsHostApi.requestPermissions(any))
+          .thenAnswer((_) async => true);
       final res = await plugin.requestPermissions();
       expect(res, isTrue);
     });
@@ -418,9 +405,8 @@ void main() {
 
   group('Badge count APIs', () {
     setUp(() async {
-      when(
-        mockPushNotificationsHostApi.getLaunchNotification(),
-      ).thenAnswer((_) async => standardAndroidPushMessage.cast());
+      when(mockPushNotificationsHostApi.getLaunchNotification())
+          .thenAnswer((_) async => standardAndroidPushMessage.cast());
       Future.delayed(const Duration(microseconds: 1), () async {
         await testWidgetsFlutterBinding.defaultBinaryMessenger
             .handlePlatformMessage(
@@ -443,9 +429,8 @@ void main() {
           authProviderRepo: authProviderRepo,
           config: config,
         );
-        when(
-          mockPushNotificationsHostApi.getBadgeCount(),
-        ).thenAnswer((_) => Future(() => 42));
+        when(mockPushNotificationsHostApi.getBadgeCount())
+            .thenAnswer((_) => Future(() => 42));
         final res = await plugin.getBadgeCount();
         expect(res, 42);
       });
@@ -476,9 +461,8 @@ void main() {
         dependencyManager: dependencyManager,
       );
 
-      when(
-        mockPushNotificationsHostApi.getLaunchNotification(),
-      ).thenAnswer((_) async => standardAndroidPushMessage.cast());
+      when(mockPushNotificationsHostApi.getLaunchNotification())
+          .thenAnswer((_) async => standardAndroidPushMessage.cast());
 
       Future.delayed(const Duration(microseconds: 1), () async {
         await testWidgetsFlutterBinding.defaultBinaryMessenger
@@ -519,47 +503,41 @@ void main() {
         dependencyManager: dependencyManager,
       );
     });
-    test(
-      'onNotificationReceivedInBackground throws an Exception when the given callback function is not top-level or static',
-      () async {
-        overrideOperatingSystem(OperatingSystem('android', ''), () {
-          plugin = TestAmplifyPushNotifications(
-            serviceProviderClient: mockServiceProviderClient,
-            backgroundProcessor: () async => {},
-          );
-          expect(
-            () async => plugin.onNotificationReceivedInBackground(
-              (testGlobalCallbackFunction) {},
-            ),
-            throwsA(
-              isA<PushNotificationException>().having(
-                (e) => e.message,
-                'not a gloabal funciton',
-                contains('not a global or static function'),
-              ),
-            ),
-          );
-        });
-      },
-    );
-  });
-
-  test(
-    'onNotificationReceivedInBackground should register a top-level or static callback function',
-    () async {
-      await overrideOperatingSystem(OperatingSystem('android', ''), () async {
-        SharedPreferences.setMockInitialValues({});
-        final pref = await SharedPreferences.getInstance();
+    test('onNotificationReceivedInBackground throws an Exception when the given callback function is not top-level or static', () async {
+      overrideOperatingSystem(OperatingSystem('android', ''), () {
         plugin = TestAmplifyPushNotifications(
           serviceProviderClient: mockServiceProviderClient,
           backgroundProcessor: () async => {},
-        )..onNotificationReceivedInBackground(testGlobalCallbackFunction);
-        await Future.delayed(const Duration(microseconds: 1), () {});
-
-        expect(pref.containsKey(externalHandleKey), isTrue);
+        );
+        expect(
+          () async => plugin.onNotificationReceivedInBackground(
+            (testGlobalCallbackFunction) {},
+          ),
+          throwsA(
+            isA<PushNotificationException>().having(
+              (e) => e.message,
+              'not a gloabal funciton',
+              contains('not a global or static function'),
+            ),
+          ),
+        );
       });
-    },
-  );
+    });
+  });
+
+  test('onNotificationReceivedInBackground should register a top-level or static callback function', () async {
+    await overrideOperatingSystem(OperatingSystem('android', ''), () async {
+      SharedPreferences.setMockInitialValues({});
+      final pref = await SharedPreferences.getInstance();
+      plugin = TestAmplifyPushNotifications(
+        serviceProviderClient: mockServiceProviderClient,
+        backgroundProcessor: () async => {},
+      )..onNotificationReceivedInBackground(testGlobalCallbackFunction);
+      await Future.delayed(const Duration(microseconds: 1), () {});
+
+      expect(pref.containsKey(externalHandleKey), isTrue);
+    });
+  });
 
   test(
     'onNotificationReceivedInBackground should accept the callback on iOS',
@@ -590,9 +568,8 @@ void main() {
             (_) {},
           );
     });
-    when(
-      mockPushNotificationsHostApi.getLaunchNotification(),
-    ).thenAnswer((_) async => standardAndroidPushMessage.cast());
+    when(mockPushNotificationsHostApi.getLaunchNotification())
+        .thenAnswer((_) async => standardAndroidPushMessage.cast());
 
     await onMobilePlatform(
       () =>
@@ -602,9 +579,8 @@ void main() {
     expect(
       plugin.launchNotification?.title,
       equals(
-        PushNotificationMessage.fromJson(
-          standardAndroidPushMessage.cast(),
-        ).title,
+        PushNotificationMessage.fromJson(standardAndroidPushMessage.cast())
+            .title,
       ),
     );
     expect(plugin.launchNotification, isNull);

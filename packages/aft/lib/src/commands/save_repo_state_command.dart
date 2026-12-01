@@ -50,8 +50,7 @@ const String _repoStateJson = r\'\'\'
 $configJson
 \'\'\';
 ''';
-    File(
-      p.join(aftConfig.rootDirectory.toFilePath(), outputPath),
-    ).writeAsStringSync(configDart);
+    File(p.join(aftConfig.rootDirectory.toFilePath(), outputPath))
+        .writeAsStringSync(configDart);
   }
 }

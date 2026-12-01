@@ -53,12 +53,10 @@ class _$LinuxSecureStorageOptionsSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'accessGroup':
-          result.accessGroup =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.accessGroup = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
       }
     }

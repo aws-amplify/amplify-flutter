@@ -23,8 +23,9 @@ import 'package:meta/meta.dart';
 import 'package:oauth2/oauth2.dart' as oauth2;
 
 /// A factory constructor for a [HostedUiPlatform] instance.
-typedef HostedUiPlatformFactory =
-    HostedUiPlatform Function(DependencyManager dependencyManager);
+typedef HostedUiPlatformFactory = HostedUiPlatform Function(
+  DependencyManager dependencyManager,
+);
 
 /// {@template amplify_auth_cognito.hosted_ui_platform}
 /// Platform-specific behavior for the Hosted UI flow.
@@ -146,9 +147,8 @@ abstract class HostedUiPlatform implements Closeable {
   @visibleForTesting
   @nonVirtual
   Uri getSignOutUri({Uri? redirectUri}) {
-    final signOutUri = HostedUiConfig(
-      authOutputs.oauth!,
-    ).signOutUri(authOutputs.userPoolClientId!);
+    final signOutUri = HostedUiConfig(authOutputs.oauth!)
+        .signOutUri(authOutputs.userPoolClientId!);
 
     return signOutUri.replace(
       queryParameters: <String, String>{

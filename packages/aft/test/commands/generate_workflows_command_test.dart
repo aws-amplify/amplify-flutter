@@ -128,9 +128,8 @@ aft:
       final result = await generateWorkflows();
       expect(result.exitCode, 0, reason: result.stderr as String);
       expect(
-        File(
-          p.join(d.sandbox, '.github/workflows/custom_pkg.yaml'),
-        ).existsSync(),
+        File(p.join(d.sandbox, '.github/workflows/custom_pkg.yaml'))
+            .existsSync(),
         isTrue,
       );
     });
@@ -149,9 +148,8 @@ aft:
 ''').create();
 
       await generateWorkflows();
-      final dependabot = File(
-        p.join(d.sandbox, '.github/dependabot.yaml'),
-      ).readAsStringSync();
+      final dependabot = File(p.join(d.sandbox, '.github/dependabot.yaml'))
+          .readAsStringSync();
       expect(
         dependabot,
         contains('      - dependency-name: "json_serializable"\n'),
@@ -183,9 +181,8 @@ aft:
       );
       expect(result.stderr, isNot(contains('handwritten.yaml')));
       expect(
-        File(
-          p.join(d.sandbox, '.github/workflows/handwritten.yaml'),
-        ).existsSync(),
+        File(p.join(d.sandbox, '.github/workflows/handwritten.yaml'))
+            .existsSync(),
         isTrue,
       );
     });

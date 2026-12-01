@@ -1049,8 +1049,7 @@ final class SignInStateMachine
     if (isSignedIn) {
       throw const InvalidStateException(
         'A user is already signed in.',
-        recoverySuggestion:
-            'Sign out the current user by calling `Amplify.Auth.signOut` and try the sign in again.',
+        recoverySuggestion: 'Sign out the current user by calling `Amplify.Auth.signOut` and try the sign in again.',
       );
     }
   }
@@ -1241,8 +1240,7 @@ final class SignInStateMachine
           !allowedMfaTypes.contains(MfaType.email)) {
         throw const InvalidUserPoolConfigurationException(
           'Cannot enable SMS MFA and TOTP or EMAIL MFA is not allowed',
-          recoverySuggestion:
-              'Contact an administrator to enable SMS MFA or allow TOTP or EMAIL MFA',
+          recoverySuggestion: 'Contact an administrator to enable SMS MFA or allow TOTP or EMAIL MFA',
         );
       }
       final allowedMfaSetupTypes = [...?_allowedMfaTypes]..remove(MfaType.sms);

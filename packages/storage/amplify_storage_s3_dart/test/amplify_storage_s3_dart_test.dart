@@ -45,9 +45,8 @@ void main() {
       dependencyManager = AmplifyDependencyManager();
       storageS3Service = MockStorageS3Service();
 
-      when(
-        () => storageS3Service.abortIncompleteMultipartUploads(),
-      ).thenAnswer((_) async {});
+      when(() => storageS3Service.abortIncompleteMultipartUploads())
+          .thenAnswer((_) async {});
     });
 
     tearDown(() {
@@ -74,9 +73,8 @@ void main() {
 
       dependencyManager.addInstance<StorageS3Service>(storageS3Service);
 
-      when(
-        () => storageS3Service.abortIncompleteMultipartUploads(),
-      ).thenAnswer((_) async {});
+      when(() => storageS3Service.abortIncompleteMultipartUploads())
+          .thenAnswer((_) async {});
     });
 
     tearDown(() {
@@ -133,9 +131,8 @@ void main() {
           pageSize: 2,
         );
 
-        when(
-          () => storageS3Service.list(path: testPath, options: testOptions),
-        ).thenAnswer((_) async => testResult);
+        when(() => storageS3Service.list(path: testPath, options: testOptions))
+            .thenAnswer((_) async => testResult);
 
         final listOperation = storageS3Plugin.list(
           path: testPath,
@@ -172,40 +169,35 @@ void main() {
         registerFallbackValue(const StorageGetPropertiesOptions());
       });
 
-      test(
-        'should forward default options to StorageS3Service.getProperties() API',
-        () async {
-          const defaultOptions = StorageGetPropertiesOptions(
-            pluginOptions: S3GetPropertiesPluginOptions(),
-          );
+      test('should forward default options to StorageS3Service.getProperties() API', () async {
+        const defaultOptions = StorageGetPropertiesOptions(
+          pluginOptions: S3GetPropertiesPluginOptions(),
+        );
 
-          when(
-            () => storageS3Service.getProperties(
-              path: testPath,
-              options: defaultOptions,
-            ),
-          ).thenAnswer((_) async => testResult);
-
-          final getPropertiesOperation = storageS3Plugin.getProperties(
+        when(
+          () => storageS3Service.getProperties(
             path: testPath,
-          );
+            options: defaultOptions,
+          ),
+        ).thenAnswer((_) async => testResult);
 
-          final capturedOptions = verify(
-            () => storageS3Service.getProperties(
-              path: testPath,
-              options: captureAny<StorageGetPropertiesOptions>(
-                named: 'options',
-              ),
-            ),
-          ).captured.last;
+        final getPropertiesOperation = storageS3Plugin.getProperties(
+          path: testPath,
+        );
 
-          expect(capturedOptions, defaultOptions);
+        final capturedOptions = verify(
+          () => storageS3Service.getProperties(
+            path: testPath,
+            options: captureAny<StorageGetPropertiesOptions>(named: 'options'),
+          ),
+        ).captured.last;
 
-          final result = await getPropertiesOperation.result;
+        expect(capturedOptions, defaultOptions);
 
-          expect(result, testResult);
-        },
-      );
+        final result = await getPropertiesOperation.result;
+
+        expect(result, testResult);
+      });
 
       test(
         'should forward options to StorageS3Service.getProperties() API',
@@ -319,46 +311,43 @@ void main() {
         expect(result, testResult);
       });
 
-      test(
-        'should forward options with method PUT to StorageS3Service.getUrl() API',
-        () async {
-          const testOptions = StorageGetUrlOptions(
-            pluginOptions: S3GetUrlPluginOptions(
-              expiresIn: Duration(minutes: 5),
-              method: StorageAccessMethod.put,
-            ),
-          );
+      test('should forward options with method PUT to StorageS3Service.getUrl() API', () async {
+        const testOptions = StorageGetUrlOptions(
+          pluginOptions: S3GetUrlPluginOptions(
+            expiresIn: Duration(minutes: 5),
+            method: StorageAccessMethod.put,
+          ),
+        );
 
-          when(
-            () => storageS3Service.getUrl(
-              path: testPath,
-              options: any(named: 'options'),
-            ),
-          ).thenAnswer((_) async => testResult);
-
-          final getUrlOperation = storageS3Plugin.getUrl(
+        when(
+          () => storageS3Service.getUrl(
             path: testPath,
-            options: testOptions,
-          );
+            options: any(named: 'options'),
+          ),
+        ).thenAnswer((_) async => testResult);
 
-          final capturedOptions = verify(
-            () => storageS3Service.getUrl(
-              path: testPath,
-              options: captureAny<StorageGetUrlOptions>(named: 'options'),
-            ),
-          ).captured.last;
+        final getUrlOperation = storageS3Plugin.getUrl(
+          path: testPath,
+          options: testOptions,
+        );
 
-          expect(capturedOptions, isA<StorageGetUrlOptions>());
-          final options = capturedOptions as StorageGetUrlOptions;
-          expect(options.pluginOptions, isA<S3GetUrlPluginOptions>());
-          final pluginOptions = options.pluginOptions! as S3GetUrlPluginOptions;
-          expect(pluginOptions.method, StorageAccessMethod.put);
-          expect(pluginOptions.expiresIn, const Duration(minutes: 5));
+        final capturedOptions = verify(
+          () => storageS3Service.getUrl(
+            path: testPath,
+            options: captureAny<StorageGetUrlOptions>(named: 'options'),
+          ),
+        ).captured.last;
 
-          final result = await getUrlOperation.result;
-          expect(result, testResult);
-        },
-      );
+        expect(capturedOptions, isA<StorageGetUrlOptions>());
+        final options = capturedOptions as StorageGetUrlOptions;
+        expect(options.pluginOptions, isA<S3GetUrlPluginOptions>());
+        final pluginOptions = options.pluginOptions! as S3GetUrlPluginOptions;
+        expect(pluginOptions.method, StorageAccessMethod.put);
+        expect(pluginOptions.expiresIn, const Duration(minutes: 5));
+
+        final result = await getUrlOperation.result;
+        expect(result, testResult);
+      });
 
       test(
         'should default method to GET when not specified in plugin options',
@@ -431,9 +420,8 @@ void main() {
             ),
           ).thenAnswer((_) => testS3DownloadTask);
 
-          when(
-            () => testS3DownloadTask.result,
-          ).thenAnswer((_) async => testItem);
+          when(() => testS3DownloadTask.result)
+              .thenAnswer((_) async => testItem);
 
           downloadDataOperation = storageS3Plugin.downloadData(
             path: const StoragePath.fromString('public/$testKey'),
@@ -479,9 +467,8 @@ void main() {
             ),
           ).thenAnswer((_) => testS3DownloadTask);
 
-          when(
-            () => testS3DownloadTask.result,
-          ).thenAnswer((_) async => testItem);
+          when(() => testS3DownloadTask.result)
+              .thenAnswer((_) async => testItem);
 
           downloadDataOperation = storageS3Plugin.downloadData(
             path: StoragePath.fromIdentityId(
@@ -502,22 +489,19 @@ void main() {
         },
       );
 
-      test(
-        'S3DownloadDataOperation pause resume and cancel APIs should interact with S3DownloadTask',
-        () async {
-          when(testS3DownloadTask.pause).thenAnswer((_) async {});
-          when(testS3DownloadTask.resume).thenAnswer((_) async {});
-          when(testS3DownloadTask.cancel).thenAnswer((_) async {});
+      test('S3DownloadDataOperation pause resume and cancel APIs should interact with S3DownloadTask', () async {
+        when(testS3DownloadTask.pause).thenAnswer((_) async {});
+        when(testS3DownloadTask.resume).thenAnswer((_) async {});
+        when(testS3DownloadTask.cancel).thenAnswer((_) async {});
 
-          await downloadDataOperation.pause();
-          await downloadDataOperation.resume();
-          await downloadDataOperation.cancel();
+        await downloadDataOperation.pause();
+        await downloadDataOperation.resume();
+        await downloadDataOperation.cancel();
 
-          verify(testS3DownloadTask.pause).called(1);
-          verify(testS3DownloadTask.resume).called(1);
-          verify(testS3DownloadTask.cancel).called(1);
-        },
-      );
+        verify(testS3DownloadTask.pause).called(1);
+        verify(testS3DownloadTask.resume).called(1);
+        verify(testS3DownloadTask.cancel).called(1);
+      });
     });
 
     group('uploadData() API', () {
@@ -829,22 +813,19 @@ void main() {
         },
       );
 
-      test(
-        'S3DownloadUploadOperation pause resume and cancel APIs should interact with S3DownloadTask',
-        () async {
-          when(testS3UploadTask.pause).thenAnswer((_) async {});
-          when(testS3UploadTask.resume).thenAnswer((_) async {});
-          when(testS3UploadTask.cancel).thenAnswer((_) async {});
+      test('S3DownloadUploadOperation pause resume and cancel APIs should interact with S3DownloadTask', () async {
+        when(testS3UploadTask.pause).thenAnswer((_) async {});
+        when(testS3UploadTask.resume).thenAnswer((_) async {});
+        when(testS3UploadTask.cancel).thenAnswer((_) async {});
 
-          await uploadFileOperation.pause();
-          await uploadFileOperation.resume();
-          await uploadFileOperation.cancel();
+        await uploadFileOperation.pause();
+        await uploadFileOperation.resume();
+        await uploadFileOperation.cancel();
 
-          verify(testS3UploadTask.pause).called(1);
-          verify(testS3UploadTask.resume).called(1);
-          verify(testS3UploadTask.cancel).called(1);
-        },
-      );
+        verify(testS3UploadTask.pause).called(1);
+        verify(testS3UploadTask.resume).called(1);
+        verify(testS3UploadTask.cancel).called(1);
+      });
     });
 
     group('copy() API', () {

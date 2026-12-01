@@ -5,8 +5,8 @@ import 'package:amplify_authenticator/amplify_authenticator.dart';
 // ignore: implementation_imports
 import 'package:amplify_authenticator/src/keys.dart';
 import 'package:amplify_authenticator_test/src/pages/authenticator_page.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Sign In Page Object
 class SignInPage extends AuthenticatorPage {

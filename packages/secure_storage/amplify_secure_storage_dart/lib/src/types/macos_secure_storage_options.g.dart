@@ -78,20 +78,16 @@ class _$MacOSSecureStorageOptionsSerializer
                   as bool;
           break;
         case 'accessGroup':
-          result.accessGroup =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.accessGroup = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'accessible':
-          result.accessible =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(KeychainAttributeAccessible),
-                  )
-                  as KeychainAttributeAccessible?;
+          result.accessible = serializers.deserialize(
+            value,
+            specifiedType: const FullType(KeychainAttributeAccessible),
+          ) as KeychainAttributeAccessible?;
           break;
       }
     }

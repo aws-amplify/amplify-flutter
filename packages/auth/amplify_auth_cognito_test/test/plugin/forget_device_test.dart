@@ -62,23 +62,17 @@ void main() {
       },
     );
 
-    test(
-      'should remove the local device when the device ID matches the local device ID',
-      () async {
-        expect(await repo.get(username), isNotNull);
-        await plugin.forgetDevice(const CognitoDevice(id: deviceKey));
-        expect(await repo.get(username), isNull);
-      },
-    );
+    test('should remove the local device when the device ID matches the local device ID', () async {
+      expect(await repo.get(username), isNotNull);
+      await plugin.forgetDevice(const CognitoDevice(id: deviceKey));
+      expect(await repo.get(username), isNull);
+    });
 
-    test(
-      'should not remove the local device when the device ID does not match the local device ID',
-      () async {
-        expect(await repo.get(username), isNotNull);
-        await plugin.forgetDevice(const CognitoDevice(id: 'other-device-id'));
-        expect(await repo.get(username), isNotNull);
-      },
-    );
+    test('should not remove the local device when the device ID does not match the local device ID', () async {
+      expect(await repo.get(username), isNotNull);
+      await plugin.forgetDevice(const CognitoDevice(id: 'other-device-id'));
+      expect(await repo.get(username), isNotNull);
+    });
 
     tearDown(() async {
       await plugin.close();

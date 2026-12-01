@@ -69,9 +69,8 @@ void main() {
           uris[0].port,
         );
         addTearDown(() => server.close(force: true));
-        await platform(
-          dependencyManager,
-        ).signIn(options: const CognitoSignInWithWebUIPluginOptions());
+        await platform(dependencyManager)
+            .signIn(options: const CognitoSignInWithWebUIPluginOptions());
       });
 
       test('multiple calls do not fail', () async {
@@ -85,15 +84,13 @@ void main() {
         );
 
         await expectLater(
-          platform(
-            dependencyManager,
-          ).signIn(options: const CognitoSignInWithWebUIPluginOptions()),
+          platform(dependencyManager)
+              .signIn(options: const CognitoSignInWithWebUIPluginOptions()),
           completes,
         );
         await expectLater(
-          platform(
-            dependencyManager,
-          ).signIn(options: const CognitoSignInWithWebUIPluginOptions()),
+          platform(dependencyManager)
+              .signIn(options: const CognitoSignInWithWebUIPluginOptions()),
           completes,
         );
       });
@@ -116,9 +113,8 @@ void main() {
           );
           addTearDown(() => server.close(force: true));
         }
-        await platform(
-          dependencyManager,
-        ).signIn(options: const CognitoSignInWithWebUIPluginOptions());
+        await platform(dependencyManager)
+            .signIn(options: const CognitoSignInWithWebUIPluginOptions());
       });
     });
 

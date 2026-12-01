@@ -84,9 +84,8 @@ final class ASFDeviceInfoMacOS extends ASFDeviceInfoPlatform {
 
   @override
   Future<String?> get deviceLanguage async {
-    final nsDeviceLanguage = NSLocale.getPreferredLanguages(
-      _native,
-    )?.objectAtIndex_(0);
+    final nsDeviceLanguage = NSLocale.getPreferredLanguages(_native)
+        ?.objectAtIndex_(0);
     return nsDeviceLanguage == null || !NSString.isInstance(nsDeviceLanguage)
         ? null
         : NSString.castFrom(nsDeviceLanguage).toString();

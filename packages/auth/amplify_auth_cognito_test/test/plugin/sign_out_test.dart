@@ -54,17 +54,15 @@ void main() {
       stateMachine = CognitoAuthStateMachine()
         ..addBuilder<HostedUiPlatform>(
           createHostedUiFactory(
-            signIn:
-                (
-                  HostedUiPlatform platform,
-                  CognitoSignInWithWebUIPluginOptions options,
-                  AuthProvider? provider,
-                ) async {},
-            signOut:
-                (
-                  HostedUiPlatform platform,
-                  CognitoSignInWithWebUIPluginOptions options,
-                ) async {},
+            signIn: (
+              HostedUiPlatform platform,
+              CognitoSignInWithWebUIPluginOptions options,
+              AuthProvider? provider,
+            ) async {},
+            signOut: (
+              HostedUiPlatform platform,
+              CognitoSignInWithWebUIPluginOptions options,
+            ) async {},
           ),
         );
 
@@ -452,17 +450,15 @@ void main() {
           );
           stateMachine.addBuilder<HostedUiPlatform>(
             createHostedUiFactory(
-              signIn:
-                  (
-                    HostedUiPlatform platform,
-                    CognitoSignInWithWebUIPluginOptions options,
-                    AuthProvider? provider,
-                  ) async {},
-              signOut:
-                  (
-                    HostedUiPlatform platform,
-                    CognitoSignInWithWebUIPluginOptions options,
-                  ) async => throw _HostedUiException(),
+              signIn: (
+                HostedUiPlatform platform,
+                CognitoSignInWithWebUIPluginOptions options,
+                AuthProvider? provider,
+              ) async {},
+              signOut: (
+                HostedUiPlatform platform,
+                CognitoSignInWithWebUIPluginOptions options,
+              ) async => throw _HostedUiException(),
             ),
           );
           await plugin.configure(
@@ -505,17 +501,15 @@ void main() {
           );
           stateMachine.addBuilder<HostedUiPlatform>(
             createHostedUiFactory(
-              signIn:
-                  (
-                    HostedUiPlatform platform,
-                    CognitoSignInWithWebUIPluginOptions options,
-                    AuthProvider? provider,
-                  ) async {},
-              signOut:
-                  (
-                    HostedUiPlatform platform,
-                    CognitoSignInWithWebUIPluginOptions options,
-                  ) async => throw const UserCancelledException(''),
+              signIn: (
+                HostedUiPlatform platform,
+                CognitoSignInWithWebUIPluginOptions options,
+                AuthProvider? provider,
+              ) async {},
+              signOut: (
+                HostedUiPlatform platform,
+                CognitoSignInWithWebUIPluginOptions options,
+              ) async => throw const UserCancelledException(''),
             ),
           );
           await plugin.configure(

@@ -226,30 +226,25 @@ void main() async {
         expect(response.payloadJson, payloadJson);
       });
 
-      test(
-        'Should handle unauthorized AmplifyException - SignedOutException',
-        () async {
-          String exceptionMessage = 'API Exception';
-          String payloadJson =
-              '{"errors":[{"message":"Unauthorized - API Exception - SignedOutException"}]}';
+      test('Should handle unauthorized AmplifyException - SignedOutException', () async {
+        String exceptionMessage = 'API Exception';
+        String payloadJson =
+            '{"errors":[{"message":"Unauthorized - API Exception - SignedOutException"}]}';
 
-          mockAPIPlugin.queryMethod = <T>(GraphQLRequest mockRequest) {
-            throw NetworkException(
-              exceptionMessage,
-              underlyingException: 'SignedOutException',
-            );
-          };
-
-          NativeAmplifyApi nativeAmplifyApi = NativeAmplifyApi({});
-
-          NativeGraphQLRequest request = NativeGraphQLRequest(document: '');
-
-          NativeGraphQLResponse response = await nativeAmplifyApi.query(
-            request,
+        mockAPIPlugin.queryMethod = <T>(GraphQLRequest mockRequest) {
+          throw NetworkException(
+            exceptionMessage,
+            underlyingException: 'SignedOutException',
           );
-          expect(response.payloadJson, payloadJson);
-        },
-      );
+        };
+
+        NativeAmplifyApi nativeAmplifyApi = NativeAmplifyApi({});
+
+        NativeGraphQLRequest request = NativeGraphQLRequest(document: '');
+
+        NativeGraphQLResponse response = await nativeAmplifyApi.query(request);
+        expect(response.payloadJson, payloadJson);
+      });
 
       test('Should handle unauthorized AmplifyException - Unauthrorized', () async {
         String exceptionMessage =
@@ -410,30 +405,25 @@ void main() async {
         expect(response.payloadJson, payloadJson);
       });
 
-      test(
-        'Should handle unauthorized AmplifyException - SignedOutException',
-        () async {
-          String exceptionMessage = 'API Exception';
-          String payloadJson =
-              '{"errors":[{"message":"Unauthorized - API Exception - SignedOutException"}]}';
+      test('Should handle unauthorized AmplifyException - SignedOutException', () async {
+        String exceptionMessage = 'API Exception';
+        String payloadJson =
+            '{"errors":[{"message":"Unauthorized - API Exception - SignedOutException"}]}';
 
-          mockAPIPlugin.mutateMethod = <T>(GraphQLRequest mockRequest) {
-            throw NetworkException(
-              exceptionMessage,
-              underlyingException: 'SignedOutException',
-            );
-          };
-
-          NativeAmplifyApi nativeAmplifyApi = NativeAmplifyApi({});
-
-          NativeGraphQLRequest request = NativeGraphQLRequest(document: '');
-
-          NativeGraphQLResponse response = await nativeAmplifyApi.mutate(
-            request,
+        mockAPIPlugin.mutateMethod = <T>(GraphQLRequest mockRequest) {
+          throw NetworkException(
+            exceptionMessage,
+            underlyingException: 'SignedOutException',
           );
-          expect(response.payloadJson, payloadJson);
-        },
-      );
+        };
+
+        NativeAmplifyApi nativeAmplifyApi = NativeAmplifyApi({});
+
+        NativeGraphQLRequest request = NativeGraphQLRequest(document: '');
+
+        NativeGraphQLResponse response = await nativeAmplifyApi.mutate(request);
+        expect(response.payloadJson, payloadJson);
+      });
 
       test('Should handle unauthorized AmplifyException - Unauthrorized', () async {
         String exceptionMessage =

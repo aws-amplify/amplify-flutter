@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.json_timestamps_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -52,8 +52,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'RestJsonJsonTimestampsWithDateTimeFormat',
-        documentation:
-            'Ensures that the timestampFormat of date-time works like normal timestamps',
+        documentation: 'Ensures that the timestampFormat of date-time works like normal timestamps',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{\n    "dateTime": "2014-04-29T18:30:38Z"\n}',
@@ -87,8 +86,7 @@ void main() {
         ),
         testCase: const _i2.HttpRequestTestCase(
           id: 'RestJsonJsonTimestampsWithDateTimeOnTargetFormat',
-          documentation:
-              'Ensures that the timestampFormat of date-time on the target shape works like normal timestamps',
+          documentation: 'Ensures that the timestampFormat of date-time on the target shape works like normal timestamps',
           protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
           authScheme: null,
           body: '{\n    "dateTimeOnTarget": "2014-04-29T18:30:38Z"\n}',
@@ -158,8 +156,7 @@ void main() {
         ),
         testCase: const _i2.HttpRequestTestCase(
           id: 'RestJsonJsonTimestampsWithEpochSecondsOnTargetFormat',
-          documentation:
-              'Ensures that the timestampFormat of epoch-seconds on the target shape works',
+          documentation: 'Ensures that the timestampFormat of epoch-seconds on the target shape works',
           protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
           authScheme: null,
           body: '{\n    "epochSecondsOnTarget": 1398796238\n}',
@@ -228,8 +225,7 @@ void main() {
         ),
         testCase: const _i2.HttpRequestTestCase(
           id: 'RestJsonJsonTimestampsWithHttpDateOnTargetFormat',
-          documentation:
-              'Ensures that the timestampFormat of http-date on the target shape works',
+          documentation: 'Ensures that the timestampFormat of http-date on the target shape works',
           protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
           authScheme: null,
           body: '{\n    "httpDateOnTarget": "Tue, 29 Apr 2014 18:30:38 GMT"\n}',
@@ -290,8 +286,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonJsonTimestampsWithDateTimeFormat',
-        documentation:
-            'Ensures that the timestampFormat of date-time works like normal timestamps',
+        documentation: 'Ensures that the timestampFormat of date-time works like normal timestamps',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{\n    "dateTime": "2014-04-29T18:30:38Z"\n}',
@@ -319,8 +314,7 @@ void main() {
         ),
         testCase: const _i2.HttpResponseTestCase(
           id: 'RestJsonJsonTimestampsWithDateTimeOnTargetFormat',
-          documentation:
-              'Ensures that the timestampFormat of date-time on the target shape works like normal timestamps',
+          documentation: 'Ensures that the timestampFormat of date-time on the target shape works like normal timestamps',
           protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
           authScheme: null,
           body: '{\n    "dateTimeOnTarget": "2014-04-29T18:30:38Z"\n}',
@@ -378,8 +372,7 @@ void main() {
         ),
         testCase: const _i2.HttpResponseTestCase(
           id: 'RestJsonJsonTimestampsWithEpochSecondsOnTargetFormat',
-          documentation:
-              'Ensures that the timestampFormat of epoch-seconds on the target shape works',
+          documentation: 'Ensures that the timestampFormat of epoch-seconds on the target shape works',
           protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
           authScheme: null,
           body: '{\n    "epochSecondsOnTarget": 1398796238\n}',
@@ -436,8 +429,7 @@ void main() {
         ),
         testCase: const _i2.HttpResponseTestCase(
           id: 'RestJsonJsonTimestampsWithHttpDateOnTargetFormat',
-          documentation:
-              'Ensures that the timestampFormat of http-date on the target shape works',
+          documentation: 'Ensures that the timestampFormat of http-date on the target shape works',
           protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
           authScheme: null,
           body: '{\n    "httpDateOnTarget": "Tue, 29 Apr 2014 18:30:38 GMT"\n}',

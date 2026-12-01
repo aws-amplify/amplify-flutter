@@ -95,11 +95,9 @@ class AWSLogger with AWSDebuggable implements Closeable {
   /// Returns a plugin of type [Plugin] registered to this
   /// logger hierarchy or `null`.
   Plugin? getPlugin<Plugin extends AWSLoggerPlugin>() {
-    final registeredPlugin =
-        _subscriptions.keys.firstWhereOrNull(
-              (element) => element.runtimeType == Plugin,
-            )
-            as Plugin?;
+    final registeredPlugin = _subscriptions.keys.firstWhereOrNull(
+      (element) => element.runtimeType == Plugin,
+    ) as Plugin?;
     return registeredPlugin ?? _parent?.getPlugin<Plugin>();
   }
 

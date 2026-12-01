@@ -27,12 +27,11 @@ sealed class AWSBaseHttpRequest
     required this.host,
     this.port,
     required this.path,
-    Map<String, Object>? queryParameters,
+    this._queryParameters,
     Map<String, String>? headers,
     bool? followRedirects,
     int? maxRedirects,
-  }) : _queryParameters = queryParameters,
-       headers = CaseInsensitiveMap(headers ?? {}),
+  }) : headers = CaseInsensitiveMap(headers ?? {}),
        followRedirects = followRedirects ?? true,
        maxRedirects = maxRedirects ?? 5;
 
@@ -330,7 +329,7 @@ class AWSStreamedHttpRequest extends AWSBaseHttpRequest {
   ///
   /// {@template aws_common.aws_http_streamed_request_desc}
   /// For signed requests, [body] is read once, in chunks, as it is sent to AWS.
-  /// It is recommended that [contentLength] be provided so that [body] does not
+  /// It is recommended that `contentLength` be provided so that [body] does not
   /// have to be read twice, since the content length must be known when
   /// calculating the signature.
   /// {@endtemplate}
@@ -339,11 +338,10 @@ class AWSStreamedHttpRequest extends AWSBaseHttpRequest {
     required Uri uri,
     super.headers,
     Stream<List<int>>? body,
-    int? contentLength,
+    this._contentLength,
     super.followRedirects,
     super.maxRedirects,
   }) : _body = body ?? const Stream.empty(),
-       _contentLength = contentLength,
        super._(
          scheme: uri.scheme,
          host: uri.host,
@@ -372,11 +370,10 @@ class AWSStreamedHttpRequest extends AWSBaseHttpRequest {
     super.queryParameters,
     super.headers,
     Stream<List<int>>? body,
-    int? contentLength,
+    this._contentLength,
     super.followRedirects,
     super.maxRedirects,
   }) : _body = body ?? const Stream.empty(),
-       _contentLength = contentLength,
        super._() {
     _setContentTypeIfProvided(body);
   }

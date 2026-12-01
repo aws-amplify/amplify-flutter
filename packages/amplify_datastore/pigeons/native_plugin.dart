@@ -9,8 +9,7 @@
     kotlinOptions: KotlinOptions(
       package: 'com.amazonaws.amplify.amplify_datastore.pigeons',
     ),
-    kotlinOut:
-        'android/src/main/kotlin/com/amazonaws/amplify/amplify_datastore/pigeons/NativePluginBindings.kt',
+    kotlinOut: 'android/src/main/kotlin/com/amazonaws/amplify/amplify_datastore/pigeons/NativePluginBindings.kt',
   ),
 )
 library;

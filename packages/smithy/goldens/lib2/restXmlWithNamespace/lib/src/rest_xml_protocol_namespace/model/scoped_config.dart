@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_with_namespace_v2.rest_xml_protocol_namespace.model.scoped_config; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -114,10 +114,9 @@ class ScopedConfigRestXmlSerializer
         case 'client':
           result.client.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(ClientConfig),
-                )
-                as ClientConfig),
+              value,
+              specifiedType: const FullType(ClientConfig),
+            ) as ClientConfig),
           );
         case 'configFile':
           result.configFile.replace(
@@ -144,18 +143,16 @@ class ScopedConfigRestXmlSerializer
         case 'environment':
           result.environment.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EnvironmentConfig),
-                )
-                as EnvironmentConfig),
+              value,
+              specifiedType: const FullType(EnvironmentConfig),
+            ) as EnvironmentConfig),
           );
         case 'operation':
           result.operation.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(OperationConfig),
-                )
-                as OperationConfig),
+              value,
+              specifiedType: const FullType(OperationConfig),
+            ) as OperationConfig),
           );
       }
     }

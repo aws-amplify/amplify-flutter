@@ -34,13 +34,11 @@ void main() {
               AuthUserAttributeKey.phoneNumber: generatePhoneNumber(),
             },
           };
-          final signUpResult =
-              await Amplify.Auth.signUp(
-                    username: username,
-                    password: password,
-                    options: SignUpOptions(userAttributes: userAttributes),
-                  )
-                  as CognitoSignUpResult;
+          final signUpResult = await Amplify.Auth.signUp(
+            username: username,
+            password: password,
+            options: SignUpOptions(userAttributes: userAttributes),
+          ) as CognitoSignUpResult;
           expect(signUpResult.isSignUpComplete, false);
           expect(
             signUpResult.nextStep.codeDeliveryDetails?.deliveryMedium,

@@ -105,9 +105,9 @@ class UnionSerializerGenerator extends SerializerGenerator<UnionShape>
       }
       builder.statements.addAll([
         Code("case '$memberWireName':"),
-        constructor(
-          deserializerFor(member, memberSymbol: memberSymbol),
-        ).returned.statement,
+        constructor(deserializerFor(member, memberSymbol: memberSymbol))
+            .returned
+            .statement,
       ]);
     }
 
@@ -155,9 +155,9 @@ class UnionSerializerGenerator extends SerializerGenerator<UnionShape>
     builder.statements.addAll([
       literalList([
         if (hasRenames)
-          refer(
-            'renames',
-          ).index(object.property('name')).ifNullThen(object.property('name'))
+          refer('renames')
+              .index(object.property('name'))
+              .ifNullThen(object.property('name'))
         else
           object.property('name'),
         Block((b) {

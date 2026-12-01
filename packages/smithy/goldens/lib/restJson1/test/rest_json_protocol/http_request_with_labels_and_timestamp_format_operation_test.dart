@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.http_request_with_labels_and_timestamp_format_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -12,49 +12,51 @@ import 'package:smithy_test/smithy_test.dart' as _i2;
 import 'package:test/test.dart' as _i1;
 
 void main() {
-  _i1.test('RestJsonHttpRequestWithLabelsAndTimestampFormat (request)', () async {
-    await _i2.httpRequestTest(
-      operation: HttpRequestWithLabelsAndTimestampFormatOperation(
-        region: 'us-east-1',
-        baseUri: Uri.parse('https://example.com'),
-      ),
-      testCase: const _i2.HttpRequestTestCase(
-        id: 'RestJsonHttpRequestWithLabelsAndTimestampFormat',
-        documentation: 'Serializes different timestamp formats in URI labels',
-        protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
-        authScheme: null,
-        body: '',
-        bodyMediaType: null,
-        params: {
-          'memberEpochSeconds': 1576540098,
-          'memberHttpDate': 1576540098,
-          'memberDateTime': 1576540098,
-          'defaultFormat': 1576540098,
-          'targetEpochSeconds': 1576540098,
-          'targetHttpDate': 1576540098,
-          'targetDateTime': 1576540098,
-        },
-        vendorParamsShape: null,
-        vendorParams: {},
-        headers: {},
-        forbidHeaders: [],
-        requireHeaders: [],
-        tags: [],
-        appliesTo: null,
-        method: 'GET',
-        uri:
-            '/HttpRequestWithLabelsAndTimestampFormat/1576540098/Mon%2C%2016%20Dec%202019%2023%3A48%3A18%20GMT/2019-12-16T23%3A48%3A18Z/2019-12-16T23%3A48%3A18Z/1576540098/Mon%2C%2016%20Dec%202019%2023%3A48%3A18%20GMT/2019-12-16T23%3A48%3A18Z',
-        host: null,
-        resolvedHost: null,
-        queryParams: [],
-        forbidQueryParams: [],
-        requireQueryParams: [],
-      ),
-      inputSerializers: const [
-        HttpRequestWithLabelsAndTimestampFormatInputRestJson1Serializer(),
-      ],
-    );
-  });
+  _i1.test(
+    'RestJsonHttpRequestWithLabelsAndTimestampFormat (request)',
+    () async {
+      await _i2.httpRequestTest(
+        operation: HttpRequestWithLabelsAndTimestampFormatOperation(
+          region: 'us-east-1',
+          baseUri: Uri.parse('https://example.com'),
+        ),
+        testCase: const _i2.HttpRequestTestCase(
+          id: 'RestJsonHttpRequestWithLabelsAndTimestampFormat',
+          documentation: 'Serializes different timestamp formats in URI labels',
+          protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
+          authScheme: null,
+          body: '',
+          bodyMediaType: null,
+          params: {
+            'memberEpochSeconds': 1576540098,
+            'memberHttpDate': 1576540098,
+            'memberDateTime': 1576540098,
+            'defaultFormat': 1576540098,
+            'targetEpochSeconds': 1576540098,
+            'targetHttpDate': 1576540098,
+            'targetDateTime': 1576540098,
+          },
+          vendorParamsShape: null,
+          vendorParams: {},
+          headers: {},
+          forbidHeaders: [],
+          requireHeaders: [],
+          tags: [],
+          appliesTo: null,
+          method: 'GET',
+          uri: '/HttpRequestWithLabelsAndTimestampFormat/1576540098/Mon%2C%2016%20Dec%202019%2023%3A48%3A18%20GMT/2019-12-16T23%3A48%3A18Z/2019-12-16T23%3A48%3A18Z/1576540098/Mon%2C%2016%20Dec%202019%2023%3A48%3A18%20GMT/2019-12-16T23%3A48%3A18Z',
+          host: null,
+          resolvedHost: null,
+          queryParams: [],
+          forbidQueryParams: [],
+          requireQueryParams: [],
+        ),
+        inputSerializers: const [
+          HttpRequestWithLabelsAndTimestampFormatInputRestJson1Serializer(),
+        ],
+      );
+    },
+  );
 }
 
 class HttpRequestWithLabelsAndTimestampFormatInputRestJson1Serializer

@@ -94,27 +94,26 @@ base class ShapeOverrides {
 }
 
 /// {@macro smithy_codegen.shape_overrides.transform_from_friendly}
-typedef TransformFromFriendly =
-    Expression Function(Expression ref, {required bool isNullable});
+typedef TransformFromFriendly = Expression Function(
+  Expression ref, {
+  required bool isNullable,
+});
 
 /// {@macro smithy_codegen.shape_overrides.transform_to_friendly}
-typedef TransformToFriendly =
-    Expression Function(
-      Expression ref, {
-      required bool isNullable,
-      required bool isConst,
-    });
+typedef TransformToFriendly = Expression Function(
+  Expression ref, {
+  required bool isNullable,
+  required bool isConst,
+});
 
 final class _TransformedShapeOverride extends ShapeOverrides {
   const _TransformedShapeOverride({
     Reference? symbol,
     super.serializerSymbol,
     required this.friendlySymbol,
-    required TransformFromFriendly transformFromFriendly,
-    required TransformToFriendly transformToFriendly,
-  }) : _transformFromFriendly = transformFromFriendly,
-       _transformToFriendly = transformToFriendly,
-       super._(symbol);
+    required this._transformFromFriendly,
+    required this._transformToFriendly,
+  }) : super._(symbol);
 
   @override
   final Reference friendlySymbol;

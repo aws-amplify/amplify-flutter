@@ -39,9 +39,8 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
 
           final confirmRes = await Amplify.Auth.confirmSignIn(
             confirmationValue: await otpResult.code,
@@ -97,8 +96,7 @@ void main() {
         );
 
         await check(
-          because:
-              'Interestingly, Cognito does not throw and allows it to be disabled.',
+          because: 'Interestingly, Cognito does not throw and allows it to be disabled.',
           cognitoPlugin.updateMfaPreference(sms: MfaPreference.disabled),
         ).completes();
       });
@@ -128,9 +126,8 @@ void main() {
               'the first sign-in',
         ).equals(AuthSignInStep.done);
 
-        check(
-          await cognitoPlugin.fetchMfaPreference(),
-        ).equals(const UserMfaPreference());
+        check(await cognitoPlugin.fetchMfaPreference())
+            .equals(const UserMfaPreference());
       });
 
       asyncTest('fetchMfaPreference returns SMS when enabled outside library', (

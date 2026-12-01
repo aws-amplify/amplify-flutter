@@ -20,12 +20,12 @@ class CognitoDevice extends AuthDevice with AWSEquatable<CognitoDevice> {
   /// {@macro amplify_auth_cognito.cognito_device}
   const CognitoDevice({
     required this.id,
-    String? name,
+    this._name,
     this.attributes,
     this.createdDate,
     this.lastAuthenticatedDate,
     this.lastModifiedDate,
-  }) : _name = name;
+  });
 
   /// {@macro amplify_auth_cognito.cognito_device}
   factory CognitoDevice.fromJson(Map<String, Object?> json) {

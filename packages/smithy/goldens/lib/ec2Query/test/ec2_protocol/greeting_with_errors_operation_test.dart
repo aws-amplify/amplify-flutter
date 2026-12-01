@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library ec2_query_v1.ec2_protocol.test.greeting_with_errors_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -23,12 +23,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'Ec2GreetingWithErrors',
-        documentation:
-            'Ensures that operations with errors successfully know how to deserialize the successful response',
+        documentation: 'Ensures that operations with errors successfully know how to deserialize the successful response',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
-        body:
-            '<GreetingWithErrorsResponse xmlns="https://example.com/">\n    <greeting>Hello</greeting>\n    <RequestId>requestid</RequestId>\n</GreetingWithErrorsResponse>\n',
+        body: '<GreetingWithErrorsResponse xmlns="https://example.com/">\n    <greeting>Hello</greeting>\n    <RequestId>requestid</RequestId>\n</GreetingWithErrorsResponse>\n',
         bodyMediaType: 'application/xml',
         params: {'greeting': 'Hello'},
         vendorParamsShape: null,
@@ -60,8 +58,7 @@ void main() {
         documentation: null,
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
-        body:
-            '<Response>\n    <Errors>\n        <Error>\n            <Code>ComplexError</Code>\n            <Message>Hi</Message>\n            <TopLevel>Top level</TopLevel>\n            <Nested>\n                <Foo>bar</Foo>\n            </Nested>\n        </Error>\n    </Errors>\n    <RequestId>foo-id</RequestId>\n</Response>\n',
+        body: '<Response>\n    <Errors>\n        <Error>\n            <Code>ComplexError</Code>\n            <Message>Hi</Message>\n            <TopLevel>Top level</TopLevel>\n            <Nested>\n                <Foo>bar</Foo>\n            </Nested>\n        </Error>\n    </Errors>\n    <RequestId>foo-id</RequestId>\n</Response>\n',
         bodyMediaType: 'application/xml',
         params: {
           'TopLevel': 'Top level',
@@ -99,8 +96,7 @@ void main() {
         documentation: 'Parses simple XML errors',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'ec2Query'),
         authScheme: null,
-        body:
-            '<Response>\n    <Errors>\n        <Error>\n            <Code>InvalidGreeting</Code>\n            <Message>Hi</Message>\n        </Error>\n    </Errors>\n    <RequestId>foo-id</RequestId>\n</Response>\n',
+        body: '<Response>\n    <Errors>\n        <Error>\n            <Code>InvalidGreeting</Code>\n            <Message>Hi</Message>\n        </Error>\n    </Errors>\n    <RequestId>foo-id</RequestId>\n</Response>\n',
         bodyMediaType: 'application/xml',
         params: {'Message': 'Hi'},
         vendorParamsShape: null,
@@ -147,12 +143,10 @@ class GreetingWithErrorsOutputEc2QuerySerializer
       }
       switch (key) {
         case 'greeting':
-          result.greeting =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.greeting = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -198,19 +192,16 @@ class ComplexErrorEc2QuerySerializer
       }
       switch (key) {
         case 'TopLevel':
-          result.topLevel =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.topLevel = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Nested':
           result.nested.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(ComplexNestedErrorData),
-                )
-                as ComplexNestedErrorData),
+              value,
+              specifiedType: const FullType(ComplexNestedErrorData),
+            ) as ComplexNestedErrorData),
           );
       }
     }
@@ -258,12 +249,10 @@ class ComplexNestedErrorDataEc2QuerySerializer
       }
       switch (key) {
         case 'Foo':
-          result.foo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.foo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -309,12 +298,10 @@ class InvalidGreetingEc2QuerySerializer
       }
       switch (key) {
         case 'Message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
