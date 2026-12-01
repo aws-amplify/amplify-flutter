@@ -14,6 +14,9 @@ class _RecordingSender implements EnrichedEventSender {
 class _FixedClientIdProvider implements ClientIdProvider {
   @override
   Future<String> getClientId() async => 'fixed-id';
+
+  @override
+  Future<void> clear() async {}
 }
 
 // No binding is initialized in this file.

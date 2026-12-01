@@ -30,10 +30,10 @@ dependencies:
   flutter:
     sdk: flutter
   shared_preferences: ^2.3.0
+  shared_preferences_platform_interface: ^2.4.1
   uuid: ^4.5.1
 
 dev_dependencies:
   amplify_lints: ">=3.1.6 <3.2.0"
   flutter_test:
     sdk: flutter
-  shared_preferences_platform_interface: ^2.4.1

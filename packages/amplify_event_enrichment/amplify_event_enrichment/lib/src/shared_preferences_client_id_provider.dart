@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:amplify_event_enrichment/src/constants.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:amplify_foundation_dart/device_id.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
+import 'package:shared_preferences_platform_interface/types.dart';
 import 'package:uuid/uuid.dart';
 
 /// {@template amplify_event_enrichment.client_id_provider}
@@ -13,75 +15,65 @@ import 'package:uuid/uuid.dart';
 /// `EventEnrichmentClientFlutter.create` logs a warning and uses one ephemeral
 /// ID for every client in the isolate that falls back.
 /// {@endtemplate}
-// ignore: one_member_abstracts
 abstract interface class ClientIdProvider {
   /// Returns the persistent, non-empty client ID, creating one if none is
   /// stored. Throws if a new ID cannot be persisted.
   Future<String> getClientId();
+
+  /// Removes the persisted client ID, so the next [getClientId] creates a new
+  /// one. Running clients keep the ID they already read.
+  Future<void> clear();
 }
 
 /// {@template amplify_event_enrichment.shared_preferences_client_id_provider}
-/// Reads or creates a persistent client ID at [zClientIdStorageKey] in
+/// Reads or creates the persistent client ID at [zClientIdStorageKey] in
 /// SharedPreferences.
 ///
-/// Concurrent calls in one isolate share one lookup, and an ID this provider
-/// creates is returned only once it is persisted. The Connect client writes the
-/// same key itself, so either package can read the other's ID while that write
-/// is pending. If the other package stores its own ID during this provider's
-/// write, this provider returns that ID. Separate isolates do not share this
-/// state.
+/// Reads and writes go through [DeviceIdProvider], which the Connect client
+/// also uses, so both packages resolve and clear the same ID. Apps that
+/// changed the `SharedPreferences` prefix get a new ID once.
 /// {@endtemplate}
 final class SharedPreferencesClientIdProvider implements ClientIdProvider {
   /// {@macro amplify_event_enrichment.shared_preferences_client_id_provider}
   const SharedPreferencesClientIdProvider();
 
-  /// Returns the stored ID, or creates and stores one when it is absent or
-  /// empty. If that write fails and no other ID is stored, throws a
-  /// [StateError] when the platform rejects it, or the platform's error if it
-  /// throws.
+  static final _provider = DeviceIdProvider(
+    const _SharedPreferencesStorage(),
+    newId: const Uuid().v4,
+  );
+
   @override
-  Future<String> getClientId() =>
-      _pending ??= _readOrCreate().whenComplete(() => _pending = null);
+  Future<String> getClientId() => _provider.getOrCreate();
 
-  static Future<String>? _pending;
+  @override
+  Future<void> clear() => _provider.clear();
+}
 
-  Future<String> _readOrCreate() async {
-    final prefs = await SharedPreferences.getInstance();
-    final existing = prefs.getString(zClientIdStorageKey);
-    if (existing != null && existing.isNotEmpty) return existing;
-    final id = const Uuid().v4();
-    // The cache already holds the ID, so later reads would see it as stored
-    // unless a failed write removes it. Another writer's ID is left in place
-    // and returned.
-    final bool persisted;
-    try {
-      persisted = await prefs.setString(zClientIdStorageKey, id);
-    } on Object {
-      if (await _otherIdAfterFailedWrite(prefs, id) case final other?) {
-        return other;
-      }
-      rethrow;
-    }
-    if (!persisted) {
-      if (await _otherIdAfterFailedWrite(prefs, id) case final other?) {
-        return other;
-      }
-      throw StateError('Failed to persist the client ID');
-    }
-    final stored = prefs.getString(zClientIdStorageKey);
-    return stored != null && stored.isNotEmpty ? stored : id;
+// The legacy `SharedPreferences` entry, written through the platform store
+// so no value is exposed before its write completes. Kept in step with the
+// Connect client's copy.
+final class _SharedPreferencesStorage implements DeviceIdStorage {
+  const _SharedPreferencesStorage();
+
+  static const _storeKey = 'flutter.$zClientIdStorageKey';
+
+  static SharedPreferencesStorePlatform get _store =>
+      SharedPreferencesStorePlatform.instance;
+
+  @override
+  Future<String?> read() async {
+    final values = await _store.getAllWithParameters(
+      GetAllParameters(
+        filter: PreferencesFilter(prefix: _storeKey, allowList: {_storeKey}),
+      ),
+    );
+    final value = values[_storeKey];
+    return value is String && value.isNotEmpty ? value : null;
   }
 
-  // Removes [id] if the cache still holds it, then returns another writer's ID
-  // if the cache holds one, including one stored while the remove is pending.
-  static Future<String?> _otherIdAfterFailedWrite(
-    SharedPreferences prefs,
-    String id,
-  ) async {
-    if (prefs.getString(zClientIdStorageKey) == id) {
-      await prefs.remove(zClientIdStorageKey);
-    }
-    final stored = prefs.getString(zClientIdStorageKey);
-    return stored != null && stored.isNotEmpty ? stored : null;
-  }
+  @override
+  Future<bool> write(String id) => _store.setValue('String', _storeKey, id);
+
+  @override
+  Future<bool> remove() => _store.remove(_storeKey);
 }
