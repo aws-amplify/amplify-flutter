@@ -2,22 +2,21 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:amplify_connect_client_dart/amplify_connect_client_dart.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:amplify_foundation_dart/device_id.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
+import 'package:shared_preferences_platform_interface/types.dart';
 import 'package:uuid/uuid.dart';
 
 /// {@template amplify_connect_client.shared_preferences_device_id_store}
-/// A [DeviceIdStore] backed by `shared_preferences`.
+/// A [DeviceIdStore] backed by `shared_preferences` under
+/// [connectDeviceIdKey].
 ///
-/// The device id uses read-or-create semantics under [connectDeviceIdKey] —
-/// the same key, store, and behavior as the Flutter event enrichment client's
-/// client-id provider — so both Flutter packages resolve the identical id for
-/// a device. Whichever package initializes first generates the UUID; the other
-/// reads it.
+/// Reads and writes go through [DeviceIdProvider], which the event enrichment
+/// client also uses, so both packages resolve and clear the same ID.
 ///
-/// Note: `shared_preferences` namespaces keys internally (a `flutter.` prefix
-/// on the stored entry), so the id is shared across Flutter packages in an
-/// app, but not with native Amplify SDKs reading the raw platform store — a
-/// hybrid app embedding both would resolve two ids, each stable per install.
+/// The ID is the entry legacy `SharedPreferences` keeps under its default
+/// `flutter.` prefix. Apps that changed that prefix get a new ID once. Native
+/// Amplify SDKs read the raw platform store, so they resolve a different ID.
 ///
 /// The device id is a random identifier, not a credential, so plain storage is
 /// appropriate. Cognito credentials remain in secure storage, managed by
@@ -25,29 +24,49 @@ import 'package:uuid/uuid.dart';
 /// {@endtemplate}
 class SharedPreferencesDeviceIdStore implements DeviceIdStore {
   /// {@macro amplify_connect_client.shared_preferences_device_id_store}
-  SharedPreferencesDeviceIdStore({Uuid? uuid}) : _uuid = uuid ?? const Uuid();
+  SharedPreferencesDeviceIdStore({Uuid? uuid})
+    : _provider = DeviceIdProvider(
+        const _SharedPreferencesStorage(),
+        newId: (uuid ?? const Uuid()).v4,
+      );
 
-  final Uuid _uuid;
+  final DeviceIdProvider _provider;
 
   @override
-  Future<String> getOrCreateDeviceId() async {
-    final prefs = await SharedPreferences.getInstance();
-    final existing = prefs.getString(connectDeviceIdKey);
-    if (existing != null && existing.isNotEmpty) return existing;
-    final id = _uuid.v4();
-    await prefs.setString(connectDeviceIdKey, id);
-    return id;
+  Future<String> getOrCreateDeviceId() => _provider.getOrCreate();
+
+  @override
+  Future<String?> readDeviceId() => _provider.read();
+
+  @override
+  Future<void> clear() => _provider.clear();
+}
+
+// The legacy `SharedPreferences` entry, written through the platform store
+// so no value is exposed before its write completes. Kept in step with the
+// event enrichment client's copy.
+final class _SharedPreferencesStorage implements DeviceIdStorage {
+  const _SharedPreferencesStorage();
+
+  static const _storeKey = 'flutter.$zDeviceIdKey';
+
+  static SharedPreferencesStorePlatform get _store =>
+      SharedPreferencesStorePlatform.instance;
+
+  @override
+  Future<String?> read() async {
+    final values = await _store.getAllWithParameters(
+      GetAllParameters(
+        filter: PreferencesFilter(prefix: _storeKey, allowList: {_storeKey}),
+      ),
+    );
+    final value = values[_storeKey];
+    return value is String && value.isNotEmpty ? value : null;
   }
 
   @override
-  Future<String?> readDeviceId() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(connectDeviceIdKey);
-  }
+  Future<bool> write(String id) => _store.setValue('String', _storeKey, id);
 
   @override
-  Future<void> clear() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(connectDeviceIdKey);
-  }
+  Future<bool> remove() => _store.remove(_storeKey);
 }
