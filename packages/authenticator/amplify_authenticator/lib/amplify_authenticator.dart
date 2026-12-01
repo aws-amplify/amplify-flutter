@@ -177,6 +177,14 @@ export 'src/widgets/social/social_button.dart';
 /// ### Theming
 ///
 /// By default, the Authenticator uses your app's Material theme for its styling.
+/// It reads `Theme` and `ThemeData` from `package:material_ui`, so a theme set
+/// with `package:flutter/material.dart` does not apply to it. Build your
+/// `MaterialApp` and theme with `package:material_ui/material_ui.dart`.
+///
+/// `MaterialUiCompatibilityBridge` works in the other direction: it passes a
+/// `material_ui` theme to descendant widgets that still use
+/// `package:flutter/material.dart`. The bridge is deprecated and intended only
+/// for migration.
 ///
 /// ### Forms
 ///

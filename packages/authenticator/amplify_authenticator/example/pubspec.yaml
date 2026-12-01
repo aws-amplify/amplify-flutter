@@ -38,8 +38,9 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  intl: any
+  intl: ^0.20.2
   material_ui: ^1.11.1
+
 dev_dependencies:
   amplify_api: ">=1.0.0-next.8 <1.0.0-next.9"
   amplify_auth_integration_test: any

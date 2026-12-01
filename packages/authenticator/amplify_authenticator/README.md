@@ -89,6 +89,12 @@ class LoggedInScreen extends StatelessWidget {
 }
 ```
 
+### Theming
+
+The Authenticator reads `Theme` and `ThemeData` from `package:material_ui`, so a theme set with `package:flutter/material.dart` does not apply to it. Build your `MaterialApp` and theme with `package:material_ui/material_ui.dart`.
+
+`MaterialUiCompatibilityBridge` works in the other direction: it passes a `material_ui` theme to descendant widgets that still use `package:flutter/material.dart`. The bridge is [deprecated and intended only for migration](https://pub.dev/packages/material_ui#migrating-existing-code-to-this-package).
+
 ## Setting up & Troubleshooting AutoFill
 
 `Authenticator` provides built-in `AutoFill` features for the generated `Forms`. Some additional configurations could be necessary to provide the best user experience and ensure your app fully supports password autofill.
