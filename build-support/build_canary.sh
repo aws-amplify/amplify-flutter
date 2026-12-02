@@ -27,6 +27,13 @@ cp $ROOT_DIR/build-support/dummy_amplifyconfiguration.dart lib/amplifyconfigurat
 # they always satisfy the minimums of the Flutter version under test.
 sed -i '' -e "s/compileOptions {.*/compileOptions {\n\t\tisCoreLibraryDesugaringEnabled = true/" ./android/app/build.gradle.kts
 sed -i '' -e "s/flutter {.*/dependencies {\n\tcoreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.5\")\n}\n\nflutter {/" ./android/app/build.gradle.kts
+# `sed` exits 0 when nothing matches, so fail if a template change made an edit a no-op.
+for expected in 'isCoreLibraryDesugaringEnabled = true' 'coreLibraryDesugaring("com.android.tools:desugar_jdk_libs'; do
+  if ! grep -qF "$expected" ./android/app/build.gradle.kts; then
+    echo "Expected '$expected' in android/app/build.gradle.kts. Did the 'flutter create' template change?" >&2
+    exit 1
+  fi
+done
 cat ./android/settings.gradle.kts
 cat ./android/app/build.gradle.kts
 cat ./android/gradle/wrapper/gradle-wrapper.properties
