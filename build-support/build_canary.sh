@@ -23,31 +23,19 @@ cp -r $ROOT_DIR/canaries/lib .
 cp $ROOT_DIR/build-support/dummy_amplifyconfiguration.dart lib/amplifyconfiguration.dart
 
 # Android
-sed -i '' -e "s/id(\"com.android.application\") .*/id(\"com.android.application\") version \"8.11.1\" apply false/" ./android/settings.gradle.kts
-sed -i '' -e "s/id(\"org.jetbrains.kotlin.android\") .*/id(\"org.jetbrains.kotlin.android\") version \"2.2.20\" apply false/" ./android/settings.gradle.kts
-cat ./android/settings.gradle.kts
-
-# TODO(khatruong2009): remove this line after the next stable release (3.22.0 or 4.0)
-sed -i '' -e "s/minSdkVersion = .*/minSdkVersion = 24/" ./android/app/build.gradle.kts
-sed -i '' -e "s/minSdk = .*/minSdk = 24/" ./android/app/build.gradle.kts
-
-sed -i '' -e '/id "kotlin-android"/a\
-id '\''kotlin-parcelize'\''' ./android/app/build.gradle.kts
-
-sed -i '' -e "s/compileSdk = .*/compileSdk = 36/" ./android/app/build.gradle.kts
-
-sed -i '' -e "s/sourceCompatibility = .*/sourceCompatibility = JavaVersion.VERSION_17/" ./android/app/build.gradle.kts
-
-sed -i '' -e "s/targetCompatibility = .*/targetCompatibility = JavaVersion.VERSION_17/" ./android/app/build.gradle.kts
-
-# TODO(equartey): remove this line after the next stable release (3.22.0 or 4.0)
-sed -i '' -e "s/jvmTarget = .*/jvmTarget = JavaVersion.VERSION_17.toString()/" ./android/app/build.gradle.kts
-
+# Keep the Gradle, AGP, and Kotlin versions from the `flutter create` template so
+# they always satisfy the minimums of the Flutter version under test.
 sed -i '' -e "s/compileOptions {.*/compileOptions {\n\t\tisCoreLibraryDesugaringEnabled = true/" ./android/app/build.gradle.kts
 sed -i '' -e "s/flutter {.*/dependencies {\n\tcoreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.5\")\n}\n\nflutter {/" ./android/app/build.gradle.kts
+# `sed` exits 0 when nothing matches, so fail if a template change made an edit a no-op.
+for expected in 'isCoreLibraryDesugaringEnabled = true' 'coreLibraryDesugaring("com.android.tools:desugar_jdk_libs'; do
+  if ! grep -qF "$expected" ./android/app/build.gradle.kts; then
+    echo "Expected '$expected' in android/app/build.gradle.kts. Did the 'flutter create' template change?" >&2
+    exit 1
+  fi
+done
+cat ./android/settings.gradle.kts
 cat ./android/app/build.gradle.kts
-
-sed -i '' -e "s#distributionUrl=.*#distributionUrl=https\\://services.gradle.org/distributions/gradle-8.14-all.zip#" ./android/gradle/wrapper/gradle-wrapper.properties
 cat ./android/gradle/wrapper/gradle-wrapper.properties
 
 
