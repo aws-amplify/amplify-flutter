@@ -62,6 +62,9 @@ android {
     }
 
     testOptions {
+        // AGP 9 defaults the test targetSdk to compileSdk instead of minSdk.
+        // Keep Robolectric on the previous SDK; SDK 35+ requires Java 21.
+        targetSdk 24
         unitTests {
             includeAndroidResources = true
         }
