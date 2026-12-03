@@ -73,7 +73,7 @@ final class DeviceIdProvider {
   /// Returns the stored ID, or `null` if none is stored.
   Future<String?> read() => _serialize(_storage.read);
 
-  /// Removes the stored ID. IDs callers already read are not updated.
+  /// Removes the stored ID.
   Future<void> clear() => _serialize(() async {
     if (!await _storage.remove()) {
       throw StateError('Failed to clear the device ID');

@@ -12,10 +12,10 @@ const _acquireTimeout = Duration(seconds: 10);
 
 /// Runs [action] while this isolate holds the process-wide lock [name].
 ///
-/// `IsolateNameServer` is shared by every isolate in the process and
-/// registering a name is atomic. A holder that misses two pings in a row is
-/// dead, so its lock is taken over. Throws a [TimeoutException] if the lock
-/// is not acquired within 10 seconds.
+/// `IsolateNameServer` is shared by every isolate in the process, and name
+/// registration is atomic. Two consecutive ping timeouts remove the current
+/// holder's mapping, so a paused or unresponsive isolate can lose its lock.
+/// Throws a [TimeoutException] after at least 10 seconds if the lock remains held.
 Future<T> withProcessLock<T>(String name, Future<T> Function() action) async {
   final token = Isolate.current.controlPort;
   final waited = Stopwatch()..start();
