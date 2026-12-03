@@ -395,43 +395,38 @@ void main() {
         },
       );
 
-      test(
-        'sends the record before the final stop on an active session',
-        () async {
-          // The record is past the closed check, so close() owes it a send ahead
-          // of the final stop even though the record suspends in between.
-          final gated = _GatedSender('button_clicked');
-          final racing = buildClient(gated);
-          await pumpEventQueue();
+      test('sends the record before the final stop on an active session', () async {
+        // The record is past the closed check, so close() owes it a send ahead
+        // of the final stop even though the record suspends in between.
+        final gated = _GatedSender('button_clicked');
+        final racing = buildClient(gated);
+        await pumpEventQueue();
 
-          final order = <String>[];
-          final recorded = racing
-              .record('button_clicked')
-              .whenComplete(() => order.add('record'));
-          final teardown = racing.close().whenComplete(
-            () => order.add('close'),
-          );
-          await pumpEventQueue();
+        final order = <String>[];
+        final recorded = racing
+            .record('button_clicked')
+            .whenComplete(() => order.add('record'));
+        final teardown = racing.close().whenComplete(() => order.add('close'));
+        await pumpEventQueue();
 
-          expect(
-            order,
-            isEmpty,
-            reason: 'close() cannot finish while the record is still sending',
-          );
-          expect(gated.types, [zSessionStartEventType, 'button_clicked']);
+        expect(
+          order,
+          isEmpty,
+          reason: 'close() cannot finish while the record is still sending',
+        );
+        expect(gated.types, [zSessionStartEventType, 'button_clicked']);
 
-          gated.release();
-          await recorded;
-          await teardown;
+        gated.release();
+        await recorded;
+        await teardown;
 
-          expect(gated.types, [
-            zSessionStartEventType,
-            'button_clicked',
-            zSessionStopEventType,
-          ], reason: 'the final stop is the last event the sender sees');
-          expect(order, ['record', 'close']);
-        },
-      );
+        expect(gated.types, [
+          zSessionStartEventType,
+          'button_clicked',
+          zSessionStopEventType,
+        ], reason: 'the final stop is the last event the sender sees');
+        expect(order, ['record', 'close']);
+      });
 
       test(
         'sends the record before the final stop on a fresh session',

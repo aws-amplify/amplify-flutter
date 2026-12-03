@@ -148,19 +148,19 @@ void main() {
 
     test('per-event attributes override globals', () async {
       client.addGlobalAttribute('key', 'global');
-      final event =
-          (await client.record('test', attributes: {'key': 'local'})
-                  as Ok<EnrichedEvent>)
-              .value;
+      final event = (await client.record(
+        'test',
+        attributes: {'key': 'local'},
+      ) as Ok<EnrichedEvent>).value;
       expect(event.attributes['key'], 'local');
     });
 
     test('per-event metrics override globals', () async {
       client.addGlobalMetric('m', 1);
-      final event =
-          (await client.record('test', metrics: {'m': 2.0})
-                  as Ok<EnrichedEvent>)
-              .value;
+      final event = (await client.record(
+        'test',
+        metrics: {'m': 2.0},
+      ) as Ok<EnrichedEvent>).value;
       expect(event.metrics['m'], 2.0);
     });
 

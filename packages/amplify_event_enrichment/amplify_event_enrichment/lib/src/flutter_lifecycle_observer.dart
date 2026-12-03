@@ -11,8 +11,7 @@ import 'package:flutter/widgets.dart';
 /// {@endtemplate}
 final class FlutterLifecycleObserver with WidgetsBindingObserver {
   /// {@macro amplify_event_enrichment.flutter_lifecycle_observer}
-  FlutterLifecycleObserver({required EventEnrichmentClient client})
-    : _client = client {
+  FlutterLifecycleObserver({required this._client}) {
     WidgetsBinding.instance.addObserver(this);
   }
 

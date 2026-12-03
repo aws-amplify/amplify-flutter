@@ -60,20 +60,17 @@ final class EventEnrichmentClient {
   /// or infinite value.
   EventEnrichmentClient({
     required AppMetadata appMetadata,
-    required DeviceMetadata deviceMetadata,
-    required SdkMetadata sdkMetadata,
+    required this._deviceMetadata,
+    required this._sdkMetadata,
     required String clientId,
     String? initialUserId,
     Map<String, String>? initialGlobalAttributes,
     Map<String, double>? initialGlobalMetrics,
     EventEnrichmentClientOptions? options,
-    EnrichedEventSender? sender,
+    this._sender,
   }) : _appMetadata = appMetadata,
-       _deviceMetadata = deviceMetadata,
-       _sdkMetadata = sdkMetadata,
        _clientId = clientId,
        _userId = initialUserId,
-       _sender = sender,
        _options = options ?? const EventEnrichmentClientOptions(),
        _logger = AmplifyLogging.logger('EventEnrichmentClient') {
     if (appMetadata.appId.isEmpty) {
@@ -182,9 +179,8 @@ final class EventEnrichmentClient {
     } on Object catch (e, st) {
       return Future.value(_recordFailure(eventType, e, st));
     }
-    return _enqueueSend(
-      () => _sendRecord(event),
-    ).onError<Object>((e, st) => _recordFailure(eventType, e, st));
+    return _enqueueSend(() => _sendRecord(event))
+        .onError<Object>((e, st) => _recordFailure(eventType, e, st));
   }
 
   Future<Result<EnrichedEvent>> _sendRecord(EnrichedEvent event) async {

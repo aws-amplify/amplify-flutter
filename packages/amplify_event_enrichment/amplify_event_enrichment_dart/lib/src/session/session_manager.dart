@@ -44,20 +44,16 @@ enum SessionState {
 final class SessionManager {
   /// {@macro amplify_event_enrichment.session_manager}
   ///
-  /// Session IDs start with the first 8 characters of [appId], left-padded
-  /// with `_` when shorter. [generateId] must return at least 8 characters,
+  /// Session IDs start with the first 8 characters of `appId`, left-padded
+  /// with `_` when shorter. `generateId` must return at least 8 characters,
   /// typically a UUID v4.
   SessionManager({
-    required String appId,
-    required Duration sessionTimeout,
-    required String Function() generateId,
-    OnSessionStarted? onSessionStarted,
-    OnSessionEnded? onSessionEnded,
-  }) : _appId = appId,
-       _sessionTimeout = sessionTimeout,
-       _generateId = generateId,
-       _onSessionStarted = onSessionStarted,
-       _onSessionEnded = onSessionEnded;
+    required this._appId,
+    required this._sessionTimeout,
+    required this._generateId,
+    this._onSessionStarted,
+    this._onSessionEnded,
+  });
 
   final String _appId;
   final Duration _sessionTimeout;
