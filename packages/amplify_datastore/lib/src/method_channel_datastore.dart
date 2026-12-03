@@ -97,25 +97,27 @@ class AmplifyDataStoreMethodChannel extends AmplifyDataStore {
       this.conflictHandler = conflictHandler;
       _syncExpressions = syncExpressions;
 
-      return await _channel
-          .invokeMethod('configureDataStore', <String, dynamic>{
-            'modelSchemas': modelProvider?.modelSchemas
-                .map((schema) => schema.toMap())
-                .toList(),
-            'customTypeSchemas': modelProvider?.customTypeSchemas
-                .map((schema) => schema.toMap())
-                .toList(),
-            'hasErrorHandler': errorHandler != null,
-            'hasConflictHandler': conflictHandler != null,
-            'modelProviderVersion': modelProvider?.version,
-            'syncExpressions': syncExpressions!
-                .map((syncExpression) => syncExpression.toMap())
-                .toList(),
-            'syncInterval': syncInterval,
-            'syncMaxRecords': syncMaxRecords,
-            'syncPageSize': syncPageSize,
-            'authModeStrategy': authModeStrategy.rawValue,
-          });
+      return await _channel.invokeMethod(
+        'configureDataStore',
+        <String, dynamic>{
+          'modelSchemas': modelProvider?.modelSchemas
+              .map((schema) => schema.toMap())
+              .toList(),
+          'customTypeSchemas': modelProvider?.customTypeSchemas
+              .map((schema) => schema.toMap())
+              .toList(),
+          'hasErrorHandler': errorHandler != null,
+          'hasConflictHandler': conflictHandler != null,
+          'modelProviderVersion': modelProvider?.version,
+          'syncExpressions': syncExpressions!
+              .map((syncExpression) => syncExpression.toMap())
+              .toList(),
+          'syncInterval': syncInterval,
+          'syncMaxRecords': syncMaxRecords,
+          'syncPageSize': syncPageSize,
+          'authModeStrategy': authModeStrategy.rawValue,
+        },
+      );
     } on PlatformException catch (e) {
       if (e.code == "AmplifyAlreadyConfiguredException") {
         throw AmplifyAlreadyConfiguredException(

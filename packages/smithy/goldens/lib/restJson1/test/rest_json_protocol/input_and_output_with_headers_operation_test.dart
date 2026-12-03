@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.input_and_output_with_headers_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -65,8 +65,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'RestJsonInputAndOutputWithQuotedStringHeaders',
-        documentation:
-            'Tests requests with string list header bindings that require quoting',
+        documentation: 'Tests requests with string list header bindings that require quoting',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '',
@@ -440,37 +439,39 @@ void main() {
       ],
     );
   });
-  _i1.test('RestJsonInputAndOutputWithQuotedStringHeaders (response)', () async {
-    await _i2.httpResponseTest(
-      operation: InputAndOutputWithHeadersOperation(
-        region: 'us-east-1',
-        baseUri: Uri.parse('https://example.com'),
-      ),
-      testCase: const _i2.HttpResponseTestCase(
-        id: 'RestJsonInputAndOutputWithQuotedStringHeaders',
-        documentation:
-            'Tests responses with string list header bindings that require quoting',
-        protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
-        authScheme: null,
-        body: null,
-        bodyMediaType: null,
-        params: {
-          'headerStringList': ['b,c', '"def"', 'a'],
-        },
-        vendorParamsShape: null,
-        vendorParams: {},
-        headers: {'X-StringList': '"b,c", "\\"def\\"", a'},
-        forbidHeaders: [],
-        requireHeaders: [],
-        tags: [],
-        appliesTo: null,
-        code: 200,
-      ),
-      outputSerializers: const [
-        InputAndOutputWithHeadersIoRestJson1Serializer(),
-      ],
-    );
-  });
+  _i1.test(
+    'RestJsonInputAndOutputWithQuotedStringHeaders (response)',
+    () async {
+      await _i2.httpResponseTest(
+        operation: InputAndOutputWithHeadersOperation(
+          region: 'us-east-1',
+          baseUri: Uri.parse('https://example.com'),
+        ),
+        testCase: const _i2.HttpResponseTestCase(
+          id: 'RestJsonInputAndOutputWithQuotedStringHeaders',
+          documentation: 'Tests responses with string list header bindings that require quoting',
+          protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
+          authScheme: null,
+          body: null,
+          bodyMediaType: null,
+          params: {
+            'headerStringList': ['b,c', '"def"', 'a'],
+          },
+          vendorParamsShape: null,
+          vendorParams: {},
+          headers: {'X-StringList': '"b,c", "\\"def\\"", a'},
+          forbidHeaders: [],
+          requireHeaders: [],
+          tags: [],
+          appliesTo: null,
+          code: 200,
+        ),
+        outputSerializers: const [
+          InputAndOutputWithHeadersIoRestJson1Serializer(),
+        ],
+      );
+    },
+  );
   _i1.test('RestJsonInputAndOutputWithNumericHeaders (response)', () async {
     await _i2.httpResponseTest(
       operation: InputAndOutputWithHeadersOperation(
@@ -765,147 +766,110 @@ class InputAndOutputWithHeadersIoRestJson1Serializer
       }
       switch (key) {
         case 'headerString':
-          result.headerString =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.headerString = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'headerByte':
-          result.headerByte =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.headerByte = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'headerShort':
-          result.headerShort =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.headerShort = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'headerInteger':
-          result.headerInteger =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.headerInteger = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'headerLong':
-          result.headerLong =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i4.Int64),
-                  )
-                  as _i4.Int64);
+          result.headerLong = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i4.Int64),
+          ) as _i4.Int64);
         case 'headerFloat':
-          result.headerFloat =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.headerFloat = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'headerDouble':
-          result.headerDouble =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.headerDouble = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'headerTrueBool':
-          result.headerTrueBool =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.headerTrueBool = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'headerFalseBool':
-          result.headerFalseBool =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.headerFalseBool = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'headerStringList':
           result.headerStringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i5.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [FullType(String)]),
+            ) as _i5.BuiltList<String>),
           );
         case 'headerStringSet':
           result.headerStringSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(String),
-                  ]),
-                )
-                as _i5.BuiltSet<String>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [FullType(String)]),
+            ) as _i5.BuiltSet<String>),
           );
         case 'headerIntegerList':
           result.headerIntegerList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [FullType(int)]),
-                )
-                as _i5.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [FullType(int)]),
+            ) as _i5.BuiltList<int>),
           );
         case 'headerBooleanList':
           result.headerBooleanList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(bool),
-                  ]),
-                )
-                as _i5.BuiltList<bool>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [FullType(bool)]),
+            ) as _i5.BuiltList<bool>),
           );
         case 'headerTimestampList':
           result.headerTimestampList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i5.BuiltList<DateTime>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [
+                FullType(DateTime),
+              ]),
+            ) as _i5.BuiltList<DateTime>),
           );
         case 'headerEnum':
-          result.headerEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.headerEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'headerEnumList':
           result.headerEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i5.BuiltList<FooEnum>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [FullType(FooEnum)]),
+            ) as _i5.BuiltList<FooEnum>),
           );
         case 'headerIntegerEnum':
-          result.headerIntegerEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.headerIntegerEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'headerIntegerEnumList':
           result.headerIntegerEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [FullType(int)]),
-                )
-                as _i5.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [FullType(int)]),
+            ) as _i5.BuiltList<int>),
           );
       }
     }

@@ -503,8 +503,7 @@ final _$_endpointsJsonLiteral = {
                   'tags': ['fips'],
                 },
                 {
-                  'hostname':
-                      'override-variant-service.dualstack.us-west-2.new.dns.suffix',
+                  'hostname': 'override-variant-service.dualstack.us-west-2.new.dns.suffix',
                   'tags': ['dualstack'],
                 },
               ],
@@ -529,13 +528,11 @@ final _$_endpointsJsonLiteral = {
             'us-west-2': {
               'variants': [
                 {
-                  'hostname':
-                      'override-variant-dns-suffix-service-fips.us-west-2.new.dns.suffix',
+                  'hostname': 'override-variant-dns-suffix-service-fips.us-west-2.new.dns.suffix',
                   'tags': ['fips'],
                 },
                 {
-                  'hostname':
-                      'override-variant-dns-suffix-service.us-west-2.new.dns.suffix',
+                  'hostname': 'override-variant-dns-suffix-service.us-west-2.new.dns.suffix',
                   'tags': ['dualstack'],
                 },
               ],
@@ -560,13 +557,11 @@ final _$_endpointsJsonLiteral = {
             'us-west-2': {
               'variants': [
                 {
-                  'hostname':
-                      'fips.override-variant-hostname-service.us-west-2.amazonaws.com',
+                  'hostname': 'fips.override-variant-hostname-service.us-west-2.amazonaws.com',
                   'tags': ['fips'],
                 },
                 {
-                  'hostname':
-                      'override-variant-hostname-service.dualstack.us-west-2.api.aws',
+                  'hostname': 'override-variant-hostname-service.dualstack.us-west-2.api.aws',
                   'tags': ['dualstack'],
                 },
               ],
@@ -579,13 +574,11 @@ final _$_endpointsJsonLiteral = {
             'us-west-2': {
               'variants': [
                 {
-                  'hostname':
-                      'fips.override-endpoint-variant-service.us-west-2.amazonaws.com',
+                  'hostname': 'fips.override-endpoint-variant-service.us-west-2.amazonaws.com',
                   'tags': ['fips'],
                 },
                 {
-                  'hostname':
-                      'override-endpoint-variant-service.dualstack.us-west-2.amazonaws.com',
+                  'hostname': 'override-endpoint-variant-service.dualstack.us-west-2.amazonaws.com',
                   'tags': ['dualstack'],
                 },
               ],
@@ -615,8 +608,7 @@ final _$_endpointsJsonLiteral = {
             'us-west-2': {
               'variants': [
                 {
-                  'hostname':
-                      'fips.multi-variant-service.dualstack.us-west-2.new.dns.suffix',
+                  'hostname': 'fips.multi-variant-service.dualstack.us-west-2.new.dns.suffix',
                   'tags': ['fips', 'dualstack'],
                 },
               ],

@@ -80,11 +80,9 @@ class AmplifyAuthCredentialsProvider implements AWSCredentialsProvider {
 
   @override
   Future<TemporaryCredentials> resolve() async {
-    final session =
-        await Amplify.Auth.fetchAuthSession(
-              options: const FetchAuthSessionOptions(forceRefresh: false),
-            )
-            as CognitoAuthSession;
+    final session = await Amplify.Auth.fetchAuthSession(
+      options: const FetchAuthSessionOptions(forceRefresh: false),
+    ) as CognitoAuthSession;
 
     final credentials = session.credentialsResult.value;
     return TemporaryCredentials(

@@ -21,13 +21,10 @@ class StorageCategory extends AmplifyCategory<StoragePluginInterface> {
 
   P getPlugin<P extends StoragePluginInterface>(
     StoragePluginKey<P> pluginKey,
-  ) =>
-      plugins.singleWhere(
-            (p) => p is P,
-            orElse: () =>
-                throw PluginError('No plugin registered for $pluginKey'),
-          )
-          as P;
+  ) => plugins.singleWhere(
+    (p) => p is P,
+    orElse: () => throw PluginError('No plugin registered for $pluginKey'),
+  ) as P;
 
   /// {@template amplify_core.amplify_storage_category.list}
   /// Lists objects under the [path] with optional [StorageListOptions] and

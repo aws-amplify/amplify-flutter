@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_1_v2.json_protocol.json_protocol_client; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -306,10 +306,9 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     try {
       final payload =
           (await _datetimeOffsetsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.datetimeOffsets(input, context);
       const statusCode = 200;
@@ -335,12 +334,10 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _emptyOperationProtocol.contentType;
     try {
-      final payload =
-          (await _emptyOperationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+      final payload = (await _emptyOperationProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(_i1.Unit),
+      ) as _i1.Unit);
       final input = payload;
       final output = await service.emptyOperation(input, context);
       const statusCode = 200;
@@ -366,10 +363,9 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     try {
       final payload =
           (await _endpointOperationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.endpointOperation(input, context);
       const statusCode = 200;
@@ -431,10 +427,9 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     try {
       final payload =
           (await _fractionalSecondsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.fractionalSeconds(input, context);
       const statusCode = 200;
@@ -462,10 +457,9 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     try {
       final payload =
           (await _greetingWithErrorsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.greetingWithErrors(input, context);
       const statusCode = 200;
@@ -528,10 +522,9 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     try {
       final payload =
           (await _hostWithPathOperationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(_i1.Unit),
-              )
-              as _i1.Unit);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(_i1.Unit),
+          ) as _i1.Unit);
       final input = payload;
       final output = await service.hostWithPathOperation(input, context);
       const statusCode = 200;
@@ -555,12 +548,10 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _jsonEnumsProtocol.contentType;
     try {
-      final payload =
-          (await _jsonEnumsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(JsonEnumsInputOutput),
-              )
-              as JsonEnumsInputOutput);
+      final payload = (await _jsonEnumsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(JsonEnumsInputOutput),
+      ) as JsonEnumsInputOutput);
       final input = JsonEnumsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -590,12 +581,10 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _jsonIntEnumsProtocol.contentType;
     try {
-      final payload =
-          (await _jsonIntEnumsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(JsonIntEnumsInputOutput),
-              )
-              as JsonIntEnumsInputOutput);
+      final payload = (await _jsonIntEnumsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(JsonIntEnumsInputOutput),
+      ) as JsonIntEnumsInputOutput);
       final input = JsonIntEnumsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -624,12 +613,10 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _jsonUnionsProtocol.contentType;
     try {
-      final payload =
-          (await _jsonUnionsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(UnionInputOutput),
-              )
-              as UnionInputOutput);
+      final payload = (await _jsonUnionsProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(UnionInputOutput),
+      ) as UnionInputOutput);
       final input = UnionInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -661,10 +648,9 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     try {
       final payload =
           (await _kitchenSinkOperationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(KitchenSink),
-              )
-              as KitchenSink);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(KitchenSink),
+          ) as KitchenSink);
       final input = KitchenSink.fromRequest(payload, awsRequest, labels: {});
       final output = await service.kitchenSinkOperation(input, context);
       const statusCode = 200;
@@ -714,12 +700,10 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     context.response.headers['Content-Type'] =
         _nullOperationProtocol.contentType;
     try {
-      final payload =
-          (await _nullOperationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(NullOperationInputOutput),
-              )
-              as NullOperationInputOutput);
+      final payload = (await _nullOperationProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(NullOperationInputOutput),
+      ) as NullOperationInputOutput);
       final input = NullOperationInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -797,12 +781,9 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     try {
       final payload =
           (await _putAndGetInlineDocumentsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  PutAndGetInlineDocumentsInputOutput,
-                ),
-              )
-              as PutAndGetInlineDocumentsInputOutput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(PutAndGetInlineDocumentsInputOutput),
+          ) as PutAndGetInlineDocumentsInputOutput);
       final input = PutAndGetInlineDocumentsInputOutput.fromRequest(
         payload,
         awsRequest,
@@ -835,10 +816,9 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     try {
       final payload =
           (await _putWithContentEncodingProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(PutWithContentEncodingInput),
-              )
-              as PutWithContentEncodingInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(PutWithContentEncodingInput),
+          ) as PutWithContentEncodingInput);
       final input = PutWithContentEncodingInput.fromRequest(
         payload,
         awsRequest,
@@ -869,12 +849,9 @@ class _JsonProtocolServer extends _i1.HttpServer<JsonProtocolServerBase> {
     try {
       final payload =
           (await _simpleScalarPropertiesProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  SimpleScalarPropertiesInputOutput,
-                ),
-              )
-              as SimpleScalarPropertiesInputOutput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(SimpleScalarPropertiesInputOutput),
+          ) as SimpleScalarPropertiesInputOutput);
       final input = SimpleScalarPropertiesInputOutput.fromRequest(
         payload,
         awsRequest,

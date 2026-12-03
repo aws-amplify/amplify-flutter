@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v1.rest_xml_protocol.operation.timestamp_format_headers_operation; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -83,19 +83,19 @@ class TimestampFormatHeadersOperation
           ).format(_i1.TimestampFormat.epochSeconds).toString();
         }
         if (input.memberHttpDate != null) {
-          b.headers['X-memberHttpDate'] = _i1.Timestamp(
-            input.memberHttpDate!,
-          ).format(_i1.TimestampFormat.httpDate).toString();
+          b.headers['X-memberHttpDate'] = _i1.Timestamp(input.memberHttpDate!)
+              .format(_i1.TimestampFormat.httpDate)
+              .toString();
         }
         if (input.memberDateTime != null) {
-          b.headers['X-memberDateTime'] = _i1.Timestamp(
-            input.memberDateTime!,
-          ).format(_i1.TimestampFormat.dateTime).toString();
+          b.headers['X-memberDateTime'] = _i1.Timestamp(input.memberDateTime!)
+              .format(_i1.TimestampFormat.dateTime)
+              .toString();
         }
         if (input.defaultFormat != null) {
-          b.headers['X-defaultFormat'] = _i1.Timestamp(
-            input.defaultFormat!,
-          ).format(_i1.TimestampFormat.httpDate).toString();
+          b.headers['X-defaultFormat'] = _i1.Timestamp(input.defaultFormat!)
+              .format(_i1.TimestampFormat.httpDate)
+              .toString();
         }
         if (input.targetEpochSeconds != null) {
           b.headers['X-targetEpochSeconds'] = _i1.Timestamp(
@@ -103,14 +103,14 @@ class TimestampFormatHeadersOperation
           ).format(_i1.TimestampFormat.epochSeconds).toString();
         }
         if (input.targetHttpDate != null) {
-          b.headers['X-targetHttpDate'] = _i1.Timestamp(
-            input.targetHttpDate!,
-          ).format(_i1.TimestampFormat.httpDate).toString();
+          b.headers['X-targetHttpDate'] = _i1.Timestamp(input.targetHttpDate!)
+              .format(_i1.TimestampFormat.httpDate)
+              .toString();
         }
         if (input.targetDateTime != null) {
-          b.headers['X-targetDateTime'] = _i1.Timestamp(
-            input.targetDateTime!,
-          ).format(_i1.TimestampFormat.dateTime).toString();
+          b.headers['X-targetDateTime'] = _i1.Timestamp(input.targetDateTime!)
+              .format(_i1.TimestampFormat.dateTime)
+              .toString();
         }
       });
 

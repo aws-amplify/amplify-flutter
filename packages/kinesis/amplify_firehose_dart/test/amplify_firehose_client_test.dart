@@ -24,15 +24,12 @@ void main() {
 
     setUp(() {
       mockRecordClient = _MockRecordClient();
-      when(
-        () => mockRecordClient.record(any()),
-      ).thenAnswer((_) async => const RecordData());
-      when(
-        () => mockRecordClient.flush(),
-      ).thenAnswer((_) async => const FlushData());
-      when(
-        () => mockRecordClient.clearCache(),
-      ).thenAnswer((_) async => const ClearCacheData());
+      when(() => mockRecordClient.record(any()))
+          .thenAnswer((_) async => const RecordData());
+      when(() => mockRecordClient.flush())
+          .thenAnswer((_) async => const FlushData());
+      when(() => mockRecordClient.clearCache())
+          .thenAnswer((_) async => const ClearCacheData());
       when(() => mockRecordClient.close()).thenAnswer((_) async {});
     });
 
@@ -122,9 +119,8 @@ void main() {
 
     group('flush()', () {
       test('delegates to RecordClient', () async {
-        when(
-          () => mockRecordClient.flush(),
-        ).thenAnswer((_) async => const FlushData(recordsFlushed: 5));
+        when(() => mockRecordClient.flush())
+            .thenAnswer((_) async => const FlushData(recordsFlushed: 5));
         final client = AmplifyFirehoseClient.withRecordClient(
           recordClient: mockRecordClient,
         );
@@ -150,9 +146,8 @@ void main() {
 
     group('clearCache()', () {
       test('delegates to RecordClient', () async {
-        when(
-          () => mockRecordClient.clearCache(),
-        ).thenAnswer((_) async => const ClearCacheData(recordsCleared: 3));
+        when(() => mockRecordClient.clearCache())
+            .thenAnswer((_) async => const ClearCacheData(recordsCleared: 3));
         final client = AmplifyFirehoseClient.withRecordClient(
           recordClient: mockRecordClient,
         );

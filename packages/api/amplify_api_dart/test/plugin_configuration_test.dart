@@ -67,35 +67,29 @@ void main() {
   );
 
   group('AmplifyAPI plugin configuration', () {
-    test(
-      'should register an API key auth provider when the configuration has an API key',
-      () async {
-        final plugin = AmplifyAPIDart();
-        await plugin.configure(
-          authProviderRepo: authProviderRepo,
-          config: amplifyOutputs,
-        );
-        final apiKeyAuthProvider = authProviderRepo.getAuthProvider(
-          APIAuthorizationType.apiKey.authProviderToken,
-        );
-        expect(apiKeyAuthProvider, isA<AppSyncApiKeyAuthProvider>());
-      },
-    );
+    test('should register an API key auth provider when the configuration has an API key', () async {
+      final plugin = AmplifyAPIDart();
+      await plugin.configure(
+        authProviderRepo: authProviderRepo,
+        config: amplifyOutputs,
+      );
+      final apiKeyAuthProvider = authProviderRepo.getAuthProvider(
+        APIAuthorizationType.apiKey.authProviderToken,
+      );
+      expect(apiKeyAuthProvider, isA<AppSyncApiKeyAuthProvider>());
+    });
 
-    test(
-      'should register an API key auth provider when the configuration has an API key and IAM is default auth mode',
-      () async {
-        final plugin = AmplifyAPIDart();
-        await plugin.configure(
-          authProviderRepo: authProviderRepo,
-          config: amplifyOutputsIamWithApiKey,
-        );
-        final apiKeyAuthProvider = authProviderRepo.getAuthProvider(
-          APIAuthorizationType.apiKey.authProviderToken,
-        );
-        expect(apiKeyAuthProvider, isA<AppSyncApiKeyAuthProvider>());
-      },
-    );
+    test('should register an API key auth provider when the configuration has an API key and IAM is default auth mode', () async {
+      final plugin = AmplifyAPIDart();
+      await plugin.configure(
+        authProviderRepo: authProviderRepo,
+        config: amplifyOutputsIamWithApiKey,
+      );
+      final apiKeyAuthProvider = authProviderRepo.getAuthProvider(
+        APIAuthorizationType.apiKey.authProviderToken,
+      );
+      expect(apiKeyAuthProvider, isA<AppSyncApiKeyAuthProvider>());
+    });
 
     test(
       'should register an OIDC auth provider when passed to plugin',
@@ -147,18 +141,16 @@ void main() {
       },
     );
 
-    test(
-      'should configure an HTTP client for GraphQL that authorizes with auth providers and adds user-agent',
-      () async {
-        final plugin = AmplifyAPIDart(
-          options: APIPluginOptions(baseHttpClient: _mockGqlClient),
-        );
-        await plugin.configure(
-          authProviderRepo: authProviderRepo,
-          config: amplifyOutputs,
-        );
+    test('should configure an HTTP client for GraphQL that authorizes with auth providers and adds user-agent', () async {
+      final plugin = AmplifyAPIDart(
+        options: APIPluginOptions(baseHttpClient: _mockGqlClient),
+      );
+      await plugin.configure(
+        authProviderRepo: authProviderRepo,
+        config: amplifyOutputs,
+      );
 
-        const graphQLDocument = '''query TestQuery {
+      const graphQLDocument = '''query TestQuery {
           listBlogs {
             items {
               id
@@ -167,29 +159,25 @@ void main() {
             }
           }
         }''';
-        final request = GraphQLRequest<String>(
-          document: graphQLDocument,
-          variables: {},
-        );
-        await plugin.query(request: request).response;
-        // no assertion here because assertion implemented in mock HTTP client
-      },
-    );
+      final request = GraphQLRequest<String>(
+        document: graphQLDocument,
+        variables: {},
+      );
+      await plugin.query(request: request).response;
+      // no assertion here because assertion implemented in mock HTTP client
+    });
 
-    test(
-      'should configure an HTTP client for REST that authorizes with auth providers and adds user-agent',
-      () async {
-        final plugin = AmplifyAPIDart(
-          options: APIPluginOptions(baseHttpClient: _mockRestClient),
-        );
-        await plugin.configure(
-          authProviderRepo: authProviderRepo,
-          config: amplifyOutputs,
-        );
+    test('should configure an HTTP client for REST that authorizes with auth providers and adds user-agent', () async {
+      final plugin = AmplifyAPIDart(
+        options: APIPluginOptions(baseHttpClient: _mockRestClient),
+      );
+      await plugin.configure(
+        authProviderRepo: authProviderRepo,
+        config: amplifyOutputs,
+      );
 
-        await plugin.get('/items').response;
-        // no assertion here because assertion implemented in mock HTTP client
-      },
-    );
+      await plugin.get('/items').response;
+      // no assertion here because assertion implemented in mock HTTP client
+    });
   });
 }

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.http_request_with_regex_literal_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -20,8 +20,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'RestJsonToleratesRegexCharsInSegments',
-        documentation:
-            'Path matching is not broken by regex expressions in literal segments',
+        documentation: 'Path matching is not broken by regex expressions in literal segments',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '',
@@ -79,12 +78,10 @@ class HttpRequestWithRegexLiteralInputRestJson1Serializer
       }
       switch (key) {
         case 'str':
-          result.str =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.str = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

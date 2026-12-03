@@ -14,8 +14,7 @@ abstract class AWSOperation<T extends Object?>
     with AWSDebuggable, AWSLoggerMixin
     implements Cancelable, Closeable {
   /// Creates an [AWSOperation] from a [CancelableOperation].
-  AWSOperation(this.operation, {FutureOr<void> Function()? onCancel})
-    : _onCancel = onCancel;
+  AWSOperation(this.operation, {this._onCancel});
 
   /// A unique identifier for the operation.
   final String id = uuid();

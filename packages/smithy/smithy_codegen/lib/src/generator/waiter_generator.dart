@@ -173,9 +173,9 @@ class WaiterGenerator extends LibraryGenerator<OperationShape>
                             ..requiredParameters.add(
                               Parameter((p) => p..name = 'el'),
                             )
-                            ..body = refer(
-                              'el',
-                            ).equalTo(literalString(matcher.expected)).code,
+                            ..body = refer('el')
+                                .equalTo(literalString(matcher.expected))
+                                .code,
                         ).closure,
                       ]),
                     ),

@@ -21,55 +21,40 @@ class S3DownloadTask {
   /// {@macro amplify_storage_s3_dart.download_task}
   ///
   /// {@template amplify_storage_s3_dart.download_task.pre_start}
-  /// [preStart] is a function to run before starting the download task,
-  /// can be used as a precondition check. This function can throw exception
-  /// to terminate the download task, the exception will be forwarded to the
-  /// [result] Future.
+  /// `preStart` runs before the download and may enforce a precondition. If it
+  /// throws an exception, [result] completes with it.
   /// {@endtemplate}
   ///
   /// {@template amplify_storage_s3_dart.download_task.on_progress}
-  /// [onProgress] is a function to receive [S3TransferProgress].
+  /// `onProgress` receives transfer progress updates.
   /// {@endtemplate}
   ///
   /// {@template amplify_storage_s3_dart.download_task.on_receiving_bytes}
-  /// [onData] is a function to receive bytes from download response
-  /// body stream.
+  /// `onData` receives bytes from the download response body.
   /// {@endtemplate}
   ///
   /// {@template amplify_storage_s3_dart.download_task.on_done}
-  /// [onDone] is a function to run when the download response body stream is
-  /// completed. This function can throw exception, which will be forwarded
-  /// to the [result] future.
+  /// `onDone` runs after the response body stream completes. If it throws an
+  /// exception, [result] completes with it.
   /// {@endtemplate}
   ///
   /// {@template amplify_storage_s3_dart.download_task.on_error}
-  /// [onError] is a function to run when an error occurred during download.
-  /// This function doesn't handle the actual error, but only serves as a job
-  /// cleaner.
+  /// `onError` performs cleanup after a download error; it does not handle the
+  /// error.
   /// {@endtemplate}
   S3DownloadTask({
-    required s3.S3Client s3Client,
-    required smithy_aws.S3ClientConfig defaultS3ClientConfig,
-    required S3PathResolver pathResolver,
-    required String bucket,
-    required StoragePath path,
+    required this._s3Client,
+    required this._defaultS3ClientConfig,
+    required this._pathResolver,
+    required this._bucket,
+    required this._path,
     required StorageDownloadDataOptions options,
-    FutureOr<void> Function()? preStart,
-    void Function(S3TransferProgress)? onProgress,
-    void Function(List<int>)? onData,
-    FutureOr<void> Function()? onDone,
-    FutureOr<void> Function()? onError,
+    this._preStart,
+    this._onProgress,
+    this._onData,
+    this._onDone,
+    this._onError,
   }) : _downloadCompleter = Completer<S3Item>(),
-       _s3Client = s3Client,
-       _defaultS3ClientConfig = defaultS3ClientConfig,
-       _pathResolver = pathResolver,
-       _bucket = bucket,
-       _path = path,
-       _preStart = preStart,
-       _onProgress = onProgress,
-       _onData = onData,
-       _onDone = onDone,
-       _onError = onError,
        _downloadedBytesSize = 0,
        _s3PluginOptions =
            options.pluginOptions as S3DownloadDataPluginOptions? ??

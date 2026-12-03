@@ -107,12 +107,10 @@ class _$SrpDevicePasswordVerifierMessageSerializer
                   as String;
           break;
         case 'clientSecret':
-          result.clientSecret =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.clientSecret = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'deviceSecrets':
           result.deviceSecrets =

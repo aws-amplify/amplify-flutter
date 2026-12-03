@@ -4,7 +4,7 @@
 import 'package:amplify_authenticator/amplify_authenticator.dart';
 import 'package:amplify_authenticator/src/l10n/authenticator_localizations.dart';
 import 'package:amplify_authenticator/src/l10n/resolver.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 enum MessageResolverKeyType { codeSent, copySucceeded, copyFailed }
 

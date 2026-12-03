@@ -13,11 +13,7 @@ import 'package:amplify_record_cache_dart/amplify_record_cache_dart.dart';
 /// {@endtemplate}
 class FirehoseSender implements Sender {
   /// {@macro amplify_firehose.firehose_sender}
-  FirehoseSender({
-    required sdk.FirehoseClient firehoseClient,
-    required int maxRetries,
-  }) : _firehoseClient = firehoseClient,
-       _maxRetries = maxRetries;
+  FirehoseSender({required this._firehoseClient, required this._maxRetries});
 
   final sdk.FirehoseClient _firehoseClient;
   final int _maxRetries;

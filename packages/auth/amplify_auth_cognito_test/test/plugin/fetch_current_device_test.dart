@@ -56,16 +56,13 @@ void main() {
         plugin.stateMachine.addInstance<CognitoIdentityProviderClient>(mockIdp);
       });
 
-      test(
-        'return the current device where the current device id is equal to the local device id',
-        () async {
-          final secrets = await repo.get(username);
-          final currentDeviceKey = secrets?.deviceKey;
-          expect(currentDeviceKey, isNotNull);
-          final currentDevice = await plugin.fetchCurrentDevice();
-          expect(currentDeviceKey, currentDevice.id);
-        },
-      );
+      test('return the current device where the current device id is equal to the local device id', () async {
+        final secrets = await repo.get(username);
+        final currentDeviceKey = secrets?.deviceKey;
+        expect(currentDeviceKey, isNotNull);
+        final currentDevice = await plugin.fetchCurrentDevice();
+        expect(currentDeviceKey, currentDevice.id);
+      });
 
       test(
         'throw a DeviceNotTrackedException when current device key is null',

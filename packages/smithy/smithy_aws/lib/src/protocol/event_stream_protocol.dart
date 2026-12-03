@@ -19,10 +19,9 @@ class EventStreamProtocol<InputPayload, Input, OutputPayload, Output>
   @override
   Future<OutputPayload> deserialize(Stream<List<int>> response) async {
     return serializers.deserialize(
-          response,
-          specifiedType: FullType(OutputPayload),
-        )
-        as OutputPayload;
+      response,
+      specifiedType: FullType(OutputPayload),
+    ) as OutputPayload;
   }
 
   @override

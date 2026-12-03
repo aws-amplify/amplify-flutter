@@ -73,9 +73,8 @@ class AWSStreamedHttpResponse extends AWSBaseHttpResponse {
   AWSStreamedHttpResponse({
     required super.statusCode,
     super.headers,
-    required Stream<List<int>> body,
-  }) : _body = body,
-       super._();
+    required this._body,
+  }) : super._();
 
   /// Handles splitting [_body] into multiple single-subscription streams.
   StreamSplitter<List<int>>? _splitter;

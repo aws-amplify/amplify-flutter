@@ -9,8 +9,8 @@ import 'package:amplify_auth_cognito_example/screens/update_user_attributes.dart
 import 'package:amplify_auth_cognito_example/screens/view_user_attributes.dart';
 import 'package:amplify_authenticator/amplify_authenticator.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'amplifyconfiguration.dart';
 

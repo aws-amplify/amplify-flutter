@@ -29,11 +29,11 @@ class QuerySnapshot<T extends Model> {
   }
 
   const QuerySnapshot._({
-    required SortedList<T> sortedList,
+    required this._sortedList,
     required this.isSynced,
     this.where,
     this.sortBy,
-  }) : _sortedList = sortedList;
+  });
 
   // A list of models sorted according to the value provided for sortBy
   final SortedList<T> _sortedList;

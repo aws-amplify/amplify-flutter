@@ -10,10 +10,8 @@
     kotlinOptions: KotlinOptions(
       package: 'com.amazonaws.amplify.amplify_auth_cognito',
     ),
-    kotlinOut:
-        'android/src/main/kotlin/com/amazonaws/amplify/amplify_auth_cognito/pigeons/NativeAuthPluginBindingsPigeon.kt',
-    swiftOut:
-        'darwin/amplify_auth_cognito/Sources/amplify_auth_cognito/messages.g.swift',
+    kotlinOut: 'android/src/main/kotlin/com/amazonaws/amplify/amplify_auth_cognito/pigeons/NativeAuthPluginBindingsPigeon.kt',
+    swiftOut: 'darwin/amplify_auth_cognito/Sources/amplify_auth_cognito/messages.g.swift',
   ),
 )
 library;

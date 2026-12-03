@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.test_payload_structure_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -156,19 +156,16 @@ class TestPayloadStructureInputOutputRestJson1Serializer
       }
       switch (key) {
         case 'testId':
-          result.testId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.testId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'payloadConfig':
           result.payloadConfig.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(PayloadConfig),
-                )
-                as PayloadConfig),
+              value,
+              specifiedType: const FullType(PayloadConfig),
+            ) as PayloadConfig),
           );
       }
     }
@@ -215,12 +212,10 @@ class PayloadConfigRestJson1Serializer
       }
       switch (key) {
         case 'data':
-          result.data =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.data = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 

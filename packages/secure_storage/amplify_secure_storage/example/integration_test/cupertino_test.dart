@@ -118,15 +118,12 @@ void main() {
         storage1.removeAll();
         storage2.removeAll();
       });
-      test(
-        'read returns null when reading keys with a different kSecAttrAccessible value',
-        () async {
-          storage1.write(key: key1, value: value1);
+      test('read returns null when reading keys with a different kSecAttrAccessible value', () async {
+        storage1.write(key: key1, value: value1);
 
-          expect(storage1.read(key: key1), value1);
-          expect(storage2.read(key: key1), isNull);
-        },
-      );
+        expect(storage1.read(key: key1), value1);
+        expect(storage2.read(key: key1), isNull);
+      });
 
       test(
         'delete can delete keys regardless of the kSecAttrAccessible value',
@@ -158,20 +155,17 @@ void main() {
         },
       );
 
-      test(
-        'write will overwrite values stored with a different kSecAttrAccessible value',
-        () async {
-          storage1.write(key: key1, value: value1);
+      test('write will overwrite values stored with a different kSecAttrAccessible value', () async {
+        storage1.write(key: key1, value: value1);
 
-          expect(storage1.read(key: key1), value1);
-          expect(storage2.read(key: key1), isNull);
+        expect(storage1.read(key: key1), value1);
+        expect(storage2.read(key: key1), isNull);
 
-          storage2.write(key: key1, value: value1);
+        storage2.write(key: key1, value: value1);
 
-          expect(storage1.read(key: key1), isNull);
-          expect(storage2.read(key: key1), value1);
-        },
-      );
+        expect(storage1.read(key: key1), isNull);
+        expect(storage2.read(key: key1), value1);
+      });
     },
   );
 }

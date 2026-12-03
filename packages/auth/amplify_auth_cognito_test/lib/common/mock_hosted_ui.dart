@@ -8,18 +8,16 @@ import 'package:amplify_auth_cognito_dart/src/flows/hosted_ui/hosted_ui_platform
     if (dart.library.io) 'package:amplify_auth_cognito_dart/src/flows/hosted_ui/hosted_ui_platform_io.dart';
 import 'package:amplify_core/amplify_core.dart';
 
-typedef SignInFn =
-    Future<void> Function(
-      HostedUiPlatform platform,
-      CognitoSignInWithWebUIPluginOptions options,
-      AuthProvider? provider,
-    );
+typedef SignInFn = Future<void> Function(
+  HostedUiPlatform platform,
+  CognitoSignInWithWebUIPluginOptions options,
+  AuthProvider? provider,
+);
 
-typedef SignOutFn =
-    Future<void> Function(
-      HostedUiPlatform platform,
-      CognitoSignInWithWebUIPluginOptions options,
-    );
+typedef SignOutFn = Future<void> Function(
+  HostedUiPlatform platform,
+  CognitoSignInWithWebUIPluginOptions options,
+);
 
 HostedUiPlatformFactory createHostedUiFactory({
   required SignInFn signIn,
@@ -37,10 +35,9 @@ HostedUiPlatformFactory createHostedUiFactory({
 class MockHostedUiPlatform extends HostedUiPlatformImpl {
   MockHostedUiPlatform(
     super.dependencyManager, {
-    required SignInFn signIn,
-    required SignOutFn signOut,
-  }) : _signIn = signIn,
-       _signOut = signOut;
+    required this._signIn,
+    required this._signOut,
+  });
 
   final SignInFn _signIn;
   final SignOutFn _signOut;

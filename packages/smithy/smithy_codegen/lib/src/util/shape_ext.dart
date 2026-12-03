@@ -569,9 +569,8 @@ extension OperationShapeUtil on OperationShape {
 
       if (b.outputTokenPath != null) {
         b.outputToken.replace(
-          outputShape(
-            context,
-          ).parsePathToExpression(context, b.outputTokenPath!),
+          outputShape(context)
+              .parsePathToExpression(context, b.outputTokenPath!),
         );
       }
 

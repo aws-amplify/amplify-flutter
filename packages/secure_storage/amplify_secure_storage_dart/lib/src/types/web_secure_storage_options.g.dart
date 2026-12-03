@@ -85,12 +85,10 @@ class _$WebSecureStorageOptionsSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'databaseName':
-          result.databaseName =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.databaseName = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'persistenceOption':
           result.persistenceOption =

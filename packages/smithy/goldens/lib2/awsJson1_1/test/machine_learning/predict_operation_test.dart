@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_json1_1_v2.machine_learning.test.predict_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -33,12 +33,10 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'MachinelearningPredictEndpoint',
-        documentation:
-            'MachineLearning\'s api makes use of generated endpoints that the\ncustomer is then expected to use for the Predict operation. Having\nto alter the endpoint for a specific operation would be cumbersome,\nso an AWS client should be able to do it for them.',
+        documentation: 'MachineLearning\'s api makes use of generated endpoints that the\ncustomer is then expected to use for the Predict operation. Having\nto alter the endpoint for a specific operation would be cumbersome,\nso an AWS client should be able to do it for them.',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{"MLModelId": "foo", "Record": {}, "PredictEndpoint": "https://custom.example.com/"}',
+        body: '{"MLModelId": "foo", "Record": {}, "PredictEndpoint": "https://custom.example.com/"}',
         bodyMediaType: 'application/json',
         params: {
           'MLModelId': 'foo',
@@ -94,30 +92,25 @@ class PredictInputAwsJson11Serializer
       }
       switch (key) {
         case 'MLModelId':
-          result.mlModelId =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.mlModelId = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Record':
           result.record.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i5.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i5.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i5.BuiltMap<String, String>),
           );
         case 'PredictEndpoint':
-          result.predictEndpoint =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.predictEndpoint = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -165,10 +158,9 @@ class PredictOutputAwsJson11Serializer
         case 'Prediction':
           result.prediction.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(Prediction),
-                )
-                as Prediction),
+              value,
+              specifiedType: const FullType(Prediction),
+            ) as Prediction),
           );
       }
     }
@@ -215,40 +207,34 @@ class PredictionAwsJson11Serializer
       }
       switch (key) {
         case 'predictedLabel':
-          result.predictedLabel =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.predictedLabel = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'predictedValue':
-          result.predictedValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.predictedValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'predictedScores':
           result.predictedScores.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltMap, [
-                    FullType(String),
-                    FullType(double),
-                  ]),
-                )
-                as _i5.BuiltMap<String, double>),
+              value,
+              specifiedType: const FullType(_i5.BuiltMap, [
+                FullType(String),
+                FullType(double),
+              ]),
+            ) as _i5.BuiltMap<String, double>),
           );
         case 'details':
           result.details.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltMap, [
-                    FullType(DetailsAttributes),
-                    FullType(String),
-                  ]),
-                )
-                as _i5.BuiltMap<DetailsAttributes, String>),
+              value,
+              specifiedType: const FullType(_i5.BuiltMap, [
+                FullType(DetailsAttributes),
+                FullType(String),
+              ]),
+            ) as _i5.BuiltMap<DetailsAttributes, String>),
           );
       }
     }
@@ -296,19 +282,15 @@ class InternalServerExceptionAwsJson11Serializer
       }
       switch (key) {
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'code':
-          result.code =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.code = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 
@@ -355,19 +337,15 @@ class InvalidInputExceptionAwsJson11Serializer
       }
       switch (key) {
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'code':
-          result.code =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.code = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 
@@ -414,19 +392,15 @@ class LimitExceededExceptionAwsJson11Serializer
       }
       switch (key) {
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'code':
-          result.code =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.code = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 
@@ -473,12 +447,10 @@ class PredictorNotMountedExceptionAwsJson11Serializer
       }
       switch (key) {
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -525,19 +497,15 @@ class ResourceNotFoundExceptionAwsJson11Serializer
       }
       switch (key) {
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'code':
-          result.code =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.code = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 

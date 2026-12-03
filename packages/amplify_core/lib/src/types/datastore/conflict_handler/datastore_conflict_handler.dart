@@ -4,8 +4,9 @@
 import 'package:amplify_core/amplify_core.dart';
 import 'package:meta/meta.dart';
 
-typedef DataStoreConflictHandler =
-    ConflictResolutionDecision Function(ConflictData);
+typedef DataStoreConflictHandler = ConflictResolutionDecision Function(
+  ConflictData,
+);
 
 @immutable
 class ConflictData {

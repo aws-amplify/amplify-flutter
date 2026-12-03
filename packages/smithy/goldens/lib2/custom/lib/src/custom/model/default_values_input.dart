@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library custom_v2.custom.model.default_values_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -203,152 +203,116 @@ class DefaultValuesInputRestJson1Serializer
       }
       switch (key) {
         case 'nullifiedDefaultBool':
-          result.nullifiedDefaultBool =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.nullifiedDefaultBool = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'nullifiedDefaultEnum':
-          result.nullifiedDefaultEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DefaultEnum),
-                  )
-                  as DefaultEnum);
+          result.nullifiedDefaultEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DefaultEnum),
+          ) as DefaultEnum);
         case 'nullifiedDefaultInt':
-          result.nullifiedDefaultInt =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.nullifiedDefaultInt = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'nullifiedDefaultList':
           result.nullifiedDefaultList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [FullType(String)]),
+            ) as _i3.BuiltList<String>),
           );
         case 'nullifiedDefaultMap':
           result.nullifiedDefaultMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i3.BuiltMap<String, String>),
           );
         case 'nullifiedDefaultString':
-          result.nullifiedDefaultString =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.nullifiedDefaultString = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'optionalDefaultBool':
-          result.optionalDefaultBool =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.optionalDefaultBool = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'optionalDefaultEnum':
-          result.optionalDefaultEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DefaultEnum),
-                  )
-                  as DefaultEnum);
+          result.optionalDefaultEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DefaultEnum),
+          ) as DefaultEnum);
         case 'optionalDefaultInt':
-          result.optionalDefaultInt =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.optionalDefaultInt = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'optionalDefaultList':
           result.optionalDefaultList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [FullType(String)]),
+            ) as _i3.BuiltList<String>),
           );
         case 'optionalDefaultMap':
           result.optionalDefaultMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i3.BuiltMap<String, String>),
           );
         case 'optionalDefaultString':
-          result.optionalDefaultString =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.optionalDefaultString = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'requiredDefaultBool':
-          result.requiredDefaultBool =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.requiredDefaultBool = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'requiredDefaultEnum':
-          result.requiredDefaultEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DefaultEnum),
-                  )
-                  as DefaultEnum);
+          result.requiredDefaultEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DefaultEnum),
+          ) as DefaultEnum);
         case 'requiredDefaultInt':
-          result.requiredDefaultInt =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.requiredDefaultInt = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'requiredDefaultList':
           result.requiredDefaultList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltList, [FullType(String)]),
+            ) as _i3.BuiltList<String>),
           );
         case 'requiredDefaultMap':
           result.requiredDefaultMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i3.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i3.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i3.BuiltMap<String, String>),
           );
         case 'requiredDefaultString':
-          result.requiredDefaultString =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.requiredDefaultString = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

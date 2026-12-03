@@ -334,9 +334,9 @@ class GenerateSdkCommand extends AmplifyCommand with GlobOptions {
             ..modifier = FieldModifier.constant
             ..docs.addAll([if (title != null) '/// $title'])
             ..name = serviceName
-            ..assignment = refer(
-              'AWSService',
-            ).constInstance([literalString(sigV4Service)]).code,
+            ..assignment = refer('AWSService')
+                .constInstance([literalString(sigV4Service)])
+                .code,
         ),
       );
     }

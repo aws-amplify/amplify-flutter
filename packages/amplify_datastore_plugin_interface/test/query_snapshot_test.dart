@@ -36,119 +36,104 @@ void main() {
             expect(updatedSnapshot.items.last, newBlog);
           });
 
-          test(
-            'returns a QuerySnapshot with an updated item if the item already exists',
-            () async {
-              final blog = Blog(name: 'new blog');
+          test('returns a QuerySnapshot with an updated item if the item already exists', () async {
+            final blog = Blog(name: 'new blog');
 
-              final subscriptionEvent = SubscriptionEvent(
-                item: blog,
-                modelType: Blog.classType,
-                eventType: EventType.create,
-              );
+            final subscriptionEvent = SubscriptionEvent(
+              item: blog,
+              modelType: Blog.classType,
+              eventType: EventType.create,
+            );
 
-              final updatedSnapshot = snapshot.withSubscriptionEvent(
-                event: subscriptionEvent,
-              );
+            final updatedSnapshot = snapshot.withSubscriptionEvent(
+              event: subscriptionEvent,
+            );
 
-              expect(updatedSnapshot.items.contains(blog), isTrue);
+            expect(updatedSnapshot.items.contains(blog), isTrue);
 
-              final updatedBlog = blog.copyWith(name: 'updated name');
+            final updatedBlog = blog.copyWith(name: 'updated name');
 
-              final subscriptionEvent2 = SubscriptionEvent(
-                item: updatedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.create,
-              );
+            final subscriptionEvent2 = SubscriptionEvent(
+              item: updatedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.create,
+            );
 
-              final updatedSnapshot2 = updatedSnapshot.withSubscriptionEvent(
-                event: subscriptionEvent2,
-              );
+            final updatedSnapshot2 = updatedSnapshot.withSubscriptionEvent(
+              event: subscriptionEvent2,
+            );
 
-              expect(updatedSnapshot2.items.contains(updatedBlog), isTrue);
-              expect(updatedSnapshot2.items.contains(blog), isFalse);
-            },
-          );
+            expect(updatedSnapshot2.items.contains(updatedBlog), isTrue);
+            expect(updatedSnapshot2.items.contains(blog), isFalse);
+          });
         });
 
         group('update event', () {
-          test(
-            'returns a QuerySnapshot with one updated item if event.item is in snapshot.items',
-            () async {
-              Blog updatedBlog = blogs[2].copyWith(name: 'updated blog');
+          test('returns a QuerySnapshot with one updated item if event.item is in snapshot.items', () async {
+            Blog updatedBlog = blogs[2].copyWith(name: 'updated blog');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: updatedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.update,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: updatedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.update,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length);
-              expect(updatedSnapshot.items[2], updatedBlog);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length);
+            expect(updatedSnapshot.items[2], updatedBlog);
+          });
 
-          test(
-            'returns a QuerySnapshot with one new if event.item is not in snapshot.items',
-            () async {
-              Blog updatedBlog = Blog(name: 'updated blog');
+          test('returns a QuerySnapshot with one new if event.item is not in snapshot.items', () async {
+            Blog updatedBlog = Blog(name: 'updated blog');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: updatedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.update,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: updatedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.update,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length + 1);
-              expect(updatedSnapshot.items.last, updatedBlog);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length + 1);
+            expect(updatedSnapshot.items.last, updatedBlog);
+          });
         });
 
         group('delete event', () {
-          test(
-            'returns a QuerySnapshot with one item removed if event.item is in snapshot.items',
-            () async {
-              Blog deletedBlog = snapshot.items[2];
+          test('returns a QuerySnapshot with one item removed if event.item is in snapshot.items', () async {
+            Blog deletedBlog = snapshot.items[2];
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: deletedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.delete,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: deletedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.delete,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length - 1);
-              expect(updatedSnapshot.items.contains(deletedBlog), isFalse);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length - 1);
+            expect(updatedSnapshot.items.contains(deletedBlog), isFalse);
+          });
 
-          test(
-            'returns the original snapshot if event.item is not in snapshot.items',
-            () async {
-              Blog deletedBlog = Blog(name: 'other blog');
+          test('returns the original snapshot if event.item is not in snapshot.items', () async {
+            Blog deletedBlog = Blog(name: 'other blog');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: deletedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.delete,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: deletedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.delete,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length);
-              expect(updatedSnapshot, snapshot);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length);
+            expect(updatedSnapshot, snapshot);
+          });
         });
       });
 
@@ -165,162 +150,138 @@ void main() {
         });
 
         group('create event', () {
-          test(
-            'returns a QuerySnapshot with one new item if event.item matches the predicate',
-            () async {
-              Blog newBlog = Blog(name: 'new blog');
+          test('returns a QuerySnapshot with one new item if event.item matches the predicate', () async {
+            Blog newBlog = Blog(name: 'new blog');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: newBlog,
-                modelType: Blog.classType,
-                eventType: EventType.create,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: newBlog,
+              modelType: Blog.classType,
+              eventType: EventType.create,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length + 1);
-              expect(updatedSnapshot.items.last, newBlog);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length + 1);
+            expect(updatedSnapshot.items.last, newBlog);
+          });
 
-          test(
-            'returns the original QuerySnapshot for if event.item does not match the predicate',
-            () async {
-              Blog newBlog = Blog(name: 'other');
+          test('returns the original QuerySnapshot for if event.item does not match the predicate', () async {
+            Blog newBlog = Blog(name: 'other');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: newBlog,
-                modelType: Blog.classType,
-                eventType: EventType.create,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: newBlog,
+              modelType: Blog.classType,
+              eventType: EventType.create,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length);
-              expect(updatedSnapshot, snapshot);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length);
+            expect(updatedSnapshot, snapshot);
+          });
         });
 
         group('update event', () {
-          test(
-            'returns a QuerySnapshot with one updated item if event.item matches the predicate and an item with event.item.id was is found in snapshot.items',
-            () async {
-              Blog updatedBlog = blogs[2].copyWith(name: 'updated blog');
+          test('returns a QuerySnapshot with one updated item if event.item matches the predicate and an item with event.item.id was is found in snapshot.items', () async {
+            Blog updatedBlog = blogs[2].copyWith(name: 'updated blog');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: updatedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.update,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: updatedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.update,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length);
-              expect(updatedSnapshot.items[2], updatedBlog);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length);
+            expect(updatedSnapshot.items[2], updatedBlog);
+          });
 
-          test(
-            'returns a QuerySnapshot with one item removed if event.item does NOT match the predicate, but an item with event.item.id was is found in snapshot.items',
-            () async {
-              Blog updatedBlog = blogs[2].copyWith(name: 'updated title');
+          test('returns a QuerySnapshot with one item removed if event.item does NOT match the predicate, but an item with event.item.id was is found in snapshot.items', () async {
+            Blog updatedBlog = blogs[2].copyWith(name: 'updated title');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: updatedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.update,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: updatedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.update,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length - 1);
-              expect(updatedSnapshot.items.contains(updatedBlog), isFalse);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length - 1);
+            expect(updatedSnapshot.items.contains(updatedBlog), isFalse);
+          });
 
-          test(
-            'returns a QuerySnapshot with one item added if event.item matches the predicate, but an item with event.item.id was NOT is found in snapshot.items',
-            () async {
-              Blog updatedBlog = Blog(name: 'blog 6');
+          test('returns a QuerySnapshot with one item added if event.item matches the predicate, but an item with event.item.id was NOT is found in snapshot.items', () async {
+            Blog updatedBlog = Blog(name: 'blog 6');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: updatedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.update,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: updatedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.update,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length + 1);
-              // TODO: Should updatedBlog be at a specific index?
-              expect(updatedSnapshot.items.contains(updatedBlog), isTrue);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length + 1);
+            // TODO: Should updatedBlog be at a specific index?
+            expect(updatedSnapshot.items.contains(updatedBlog), isTrue);
+          });
 
-          test(
-            'returns the original QuerySnapshot for if event.item does NOT match the predicate and an item with event.item.id was NOT is found in snapshot.items',
-            () async {
-              Blog updatedBlog = Blog(name: 'other');
+          test('returns the original QuerySnapshot for if event.item does NOT match the predicate and an item with event.item.id was NOT is found in snapshot.items', () async {
+            Blog updatedBlog = Blog(name: 'other');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: updatedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.update,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: updatedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.update,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length);
-              expect(updatedSnapshot, snapshot);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length);
+            expect(updatedSnapshot, snapshot);
+          });
         });
 
         group('delete event', () {
-          test(
-            'returns a QuerySnapshot with one item removed if event.item is found in snapshot.items',
-            () async {
-              Blog deletedBlog = snapshot.items[2];
+          test('returns a QuerySnapshot with one item removed if event.item is found in snapshot.items', () async {
+            Blog deletedBlog = snapshot.items[2];
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: deletedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.delete,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: deletedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.delete,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length - 1);
-              expect(updatedSnapshot.items.contains(deletedBlog), isFalse);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length - 1);
+            expect(updatedSnapshot.items.contains(deletedBlog), isFalse);
+          });
 
-          test(
-            'returns the original snapshot if event.item is NOT found in snapshot.items',
-            () async {
-              Blog deletedBlog = Blog(name: 'other blog');
+          test('returns the original snapshot if event.item is NOT found in snapshot.items', () async {
+            Blog deletedBlog = Blog(name: 'other blog');
 
-              SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
-                item: deletedBlog,
-                modelType: Blog.classType,
-                eventType: EventType.delete,
-              );
+            SubscriptionEvent<Blog> subscriptionEvent = SubscriptionEvent(
+              item: deletedBlog,
+              modelType: Blog.classType,
+              eventType: EventType.delete,
+            );
 
-              QuerySnapshot<Blog> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Blog> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              expect(updatedSnapshot.items.length, snapshot.items.length);
-              expect(updatedSnapshot, snapshot);
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length);
+            expect(updatedSnapshot, snapshot);
+          });
         });
       });
       group('with a sort order', () {
@@ -371,59 +332,53 @@ void main() {
         });
 
         group('update event', () {
-          test(
-            'returns a QuerySnapshot with one updated item in the correct order if event.item is in snapshot.items',
-            () async {
-              Post updatedPost = posts[2].copyWith(
-                title: 'updated blog',
-                rating: 35,
-              );
+          test('returns a QuerySnapshot with one updated item in the correct order if event.item is in snapshot.items', () async {
+            Post updatedPost = posts[2].copyWith(
+              title: 'updated blog',
+              rating: 35,
+            );
 
-              SubscriptionEvent<Post> subscriptionEvent = SubscriptionEvent(
-                item: updatedPost,
-                modelType: Post.classType,
-                eventType: EventType.update,
-              );
+            SubscriptionEvent<Post> subscriptionEvent = SubscriptionEvent(
+              item: updatedPost,
+              modelType: Post.classType,
+              eventType: EventType.update,
+            );
 
-              QuerySnapshot<Post> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Post> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              var expectedItems = [
-                ...snapshot.items
-                  ..removeWhere((item) => item.id == updatedPost.id),
-                updatedPost,
-              ]..sort((a, b) => a.rating.compareTo(b.rating));
+            var expectedItems = [
+              ...snapshot.items
+                ..removeWhere((item) => item.id == updatedPost.id),
+              updatedPost,
+            ]..sort((a, b) => a.rating.compareTo(b.rating));
 
-              expect(updatedSnapshot.items.length, snapshot.items.length);
-              expect(updatedSnapshot.items, orderedEquals(expectedItems));
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length);
+            expect(updatedSnapshot.items, orderedEquals(expectedItems));
+          });
 
-          test(
-            'returns a QuerySnapshot with one new item in the correct order if event.item is not in snapshot.items',
-            () async {
-              Post updatedPost = Post(
-                title: 'new post',
-                rating: 25,
-                created: _temporalDateTime,
-              );
+          test('returns a QuerySnapshot with one new item in the correct order if event.item is not in snapshot.items', () async {
+            Post updatedPost = Post(
+              title: 'new post',
+              rating: 25,
+              created: _temporalDateTime,
+            );
 
-              SubscriptionEvent<Post> subscriptionEvent = SubscriptionEvent(
-                item: updatedPost,
-                modelType: Post.classType,
-                eventType: EventType.update,
-              );
+            SubscriptionEvent<Post> subscriptionEvent = SubscriptionEvent(
+              item: updatedPost,
+              modelType: Post.classType,
+              eventType: EventType.update,
+            );
 
-              QuerySnapshot<Post> updatedSnapshot = snapshot
-                  .withSubscriptionEvent(event: subscriptionEvent);
+            QuerySnapshot<Post> updatedSnapshot = snapshot
+                .withSubscriptionEvent(event: subscriptionEvent);
 
-              var expectedItems = [...snapshot.items, updatedPost]
-                ..sort((a, b) => a.rating.compareTo(b.rating));
+            var expectedItems = [...snapshot.items, updatedPost]
+              ..sort((a, b) => a.rating.compareTo(b.rating));
 
-              expect(updatedSnapshot.items.length, snapshot.items.length + 1);
-              expect(updatedSnapshot.items, orderedEquals(expectedItems));
-            },
-          );
+            expect(updatedSnapshot.items.length, snapshot.items.length + 1);
+            expect(updatedSnapshot.items, orderedEquals(expectedItems));
+          });
         });
       });
 

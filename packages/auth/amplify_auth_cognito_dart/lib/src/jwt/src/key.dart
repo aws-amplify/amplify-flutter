@@ -33,7 +33,7 @@ class JsonWebKey with AWSEquatable<JsonWebKey>, AWSSerializable {
     required this.keyType,
     this.publicKeyUse,
     this.keyOperations,
-    Algorithm? algorithm,
+    this._algorithm,
     this.keyId,
     this.x509Url,
     this.x509CertChain,
@@ -52,7 +52,7 @@ class JsonWebKey with AWSEquatable<JsonWebKey>, AWSSerializable {
     this.dq,
     this.qi,
     this.otherPrimes,
-  }) : _algorithm = algorithm {
+  }) {
     isPrivate = _hasPrivateKeyInfo();
     assertValid();
   }

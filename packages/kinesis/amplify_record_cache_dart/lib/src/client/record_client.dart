@@ -23,12 +23,10 @@ import 'package:smithy/smithy.dart'
 class RecordClient {
   /// {@macro amplify_record_cache.record_client}
   RecordClient({
-    required RecordStorage storage,
-    required Sender sender,
-    required int maxRetries,
-  }) : _storage = storage,
-       _sender = sender,
-       _maxRetries = maxRetries;
+    required this._storage,
+    required this._sender,
+    required this._maxRetries,
+  });
 
   final RecordStorage _storage;
   final Sender _sender;

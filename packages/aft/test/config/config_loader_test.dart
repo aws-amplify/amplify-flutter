@@ -170,9 +170,10 @@ environment:
     test('resolves a tag to the same path as the plain name', () {
       final byName = config.locatePackage('amplify_core');
       check(byName).isNotNull();
-      check(
-        config.locatePackage('amplify_core-v2.10.1'),
-      ).isNotNull().has((pkg) => pkg.path, 'path').equals(byName!.path);
+      check(config.locatePackage('amplify_core-v2.10.1'))
+          .isNotNull()
+          .has((pkg) => pkg.path, 'path')
+          .equals(byName!.path);
     });
 
     test('resolves a name containing `_v` by name and by tag', () {

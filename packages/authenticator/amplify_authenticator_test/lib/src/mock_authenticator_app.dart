@@ -10,8 +10,8 @@ import 'package:amplify_authenticator_test/amplify_authenticator_test.dart';
 import 'package:amplify_authenticator_test/src/amplify_outputs/email_config.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
 import 'package:amplify_integration_test/amplify_integration_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Authenticator Test App, using Amplify and Auth stubs.
 class MockAuthenticatorApp extends StatefulWidget {

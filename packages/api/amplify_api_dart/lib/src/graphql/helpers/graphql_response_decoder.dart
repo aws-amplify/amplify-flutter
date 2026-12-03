@@ -98,16 +98,13 @@ class GraphQLResponseDecoder {
           apiName: request.apiName,
         );
       }
-      decodedData =
-          modelType.fromJson(
-                dataJson!,
-                limit: limit,
-                filter: filter,
-                requestForNextResult:
-                    requestForNextResult
-                        as GraphQLRequest<PaginatedResult<Model>>?,
-              )
-              as T;
+      decodedData = modelType.fromJson(
+        dataJson!,
+        limit: limit,
+        filter: filter,
+        requestForNextResult:
+            requestForNextResult as GraphQLRequest<PaginatedResult<Model>>?,
+      ) as T;
     } else {
       decodedData = modelType.fromJson(dataJson!) as T;
     }

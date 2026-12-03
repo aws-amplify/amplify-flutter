@@ -109,15 +109,14 @@ class WrappedCognitoIdentityClient implements CognitoIdentityClient {
   WrappedCognitoIdentityClient({
     required String region,
     required AWSCredentialsProvider credentialsProvider,
-    required DependencyManager dependencyManager,
+    required this._dependencyManager,
   }) : _base = CognitoIdentityClient(
          region: region,
          credentialsProvider: credentialsProvider,
          requestInterceptors: const [
            WithHeader(AWSHeaders.cacheControl, 'no-store'),
          ],
-       ),
-       _dependencyManager = dependencyManager;
+       );
 
   final CognitoIdentityClient _base;
   final DependencyManager _dependencyManager;
@@ -182,7 +181,7 @@ class WrappedCognitoIdentityProviderClient
     required String region,
     String? endpoint,
     required AWSCredentialsProvider credentialsProvider,
-    required DependencyManager dependencyManager,
+    required this._dependencyManager,
   }) : _base = CognitoIdentityProviderClient(
          region: region,
          credentialsProvider: credentialsProvider,
@@ -194,8 +193,7 @@ class WrappedCognitoIdentityProviderClient
          requestInterceptors: const [
            WithHeader(AWSHeaders.cacheControl, 'no-store'),
          ],
-       ),
-       _dependencyManager = dependencyManager;
+       );
 
   final DependencyManager _dependencyManager;
   final CognitoIdentityProviderClient _base;

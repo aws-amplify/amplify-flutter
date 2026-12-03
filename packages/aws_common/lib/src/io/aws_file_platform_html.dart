@@ -44,11 +44,10 @@ class AWSFilePlatform extends AWSFile {
     Stream<List<int>> stream, {
     super.name,
     super.contentType,
-    required int size,
+    required int this._size,
   }) : _stream = stream,
        _inputFile = null,
        _inputBlob = null,
-       _size = size,
        super.protected();
 
   /// {@macro amplify_core.io.aws_file.from_path}
@@ -152,8 +151,7 @@ class AWSFilePlatform extends AWSFile {
     }
 
     throw const InvalidFileException(
-      recoverySuggestion:
-          'Cannot use `openRead` with an AWSFile that is initiated with a stream.',
+      recoverySuggestion: 'Cannot use `openRead` with an AWSFile that is initiated with a stream.',
     );
   }
 

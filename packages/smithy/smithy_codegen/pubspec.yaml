@@ -5,7 +5,7 @@ repository: https://github.com/aws-amplify/amplify-flutter/tree/main/packages/sm
 publish_to: none
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.13.0
 
 dependencies:
   args: ^2.5.0
@@ -17,7 +17,7 @@ dependencies:
   code_builder: ^4.10.1
   collection: ^1.18.0
   crclib: ^3.0.0
-  dart_style: ^3.0.1
+  dart_style: ^3.1.8
   fixnum: ^1.0.0
   grpc: ^5.0.0
   html2md: ^1.2.5

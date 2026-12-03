@@ -99,12 +99,10 @@ class UserNotFoundExceptionAwsJson11Serializer
       }
       switch (key) {
         case 'message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

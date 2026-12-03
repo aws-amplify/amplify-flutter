@@ -83,28 +83,22 @@ class _$SignInParametersSerializer
                   as String;
           break;
         case 'password':
-          result.password =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.password = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'preferredFirstFactor':
-          result.preferredFirstFactor =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(AuthFactorType),
-                  )
-                  as AuthFactorType?;
+          result.preferredFirstFactor = serializers.deserialize(
+            value,
+            specifiedType: const FullType(AuthFactorType),
+          ) as AuthFactorType?;
           break;
         case 'session':
-          result.session =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.session = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
       }
     }

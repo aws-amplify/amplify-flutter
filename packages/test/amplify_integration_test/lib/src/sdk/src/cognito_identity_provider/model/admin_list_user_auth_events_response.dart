@@ -94,20 +94,17 @@ class AdminListUserAuthEventsResponseAwsJson11Serializer
         case 'AuthEvents':
           result.authEvents.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i2.BuiltList, [
-                    FullType(AuthEventType),
-                  ]),
-                )
-                as _i2.BuiltList<AuthEventType>),
+              value,
+              specifiedType: const FullType(_i2.BuiltList, [
+                FullType(AuthEventType),
+              ]),
+            ) as _i2.BuiltList<AuthEventType>),
           );
         case 'NextToken':
-          result.nextToken =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.nextToken = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

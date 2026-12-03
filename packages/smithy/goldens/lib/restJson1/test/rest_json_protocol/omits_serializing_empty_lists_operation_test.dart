@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.omits_serializing_empty_lists_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -90,68 +90,53 @@ class OmitsSerializingEmptyListsInputRestJson1Serializer
         case 'queryStringList':
           result.queryStringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'queryIntegerList':
           result.queryIntegerList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
-                )
-                as _i4.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
+            ) as _i4.BuiltList<int>),
           );
         case 'queryDoubleList':
           result.queryDoubleList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(double),
-                  ]),
-                )
-                as _i4.BuiltList<double>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(double)]),
+            ) as _i4.BuiltList<double>),
           );
         case 'queryBooleanList':
           result.queryBooleanList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(bool),
-                  ]),
-                )
-                as _i4.BuiltList<bool>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(bool)]),
+            ) as _i4.BuiltList<bool>),
           );
         case 'queryTimestampList':
           result.queryTimestampList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i4.BuiltList<DateTime>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(DateTime),
+              ]),
+            ) as _i4.BuiltList<DateTime>),
           );
         case 'queryEnumList':
           result.queryEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i4.BuiltList<FooEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(FooEnum)]),
+            ) as _i4.BuiltList<FooEnum>),
           );
         case 'queryIntegerEnumList':
           result.queryIntegerEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
-                )
-                as _i4.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
+            ) as _i4.BuiltList<int>),
           );
       }
     }

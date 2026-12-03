@@ -83,13 +83,11 @@ mixin WorkerBeeImpl<Request extends Object, Response>
     // assignable to Dart collection types like List<Object?>.
     object = (object as JSAny?)?.dartify();
     final deserialized = runZoned(
-      () =>
-          serializers.deserialize(
-                object,
-                // Do not specify type so that it pulls from the array.
-                specifiedType: FullType.unspecified,
-              )
-              as T,
+      () => serializers.deserialize(
+        object,
+        // Do not specify type so that it pulls from the array.
+        specifiedType: FullType.unspecified,
+      ) as T,
       zoneValues: {#addPendingOperation: addPendingOperation},
     );
     return deserialized;
@@ -314,29 +312,25 @@ mixin WorkerBeeImpl<Request extends Object, Response>
           // Post the assignment only after the worker is listening; a stalled
           // start throws rather than hanging (see
           // aws-amplify/amplify-flutter#7419).
-          await Future.any<void>([
-            online.future,
-            errorBeforeReady.future,
-          ]).timeout(
-            _workerStartupTimeout,
-            onTimeout: () => throw WorkerBeeExceptionImpl(
-              'Timed out waiting for web worker to start.',
-            ),
-          );
+          await Future.any<void>([online.future, errorBeforeReady.future])
+              .timeout(
+                _workerStartupTimeout,
+                onTimeout: () => throw WorkerBeeExceptionImpl(
+                  'Timed out waiting for web worker to start.',
+                ),
+              );
 
           _worker!.postMessage(name.toJS, [jsLogsChannel.port2].toJS);
 
           // Bound the ready wait too, so a worker that comes online but never
           // reports ready fails instead of hanging.
-          await Future.any<void>([
-            ready.future,
-            errorBeforeReady.future,
-          ]).timeout(
-            _workerStartupTimeout,
-            onTimeout: () => throw WorkerBeeExceptionImpl(
-              'Timed out waiting for web worker to start.',
-            ),
-          );
+          await Future.any<void>([ready.future, errorBeforeReady.future])
+              .timeout(
+                _workerStartupTimeout,
+                onTimeout: () => throw WorkerBeeExceptionImpl(
+                  'Timed out waiting for web worker to start.',
+                ),
+              );
 
           stream = _incomingMessages!.stream;
           sink = _controller!.sink;

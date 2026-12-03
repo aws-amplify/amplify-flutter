@@ -89,9 +89,8 @@ final class HostedUiStateMachine
   /// State machine callback for the [HostedUiConfigure] event.
   Future<void> onConfigure(HostedUiConfigure event) async {
     final result = await manager.loadCredentials();
-    if (result.userPoolTokens case CognitoUserPoolTokens(
-      :final signInMethod,
-    ) when signInMethod == CognitoSignInMethod.hostedUi) {
+    if (result.userPoolTokens case CognitoUserPoolTokens(:final signInMethod)
+        when signInMethod == CognitoSignInMethod.hostedUi) {
       emit(HostedUiState.signedIn(result.authUser));
       return;
     }

@@ -34,20 +34,14 @@ const zSessionStopEventType = '_session.stop';
 class AmplifyAnalyticsPinpointDart extends AnalyticsPluginInterface {
   /// {@macro amplify_analytics_pinpoint_dart.amplify_analytics_pinpoint_dart}
   AmplifyAnalyticsPinpointDart({
-    CachedEventsPathProvider? pathProvider,
-    LegacyNativeDataProvider? legacyNativeDataProvider,
-    DeviceContextInfoProvider? deviceContextInfoProvider,
-    AppLifecycleProvider? appLifecycleProvider,
+    this._pathProvider,
+    this._legacyNativeDataProvider,
+    this._deviceContextInfoProvider,
+    this._appLifecycleProvider,
     SecureStorageFactory? secureStorageFactory,
-    AnalyticsPinpointPluginOptions options =
-        const AnalyticsPinpointPluginOptions(),
-  }) : _pathProvider = pathProvider,
-       _legacyNativeDataProvider = legacyNativeDataProvider,
-       _deviceContextInfoProvider = deviceContextInfoProvider,
-       _appLifecycleProvider = appLifecycleProvider,
-       _secureStorageFactory =
-           secureStorageFactory ?? AmplifySecureStorageWorker.factoryFrom(),
-       _options = options;
+    this._options = const AnalyticsPinpointPluginOptions(),
+  }) : _secureStorageFactory =
+           secureStorageFactory ?? AmplifySecureStorageWorker.factoryFrom();
 
   void _ensureConfigured() {
     if (!_isConfigured) {
@@ -110,8 +104,7 @@ class AmplifyAnalyticsPinpointDart extends AnalyticsPluginInterface {
     if (authProvider == null) {
       throw ConfigurationError(
         'No credential provider found for Analytics.',
-        recoverySuggestion:
-            "If you haven't already, please add amplify_auth_cognito plugin to your App.",
+        recoverySuggestion: "If you haven't already, please add amplify_auth_cognito plugin to your App.",
       );
     }
 

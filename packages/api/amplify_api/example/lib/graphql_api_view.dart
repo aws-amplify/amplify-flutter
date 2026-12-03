@@ -11,7 +11,7 @@ import 'package:amplify_api_example/widgets/get_by_id.dart';
 import 'package:amplify_api_example/widgets/query.dart';
 import 'package:amplify_api_example/widgets/subscribe.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Amplify Flutter GraphQL API Example
 /// In the example below, we demonstrate ways to interact with the API Category.

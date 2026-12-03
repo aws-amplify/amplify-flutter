@@ -8,10 +8,13 @@ import 'package:tuple/tuple.dart';
 import 'setup_utils.dart';
 import 'wait_for_expected_event_from_hub.dart';
 
-typedef EventsAssertor =
-    void Function(List<SubscriptionDataProcessedEvent<Model>> events);
-typedef ModelOperator =
-    Future<void> Function<T extends Model>(T model, {QueryPredicate? where});
+typedef EventsAssertor = void Function(
+  List<SubscriptionDataProcessedEvent<Model>> events,
+);
+typedef ModelOperator = Future<void> Function<T extends Model>(
+  T model, {
+  QueryPredicate? where,
+});
 
 /// Check each of the [events] is presenting a deleted model.
 void modelIsDeletedAssertor<T extends Model>(
@@ -125,15 +128,16 @@ Future<List<SubscriptionEvent<T>>> createObservedEventsGetter<T extends Model>(
   ModelType<T> modelType, {
   required int take,
   required EventType eventType,
-}) => Amplify.DataStore.observe(modelType)
-    .where((event) => event.eventType == eventType)
-    .distinct(
-      (prev, next) =>
-          prev.eventType == next.eventType &&
-          prev.item.modelIdentifier == next.item.modelIdentifier,
-    )
-    .take(take)
-    .toList();
+}) =>
+    Amplify.DataStore.observe(modelType)
+        .where((event) => event.eventType == eventType)
+        .distinct(
+          (prev, next) =>
+              prev.eventType == next.eventType &&
+              prev.item.modelIdentifier == next.item.modelIdentifier,
+        )
+        .take(take)
+        .toList();
 
 /// A util function runs [testWidgets] to validate [modelSpecs] specified
 /// models are not in local storage.

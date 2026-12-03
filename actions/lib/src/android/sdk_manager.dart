@@ -114,44 +114,41 @@ final class SdkManager {
   static const _latestCmdlineToolsVersion = '11076708';
 
   /// Installs the latest version of cmdline-tools if not already available.
-  Future<void> _ensureCmdlineTools() async => core.withGroup(
-    'Install cmdline-tools',
-    () async {
-      if (fs.existsSync(_cmdlineToolsPath)) {
-        core.info('Found existing cmdline-tools installation');
-        return;
-      }
-      if (toolCache.find('cmdline-tools', _latestCmdlineToolsVersion)
-          case final toolCachePath?) {
-        core.info('Found cached cmdline-tools install: $toolCachePath');
-        return;
-      }
+  Future<void> _ensureCmdlineTools() async => core.withGroup('Install cmdline-tools', () async {
+    if (fs.existsSync(_cmdlineToolsPath)) {
+      core.info('Found existing cmdline-tools installation');
+      return;
+    }
+    if (toolCache.find('cmdline-tools', _latestCmdlineToolsVersion)
+        case final toolCachePath?) {
+      core.info('Found cached cmdline-tools install: $toolCachePath');
+      return;
+    }
 
-      final os = switch (process.platform) {
-        OS.linux => 'linux',
-        OS.macOS => 'mac',
-      };
-      final downloadUrl =
-          'https://dl.google.com/android/repository/commandlinetools-$os-${_latestCmdlineToolsVersion}_latest.zip';
-      core.info('Downloading cmdline-tools from $downloadUrl');
+    final os = switch (process.platform) {
+      OS.linux => 'linux',
+      OS.macOS => 'mac',
+    };
+    final downloadUrl =
+        'https://dl.google.com/android/repository/commandlinetools-$os-${_latestCmdlineToolsVersion}_latest.zip';
+    core.info('Downloading cmdline-tools from $downloadUrl');
 
-      final downloadPath = await toolCache.downloadTool(downloadUrl);
-      core.info('Downloaded cmdline-tools to $downloadPath');
+    final downloadPath = await toolCache.downloadTool(downloadUrl);
+    core.info('Downloaded cmdline-tools to $downloadPath');
 
-      final extractPath = await toolCache.extractZip(
-        downloadPath,
-        _cmdlineToolsPath,
-      );
-      core.info('Extracted cmdline-tools to $extractPath');
+    final extractPath = await toolCache.extractZip(
+      downloadPath,
+      _cmdlineToolsPath,
+    );
+    core.info('Extracted cmdline-tools to $extractPath');
 
-      final toolCachePath = await toolCache.cacheDir(
-        extractPath,
-        'cmdline-tools',
-        _latestCmdlineToolsVersion,
-      );
-      core.info('Installed cmdline-tools to $toolCachePath');
-    },
-  );
+    final toolCachePath = await toolCache.cacheDir(
+      extractPath,
+      'cmdline-tools',
+      _latestCmdlineToolsVersion,
+    );
+    core.info('Installed cmdline-tools to $toolCachePath');
+  });
 
   /// Installs prerequisites for building Android apps for the current
   /// [compileSdk] and given [apiLevel], [target], and [abi].

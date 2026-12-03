@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v1.rest_xml_protocol.model.xml_int_enums_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -120,34 +120,27 @@ class XmlIntEnumsInputOutputRestXmlSerializer
       }
       switch (key) {
         case 'intEnum1':
-          result.intEnum1 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.intEnum1 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'intEnum2':
-          result.intEnum2 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.intEnum2 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'intEnum3':
-          result.intEnum3 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.intEnum3 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'intEnumList':
           result.intEnumList.replace(
             (const _i1.XmlBuiltListSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [FullType(int)]),
-                )
-                as _i3.BuiltList<int>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [FullType(int)]),
+            ) as _i3.BuiltList<int>),
           );
         case 'intEnumMap':
           result.intEnumMap.replace(
@@ -163,11 +156,10 @@ class XmlIntEnumsInputOutputRestXmlSerializer
         case 'intEnumSet':
           result.intEnumSet.replace(
             (const _i1.XmlBuiltSetSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltSet, [FullType(int)]),
-                )
-                as _i3.BuiltSet<int>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltSet, [FullType(int)]),
+            ) as _i3.BuiltSet<int>),
           );
       }
     }

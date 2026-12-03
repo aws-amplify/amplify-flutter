@@ -31,16 +31,12 @@ const defaultRecoverySuggestion =
 abstract class RecordStorage {
   /// {@macro amplify_record_cache.record_storage}
   RecordStorage({
-    required int maxCacheBytes,
-    required int maxRecordsPerBatch,
-    required int maxBytesPerBatch,
-    required int maxRecordSizeBytes,
+    required this._maxCacheBytes,
+    required this._maxRecordsPerBatch,
+    required this._maxBytesPerBatch,
+    required this._maxRecordSizeBytes,
     int initialCachedSize = 0,
-  }) : _maxCacheBytes = maxCacheBytes,
-       _maxRecordsPerBatch = maxRecordsPerBatch,
-       _maxBytesPerBatch = maxBytesPerBatch,
-       _maxRecordSizeBytes = maxRecordSizeBytes,
-       cachedSize = initialCachedSize;
+  }) : cachedSize = initialCachedSize;
 
   final int _maxCacheBytes;
   final int _maxRecordsPerBatch;

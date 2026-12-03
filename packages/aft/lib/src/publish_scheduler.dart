@@ -31,13 +31,11 @@ typedef PublishPackageFn = Future<void> Function(PackageInfo package);
 /// order.
 class PublishScheduler {
   PublishScheduler({
-    required List<PackageInfo> packages,
-    required PublishPackageFn publishPackage,
-    required AmplifyCommand command,
+    required this._packages,
+    required this._publishPackage,
+    required this._command,
     this.dryRun = false,
-  }) : _packages = packages,
-       _publishPackage = publishPackage,
-       _command = command;
+  });
 
   final List<PackageInfo> _packages;
   final PublishPackageFn _publishPackage;

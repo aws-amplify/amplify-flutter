@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_query_v2.query_protocol.model.query_maps_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -133,42 +133,39 @@ class QueryMapsInputAwsQuerySerializer
       switch (key) {
         case 'MapArg':
           result.mapArg.replace(
-            const _i1.XmlBuiltMapSerializer(
-              indexer: _i1.XmlIndexer.awsQueryMap,
-            ).deserialize(
-              serializers,
-              value is String ? const [] : (value as Iterable<Object?>),
-              specifiedType: const FullType(_i3.BuiltMap, [
-                FullType(String),
-                FullType(String),
-              ]),
-            ),
+            const _i1.XmlBuiltMapSerializer(indexer: _i1.XmlIndexer.awsQueryMap)
+                .deserialize(
+                  serializers,
+                  value is String ? const [] : (value as Iterable<Object?>),
+                  specifiedType: const FullType(_i3.BuiltMap, [
+                    FullType(String),
+                    FullType(String),
+                  ]),
+                ),
           );
         case 'Foo':
           result.renamedMapArg.replace(
-            const _i1.XmlBuiltMapSerializer(
-              indexer: _i1.XmlIndexer.awsQueryMap,
-            ).deserialize(
-              serializers,
-              value is String ? const [] : (value as Iterable<Object?>),
-              specifiedType: const FullType(_i3.BuiltMap, [
-                FullType(String),
-                FullType(String),
-              ]),
-            ),
+            const _i1.XmlBuiltMapSerializer(indexer: _i1.XmlIndexer.awsQueryMap)
+                .deserialize(
+                  serializers,
+                  value is String ? const [] : (value as Iterable<Object?>),
+                  specifiedType: const FullType(_i3.BuiltMap, [
+                    FullType(String),
+                    FullType(String),
+                  ]),
+                ),
           );
         case 'ComplexMapArg':
           result.complexMapArg.replace(
-            const _i1.XmlBuiltMapSerializer(
-              indexer: _i1.XmlIndexer.awsQueryMap,
-            ).deserialize(
-              serializers,
-              value is String ? const [] : (value as Iterable<Object?>),
-              specifiedType: const FullType(_i3.BuiltMap, [
-                FullType(String),
-                FullType(GreetingStruct),
-              ]),
-            ),
+            const _i1.XmlBuiltMapSerializer(indexer: _i1.XmlIndexer.awsQueryMap)
+                .deserialize(
+                  serializers,
+                  value is String ? const [] : (value as Iterable<Object?>),
+                  specifiedType: const FullType(_i3.BuiltMap, [
+                    FullType(String),
+                    FullType(GreetingStruct),
+                  ]),
+                ),
           );
         case 'MapWithXmlMemberName':
           result.mapWithXmlMemberName.replace(
@@ -237,10 +234,9 @@ class QueryMapsInputAwsQuerySerializer
         case 'NestedStructWithMap':
           result.nestedStructWithMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(NestedStructWithMap),
-                )
-                as NestedStructWithMap),
+              value,
+              specifiedType: const FullType(NestedStructWithMap),
+            ) as NestedStructWithMap),
           );
       }
     }
@@ -274,48 +270,45 @@ class QueryMapsInputAwsQuerySerializer
       result$
         ..add(const _i1.XmlElementName('MapArg'))
         ..add(
-          const _i1.XmlBuiltMapSerializer(
-            indexer: _i1.XmlIndexer.awsQueryMap,
-          ).serialize(
-            serializers,
-            mapArg,
-            specifiedType: const FullType(_i3.BuiltMap, [
-              FullType(String),
-              FullType(String),
-            ]),
-          ),
+          const _i1.XmlBuiltMapSerializer(indexer: _i1.XmlIndexer.awsQueryMap)
+              .serialize(
+                serializers,
+                mapArg,
+                specifiedType: const FullType(_i3.BuiltMap, [
+                  FullType(String),
+                  FullType(String),
+                ]),
+              ),
         );
     }
     if (renamedMapArg != null) {
       result$
         ..add(const _i1.XmlElementName('Foo'))
         ..add(
-          const _i1.XmlBuiltMapSerializer(
-            indexer: _i1.XmlIndexer.awsQueryMap,
-          ).serialize(
-            serializers,
-            renamedMapArg,
-            specifiedType: const FullType(_i3.BuiltMap, [
-              FullType(String),
-              FullType(String),
-            ]),
-          ),
+          const _i1.XmlBuiltMapSerializer(indexer: _i1.XmlIndexer.awsQueryMap)
+              .serialize(
+                serializers,
+                renamedMapArg,
+                specifiedType: const FullType(_i3.BuiltMap, [
+                  FullType(String),
+                  FullType(String),
+                ]),
+              ),
         );
     }
     if (complexMapArg != null) {
       result$
         ..add(const _i1.XmlElementName('ComplexMapArg'))
         ..add(
-          const _i1.XmlBuiltMapSerializer(
-            indexer: _i1.XmlIndexer.awsQueryMap,
-          ).serialize(
-            serializers,
-            complexMapArg,
-            specifiedType: const FullType(_i3.BuiltMap, [
-              FullType(String),
-              FullType(GreetingStruct),
-            ]),
-          ),
+          const _i1.XmlBuiltMapSerializer(indexer: _i1.XmlIndexer.awsQueryMap)
+              .serialize(
+                serializers,
+                complexMapArg,
+                specifiedType: const FullType(_i3.BuiltMap, [
+                  FullType(String),
+                  FullType(GreetingStruct),
+                ]),
+              ),
         );
     }
     if (mapWithXmlMemberName != null) {

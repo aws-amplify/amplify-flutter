@@ -23,12 +23,10 @@ void main() {
         entry,
         specifiedType: FullType.unspecified,
       );
-      final deserialized =
-          workerBeeSerializers.deserialize(
-                serialized,
-                specifiedType: FullType.unspecified,
-              )
-              as WorkerLogEntry;
+      final deserialized = workerBeeSerializers.deserialize(
+        serialized,
+        specifiedType: FullType.unspecified,
+      ) as WorkerLogEntry;
 
       expect(deserialized.message, 'hello');
       expect(deserialized.loggerName, 'Test');
@@ -41,21 +39,15 @@ void main() {
       // A postMessage round-trip surfaces the serialized microseconds as a
       // double under dart2wasm. Replace the int time in the wire format with
       // its double equivalent to prove deserialization still works.
-      final serialized =
-          (workerBeeSerializers.serialize(
-                    entry,
-                    specifiedType: FullType.unspecified,
-                  )
-                  as List)
-              .map((v) => v is int ? v.toDouble() : v)
-              .toList();
+      final serialized = (workerBeeSerializers.serialize(
+        entry,
+        specifiedType: FullType.unspecified,
+      ) as List).map((v) => v is int ? v.toDouble() : v).toList();
 
-      final deserialized =
-          workerBeeSerializers.deserialize(
-                serialized,
-                specifiedType: FullType.unspecified,
-              )
-              as WorkerLogEntry;
+      final deserialized = workerBeeSerializers.deserialize(
+        serialized,
+        specifiedType: FullType.unspecified,
+      ) as WorkerLogEntry;
 
       expect(deserialized.time, time);
     });

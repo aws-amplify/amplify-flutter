@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v2.rest_xml_protocol.test.all_query_string_types_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -311,116 +311,86 @@ class AllQueryStringTypesInputRestXmlSerializer
       }
       switch (key) {
         case 'queryString':
-          result.queryString =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.queryString = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'queryStringList':
           result.queryStringList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'queryStringSet':
           result.queryStringSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltSet, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltSet<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltSet, [FullType(String)]),
+            ) as _i4.BuiltSet<String>),
           );
         case 'queryByte':
-          result.queryByte =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.queryByte = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'queryShort':
-          result.queryShort =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.queryShort = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'queryInteger':
-          result.queryInteger =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.queryInteger = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'queryIntegerList':
           result.queryIntegerList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
-                )
-                as _i4.BuiltList<int>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(int)]),
+            ) as _i4.BuiltList<int>),
           );
         case 'queryIntegerSet':
           result.queryIntegerSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltSet, [FullType(int)]),
-                )
-                as _i4.BuiltSet<int>),
+              value,
+              specifiedType: const FullType(_i4.BuiltSet, [FullType(int)]),
+            ) as _i4.BuiltSet<int>),
           );
         case 'queryLong':
-          result.queryLong =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i5.Int64),
-                  )
-                  as _i5.Int64);
+          result.queryLong = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i5.Int64),
+          ) as _i5.Int64);
         case 'queryFloat':
-          result.queryFloat =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.queryFloat = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'queryDouble':
-          result.queryDouble =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.queryDouble = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'queryDoubleList':
           result.queryDoubleList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(double),
-                  ]),
-                )
-                as _i4.BuiltList<double>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(double)]),
+            ) as _i4.BuiltList<double>),
           );
         case 'queryBoolean':
-          result.queryBoolean =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.queryBoolean = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'queryBooleanList':
           result.queryBooleanList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(bool),
-                  ]),
-                )
-                as _i4.BuiltList<bool>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(bool)]),
+            ) as _i4.BuiltList<bool>),
           );
         case 'queryTimestamp':
           result.queryTimestamp = _i3.TimestampSerializer.epochSeconds
@@ -428,57 +398,47 @@ class AllQueryStringTypesInputRestXmlSerializer
         case 'queryTimestampList':
           result.queryTimestampList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i4.BuiltList<DateTime>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(DateTime),
+              ]),
+            ) as _i4.BuiltList<DateTime>),
           );
         case 'queryEnum':
-          result.queryEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.queryEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'queryEnumList':
           result.queryEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i4.BuiltList<FooEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(FooEnum)]),
+            ) as _i4.BuiltList<FooEnum>),
           );
         case 'queryIntegerEnum':
-          result.queryIntegerEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.queryIntegerEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'queryIntegerEnumList':
           result.queryIntegerEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i4.BuiltList<IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i4.BuiltList<IntegerEnum>),
           );
         case 'queryParamsMapOfStrings':
           result.queryParamsMapOfStrings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i4.BuiltMap<String, String>),
           );
       }
     }

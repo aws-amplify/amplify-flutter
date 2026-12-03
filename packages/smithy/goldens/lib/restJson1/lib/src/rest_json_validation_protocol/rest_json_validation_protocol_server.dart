@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v1.rest_json_validation_protocol.rest_json_validation_protocol_client; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -262,12 +262,10 @@ class _RestJsonValidationProtocolServer
     context.response.headers['Content-Type'] =
         _malformedEnumProtocol.contentType;
     try {
-      final payload =
-          (await _malformedEnumProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(MalformedEnumInput),
-              )
-              as MalformedEnumInput);
+      final payload = (await _malformedEnumProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(MalformedEnumInput),
+      ) as MalformedEnumInput);
       final input = MalformedEnumInput.fromRequest(
         payload,
         awsRequest,
@@ -311,10 +309,9 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _malformedLengthProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(MalformedLengthInput),
-              )
-              as MalformedLengthInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(MalformedLengthInput),
+          ) as MalformedLengthInput);
       final input = MalformedLengthInput.fromRequest(
         payload,
         awsRequest,
@@ -358,10 +355,9 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _malformedLengthOverrideProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(MalformedLengthOverrideInput),
-              )
-              as MalformedLengthOverrideInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(MalformedLengthOverrideInput),
+          ) as MalformedLengthOverrideInput);
       final input = MalformedLengthOverrideInput.fromRequest(
         payload,
         awsRequest,
@@ -408,12 +404,11 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _malformedLengthQueryStringProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  MalformedLengthQueryStringInputPayload,
-                ),
-              )
-              as MalformedLengthQueryStringInputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(
+              MalformedLengthQueryStringInputPayload,
+            ),
+          ) as MalformedLengthQueryStringInputPayload);
       final input = MalformedLengthQueryStringInput.fromRequest(
         payload,
         awsRequest,
@@ -458,10 +453,9 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _malformedPatternProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(MalformedPatternInput),
-              )
-              as MalformedPatternInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(MalformedPatternInput),
+          ) as MalformedPatternInput);
       final input = MalformedPatternInput.fromRequest(
         payload,
         awsRequest,
@@ -505,10 +499,9 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _malformedPatternOverrideProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(MalformedPatternOverrideInput),
-              )
-              as MalformedPatternOverrideInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(MalformedPatternOverrideInput),
+          ) as MalformedPatternOverrideInput);
       final input = MalformedPatternOverrideInput.fromRequest(
         payload,
         awsRequest,
@@ -551,12 +544,10 @@ class _RestJsonValidationProtocolServer
     context.response.headers['Content-Type'] =
         _malformedRangeProtocol.contentType;
     try {
-      final payload =
-          (await _malformedRangeProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(MalformedRangeInput),
-              )
-              as MalformedRangeInput);
+      final payload = (await _malformedRangeProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(MalformedRangeInput),
+      ) as MalformedRangeInput);
       final input = MalformedRangeInput.fromRequest(
         payload,
         awsRequest,
@@ -600,10 +591,9 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _malformedRangeOverrideProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(MalformedRangeOverrideInput),
-              )
-              as MalformedRangeOverrideInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(MalformedRangeOverrideInput),
+          ) as MalformedRangeOverrideInput);
       final input = MalformedRangeOverrideInput.fromRequest(
         payload,
         awsRequest,
@@ -648,10 +638,9 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _malformedRequiredProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(MalformedRequiredInputPayload),
-              )
-              as MalformedRequiredInputPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(MalformedRequiredInputPayload),
+          ) as MalformedRequiredInputPayload);
       final input = MalformedRequiredInput.fromRequest(
         payload,
         awsRequest,
@@ -695,10 +684,9 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _malformedUniqueItemsProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(MalformedUniqueItemsInput),
-              )
-              as MalformedUniqueItemsInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(MalformedUniqueItemsInput),
+          ) as MalformedUniqueItemsInput);
       final input = MalformedUniqueItemsInput.fromRequest(
         payload,
         awsRequest,
@@ -742,10 +730,9 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _recursiveStructuresProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(RecursiveStructuresInput),
-              )
-              as RecursiveStructuresInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(RecursiveStructuresInput),
+          ) as RecursiveStructuresInput);
       final input = RecursiveStructuresInput.fromRequest(
         payload,
         awsRequest,
@@ -789,10 +776,9 @@ class _RestJsonValidationProtocolServer
     try {
       final payload =
           (await _sensitiveValidationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(SensitiveValidationInput),
-              )
-              as SensitiveValidationInput);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(SensitiveValidationInput),
+          ) as SensitiveValidationInput);
       final input = SensitiveValidationInput.fromRequest(
         payload,
         awsRequest,

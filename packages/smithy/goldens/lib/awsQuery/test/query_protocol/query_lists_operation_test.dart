@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_query_v1.query_protocol.test.query_lists_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -26,8 +26,7 @@ void main() {
         documentation: 'Serializes query lists',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            'Action=QueryLists&Version=2020-01-08&ListArg.member.1=foo&ListArg.member.2=bar&ListArg.member.3=baz&ComplexListArg.member.1.hi=hello&ComplexListArg.member.2.hi=hola',
+        body: 'Action=QueryLists&Version=2020-01-08&ListArg.member.1=foo&ListArg.member.2=bar&ListArg.member.3=baz&ComplexListArg.member.1.hi=hello&ComplexListArg.member.2.hi=hola',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {
           'ListArg': ['foo', 'bar', 'baz'],
@@ -102,12 +101,10 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'FlattenedQueryLists',
-        documentation:
-            'Flattens query lists by repeating the member name and removing the member element',
+        documentation: 'Flattens query lists by repeating the member name and removing the member element',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            'Action=QueryLists&Version=2020-01-08&FlattenedListArg.1=A&FlattenedListArg.2=B',
+        body: 'Action=QueryLists&Version=2020-01-08&FlattenedListArg.1=A&FlattenedListArg.2=B',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {
           'FlattenedListArg': ['A', 'B'],
@@ -145,8 +142,7 @@ void main() {
         documentation: 'Changes the member of lists using xmlName trait',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            'Action=QueryLists&Version=2020-01-08&ListArgWithXmlNameMember.item.1=A&ListArgWithXmlNameMember.item.2=B',
+        body: 'Action=QueryLists&Version=2020-01-08&ListArgWithXmlNameMember.item.1=A&ListArgWithXmlNameMember.item.2=B',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {
           'ListArgWithXmlNameMember': ['A', 'B'],
@@ -181,8 +177,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'QueryFlattenedListArgWithXmlName',
-        documentation:
-            'Changes the name of flattened lists using xmlName trait on the structure member',
+        documentation: 'Changes the name of flattened lists using xmlName trait on the structure member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
         body: 'Action=QueryLists&Version=2020-01-08&Hi.1=A&Hi.2=B',
@@ -223,8 +218,7 @@ void main() {
         documentation: 'Nested structure with a list member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            'Action=QueryLists&Version=2020-01-08&NestedWithList.ListArg.member.1=A&NestedWithList.ListArg.member.2=B',
+        body: 'Action=QueryLists&Version=2020-01-08&NestedWithList.ListArg.member.1=A&NestedWithList.ListArg.member.2=B',
         bodyMediaType: 'application/x-www-form-urlencoded',
         params: {
           'NestedWithList': {
@@ -286,60 +280,46 @@ class QueryListsInputAwsQuerySerializer
         case 'ListArg':
           result.listArg.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'ComplexListArg':
           result.complexListArg.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(GreetingStruct),
-                  ]),
-                )
-                as _i4.BuiltList<GreetingStruct>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [
+                FullType(GreetingStruct),
+              ]),
+            ) as _i4.BuiltList<GreetingStruct>),
           );
         case 'FlattenedListArg':
           result.flattenedListArg.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'ListArgWithXmlNameMember':
           result.listArgWithXmlNameMember.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'FlattenedListArgWithXmlName':
           result.flattenedListArgWithXmlName.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
         case 'NestedWithList':
           result.nestedWithList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(NestedStructWithList),
-                )
-                as NestedStructWithList),
+              value,
+              specifiedType: const FullType(NestedStructWithList),
+            ) as NestedStructWithList),
           );
       }
     }
@@ -386,12 +366,10 @@ class GreetingStructAwsQuerySerializer
       }
       switch (key) {
         case 'hi':
-          result.hi =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.hi = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -440,12 +418,9 @@ class NestedStructWithListAwsQuerySerializer
         case 'ListArg':
           result.listArg.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i4.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i4.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i4.BuiltList, [FullType(String)]),
+            ) as _i4.BuiltList<String>),
           );
       }
     }

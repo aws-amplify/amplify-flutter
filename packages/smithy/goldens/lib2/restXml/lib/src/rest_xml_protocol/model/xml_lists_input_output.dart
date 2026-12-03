@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v2.rest_xml_protocol.model.xml_lists_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -193,150 +193,125 @@ class XmlListsInputOutputRestXmlSerializer
         case 'booleanList':
           result.booleanList.replace(
             (const _i1.XmlBuiltListSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(bool),
-                  ]),
-                )
-                as _i3.BuiltList<bool>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [FullType(bool)]),
+            ) as _i3.BuiltList<bool>),
           );
         case 'enumList':
           result.enumList.replace(
             (const _i1.XmlBuiltListSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(FooEnum),
-                  ]),
-                )
-                as _i3.BuiltList<FooEnum>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [FullType(FooEnum)]),
+            ) as _i3.BuiltList<FooEnum>),
           );
         case 'flattenedList':
           result.flattenedList.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(String),
-                )
-                as String),
+              value,
+              specifiedType: const FullType(String),
+            ) as String),
           );
         case 'customName':
           result.flattenedList2.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(String),
-                )
-                as String),
+              value,
+              specifiedType: const FullType(String),
+            ) as String),
           );
         case 'flattenedListWithMemberNamespace':
           result.flattenedListWithMemberNamespace.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(String),
-                )
-                as String),
+              value,
+              specifiedType: const FullType(String),
+            ) as String),
           );
         case 'flattenedListWithNamespace':
           result.flattenedListWithNamespace.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(String),
-                )
-                as String),
+              value,
+              specifiedType: const FullType(String),
+            ) as String),
           );
         case 'flattenedStructureList':
           result.flattenedStructureList.add(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(StructureListMember),
-                )
-                as StructureListMember),
+              value,
+              specifiedType: const FullType(StructureListMember),
+            ) as StructureListMember),
           );
         case 'intEnumList':
           result.intEnumList.replace(
             (const _i1.XmlBuiltListSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i3.BuiltList<IntegerEnum>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i3.BuiltList<IntegerEnum>),
           );
         case 'integerList':
           result.integerList.replace(
             (const _i1.XmlBuiltListSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [FullType(int)]),
-                )
-                as _i3.BuiltList<int>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [FullType(int)]),
+            ) as _i3.BuiltList<int>),
           );
         case 'nestedStringList':
           result.nestedStringList.replace(
             (const _i1.XmlBuiltListSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(_i3.BuiltList, [FullType(String)]),
-                  ]),
-                )
-                as _i3.BuiltList<_i3.BuiltList<String>>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(_i3.BuiltList, [FullType(String)]),
+              ]),
+            ) as _i3.BuiltList<_i3.BuiltList<String>>),
           );
         case 'renamed':
           result.renamedListMembers.replace(
             (const _i1.XmlBuiltListSerializer(memberName: 'item').deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltList<String>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [FullType(String)]),
+            ) as _i3.BuiltList<String>),
           );
         case 'stringList':
           result.stringList.replace(
             (const _i1.XmlBuiltListSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltList<String>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [FullType(String)]),
+            ) as _i3.BuiltList<String>),
           );
         case 'stringSet':
           result.stringSet.replace(
             (const _i1.XmlBuiltSetSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltSet, [
-                    FullType(String),
-                  ]),
-                )
-                as _i3.BuiltSet<String>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltSet, [FullType(String)]),
+            ) as _i3.BuiltSet<String>),
           );
         case 'myStructureList':
           result.structureList.replace(
             (const _i1.XmlBuiltListSerializer(memberName: 'item').deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(StructureListMember),
-                  ]),
-                )
-                as _i3.BuiltList<StructureListMember>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(StructureListMember),
+              ]),
+            ) as _i3.BuiltList<StructureListMember>),
           );
         case 'timestampList':
           result.timestampList.replace(
             (const _i1.XmlBuiltListSerializer().deserialize(
-                  serializers,
-                  value is String ? const [] : (value as Iterable<Object?>),
-                  specifiedType: const FullType(_i3.BuiltList, [
-                    FullType(DateTime),
-                  ]),
-                )
-                as _i3.BuiltList<DateTime>),
+              serializers,
+              value is String ? const [] : (value as Iterable<Object?>),
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(DateTime),
+              ]),
+            ) as _i3.BuiltList<DateTime>),
           );
       }
     }
@@ -433,15 +408,14 @@ class XmlListsInputOutputRestXmlSerializer
     }
     if (flattenedStructureList != null) {
       result$.addAll(
-        const _i1.XmlBuiltListSerializer(
-          memberName: 'flattenedStructureList',
-        ).serialize(
-          serializers,
-          flattenedStructureList,
-          specifiedType: const FullType(_i3.BuiltList, [
-            FullType(StructureListMember),
-          ]),
-        ),
+        const _i1.XmlBuiltListSerializer(memberName: 'flattenedStructureList')
+            .serialize(
+              serializers,
+              flattenedStructureList,
+              specifiedType: const FullType(_i3.BuiltList, [
+                FullType(StructureListMember),
+              ]),
+            ),
       );
     }
     if (intEnumList != null) {

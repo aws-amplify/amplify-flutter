@@ -22,11 +22,11 @@ class StateMachineBloc
     implements Closeable {
   /// {@macro amplify_authenticator.state_machine_bloc}
   StateMachineBloc({
-    required AuthService authService,
+    required this._authService,
     required this.preferPrivateSession,
     this.initialStep = AuthenticatorStep.signIn,
     this.totpOptions,
-  }) : _authService = authService {
+  }) {
     _hubSubscription = _authService.hubEvents.listen(_mapHubEvent);
     final blocStream = _authEventStream.asyncExpand((event) async* {
       // Do not emit Hub events while an event is being processed. This protects

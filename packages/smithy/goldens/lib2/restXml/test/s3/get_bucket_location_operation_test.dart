@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v2.s3.test.get_bucket_location_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -29,12 +29,10 @@ void main() {
       ),
       testCase: const _i3.HttpResponseTestCase(
         id: 'GetBucketLocationUnwrappedOutput',
-        documentation:
-            '    S3 clients should use the @s3UnwrappedXmlOutput trait to determine\n    that the response shape is not wrapped in a restxml operation-level XML node.\n',
+        documentation: '    S3 clients should use the @s3UnwrappedXmlOutput trait to determine\n    that the response shape is not wrapped in a restxml operation-level XML node.\n',
         protocol: _i5.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<?xml version="1.0" encoding="UTF-8"?>\n<LocationConstraint xmlns="http://s3.amazonaws.com/doc/2006-03-01/">us-west-2</LocationConstraint>',
+        body: '<?xml version="1.0" encoding="UTF-8"?>\n<LocationConstraint xmlns="http://s3.amazonaws.com/doc/2006-03-01/">us-west-2</LocationConstraint>',
         bodyMediaType: null,
         params: {'LocationConstraint': 'us-west-2'},
         vendorParamsShape: null,
@@ -81,12 +79,10 @@ class GetBucketLocationRequestRestXmlSerializer
       }
       switch (key) {
         case 'Bucket':
-          result.bucket =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.bucket = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -133,12 +129,10 @@ class GetBucketLocationOutputRestXmlSerializer
       }
       switch (key) {
         case 'LocationConstraint':
-          result.locationConstraint =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(BucketLocationConstraint),
-                  )
-                  as BucketLocationConstraint);
+          result.locationConstraint = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(BucketLocationConstraint),
+          ) as BucketLocationConstraint);
       }
     }
 

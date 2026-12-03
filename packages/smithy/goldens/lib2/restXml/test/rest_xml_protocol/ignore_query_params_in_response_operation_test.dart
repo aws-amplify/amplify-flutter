@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v2.rest_xml_protocol.test.ignore_query_params_in_response_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -20,12 +20,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'IgnoreQueryParamsInResponse',
-        documentation:
-            'Query parameters must be ignored when serializing the output of an operation',
+        documentation: 'Query parameters must be ignored when serializing the output of an operation',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<IgnoreQueryParamsInResponseOutput><baz>bam</baz></IgnoreQueryParamsInResponseOutput>',
+        body: '<IgnoreQueryParamsInResponseOutput><baz>bam</baz></IgnoreQueryParamsInResponseOutput>',
         bodyMediaType: 'application/xml',
         params: {'baz': 'bam'},
         vendorParamsShape: null,
@@ -74,12 +72,10 @@ class IgnoreQueryParamsInResponseOutputRestXmlSerializer
       }
       switch (key) {
         case 'baz':
-          result.baz =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.baz = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

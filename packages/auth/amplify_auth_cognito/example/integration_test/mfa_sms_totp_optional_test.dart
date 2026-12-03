@@ -35,9 +35,8 @@ void main() {
           signInRes.nextStep.signInStep,
         ).equals(AuthSignInStep.done);
 
-        check(
-          await cognitoPlugin.fetchMfaPreference(),
-        ).equals(const UserMfaPreference());
+        check(await cognitoPlugin.fetchMfaPreference())
+            .equals(const UserMfaPreference());
 
         await setUpTotp();
 
@@ -113,9 +112,8 @@ void main() {
           because: 'MFA is optional',
         ).equals(AuthSignInStep.done);
 
-        check(
-          await cognitoPlugin.fetchMfaPreference(),
-        ).equals(const UserMfaPreference());
+        check(await cognitoPlugin.fetchMfaPreference())
+            .equals(const UserMfaPreference());
 
         await setUpTotp();
 
@@ -144,19 +142,17 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.continueSignInWithMfaSelection);
-          check(
-            signInRes.nextStep.allowedMfaTypes,
-          ).isNotNull().deepEquals({MfaType.sms, MfaType.totp});
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.continueSignInWithMfaSelection);
+          check(signInRes.nextStep.allowedMfaTypes)
+              .isNotNull()
+              .deepEquals({MfaType.sms, MfaType.totp});
 
           final selectRes = await Amplify.Auth.confirmSignIn(
             confirmationValue: 'TOTP',
           );
-          check(
-            selectRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
+          check(selectRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
           check(selectRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,
@@ -200,9 +196,8 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
           check(signInRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,
@@ -237,9 +232,8 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
           check(signInRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,
@@ -323,9 +317,8 @@ void main() {
           because: 'MFA is optional',
         ).equals(AuthSignInStep.done);
 
-        check(
-          await cognitoPlugin.fetchMfaPreference(),
-        ).equals(const UserMfaPreference());
+        check(await cognitoPlugin.fetchMfaPreference())
+            .equals(const UserMfaPreference());
 
         await setUpTotp();
 
@@ -353,20 +346,18 @@ void main() {
           username: username,
           password: password,
         );
-        check(
-          resignInRes.nextStep.signInStep,
-        ).equals(AuthSignInStep.continueSignInWithMfaSelection);
-        check(
-          resignInRes.nextStep.allowedMfaTypes,
-        ).isNotNull().deepEquals({MfaType.sms, MfaType.totp});
+        check(resignInRes.nextStep.signInStep)
+            .equals(AuthSignInStep.continueSignInWithMfaSelection);
+        check(resignInRes.nextStep.allowedMfaTypes)
+            .isNotNull()
+            .deepEquals({MfaType.sms, MfaType.totp});
 
         final mfaCode = await getOtpCode(UserAttribute.phone(phoneNumber));
         final selectRes = await Amplify.Auth.confirmSignIn(
           confirmationValue: 'SMS',
         );
-        check(
-          selectRes.nextStep.signInStep,
-        ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+        check(selectRes.nextStep.signInStep)
+            .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
         check(selectRes.nextStep.codeDeliveryDetails).isNotNull()
           ..has(
             (d) => d.deliveryMedium,
@@ -407,9 +398,8 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
           check(signInRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,
@@ -446,9 +436,8 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithTotpMfaCode);
           check(signInRes.nextStep.codeDeliveryDetails).isNotNull()
             ..has(
               (d) => d.deliveryMedium,

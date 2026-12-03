@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_1_v1.machine_learning.machine_learning_client; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -65,12 +65,10 @@ class _MachineLearningServer extends _i1.HttpServer<MachineLearningServerBase> {
     final context = _i1.Context(awsRequest);
     context.response.headers['Content-Type'] = _predictProtocol.contentType;
     try {
-      final payload =
-          (await _predictProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(PredictInput),
-              )
-              as PredictInput);
+      final payload = (await _predictProtocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(PredictInput),
+      ) as PredictInput);
       final input = PredictInput.fromRequest(payload, awsRequest, labels: {});
       final output = await service.predict(input, context);
       const statusCode = 200;

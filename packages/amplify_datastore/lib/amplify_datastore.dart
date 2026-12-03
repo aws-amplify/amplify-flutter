@@ -172,8 +172,7 @@ class AmplifyDataStore extends DataStorePluginInterface
     if (provider.modelSchemas.isEmpty) {
       throw DataStoreException(
         'No modelProvider or modelSchemas found',
-        recoverySuggestion:
-            'Pass in a modelProvider instance while instantiating DataStorePlugin',
+        recoverySuggestion: 'Pass in a modelProvider instance while instantiating DataStorePlugin',
       );
     }
     streamWrapper.registerModelsForHub(provider);

@@ -9,7 +9,7 @@ import 'package:amplify_authenticator/src/utils/phone_number_formatter.dart';
 import 'package:amplify_authenticator/src/widgets/authenticator_input_config.dart';
 import 'package:amplify_authenticator/src/widgets/form_field.dart';
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 mixin AuthenticatorPhoneFieldMixin<
   FieldType extends Enum,

@@ -119,9 +119,9 @@ class UnionGenerator extends LibraryGenerator<UnionShape>
             );
             c
               ..lambda = true
-              ..body = refer(
-                variantClassName(member),
-              ).newInstance([constructorInvocation]).code;
+              ..body = refer(variantClassName(member))
+                  .newInstance([constructorInvocation])
+                  .code;
           case _:
             if (member.target != Shape.unit) {
               c.requiredParameters.add(

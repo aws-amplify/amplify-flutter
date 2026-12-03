@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
 
@@ -151,6 +152,17 @@ const List<AmplifyBackendGroup> infraConfig = [
         name: 'main',
         identifier: 'firehose',
         pathToSource: 'infra-gen2/backends/kinesis/firehose',
+      ),
+    ],
+  ),
+  AmplifyBackendGroup(
+    category: 'Liveness',
+    defaultOutput: 'packages/amplify_face_liveness/example/lib',
+    backends: [
+      AmplifyBackend(
+        name: 'main',
+        identifier: 'liveness',
+        pathToSource: 'infra-gen2/backends/liveness/main',
       ),
     ],
   ),

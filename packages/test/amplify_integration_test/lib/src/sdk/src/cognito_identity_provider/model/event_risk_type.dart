@@ -90,26 +90,20 @@ class EventRiskTypeAwsJson11Serializer
       }
       switch (key) {
         case 'RiskDecision':
-          result.riskDecision =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(RiskDecisionType),
-                  )
-                  as RiskDecisionType);
+          result.riskDecision = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(RiskDecisionType),
+          ) as RiskDecisionType);
         case 'RiskLevel':
-          result.riskLevel =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(RiskLevelType),
-                  )
-                  as RiskLevelType);
+          result.riskLevel = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(RiskLevelType),
+          ) as RiskLevelType);
         case 'CompromisedCredentialsDetected':
-          result.compromisedCredentialsDetected =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.compromisedCredentialsDetected = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
       }
     }
 

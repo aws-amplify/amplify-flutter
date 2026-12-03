@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:amplify_authenticator/amplify_authenticator.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 export 'button_resolver.dart';
 export 'dial_code_resolver.dart';

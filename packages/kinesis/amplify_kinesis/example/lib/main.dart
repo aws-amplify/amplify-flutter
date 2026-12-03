@@ -13,7 +13,7 @@ import 'package:amplify_foundation_dart/amplify_foundation_dart.dart'
 import 'package:amplify_foundation_dart/amplify_foundation_dart.dart'
     show AmplifyLogging, AmplifySimplePrinterLogSink, Error, LogLevel, Ok;
 import 'package:amplify_kinesis/amplify_kinesis.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'amplify_outputs.dart';
 
@@ -34,11 +34,9 @@ class _AmplifyAuthCredentialsProvider
     implements foundation.AWSCredentialsProvider {
   @override
   Future<foundation.TemporaryCredentials> resolve() async {
-    final session =
-        await Amplify.Auth.fetchAuthSession(
-              options: const FetchAuthSessionOptions(forceRefresh: false),
-            )
-            as CognitoAuthSession;
+    final session = await Amplify.Auth.fetchAuthSession(
+      options: const FetchAuthSessionOptions(forceRefresh: false),
+    ) as CognitoAuthSession;
 
     final credentials = session.credentialsResult.value;
     return foundation.TemporaryCredentials(

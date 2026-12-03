@@ -47,11 +47,7 @@ const paramErrorDescription = 'error_description';
 const paramErrorURI = 'error_uri';
 
 class MockOAuthServer {
-  MockOAuthServer({
-    MockClientHandler? tokenHandler,
-    MockClientHandler? authorizeHandler,
-  }) : _tokenHandler = tokenHandler,
-       _authorizeHandler = authorizeHandler;
+  MockOAuthServer({this._tokenHandler, this._authorizeHandler});
 
   static MockClientHandler _createHandler({
     MockClientHandler? tokenHandler,

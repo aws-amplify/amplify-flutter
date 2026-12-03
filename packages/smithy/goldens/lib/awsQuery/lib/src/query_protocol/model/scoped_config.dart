@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_query_v1.query_protocol.model.scoped_config; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -122,52 +122,47 @@ class ScopedConfigAwsQuerySerializer
         case 'environment':
           result.environment.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EnvironmentConfig),
-                )
-                as EnvironmentConfig),
+              value,
+              specifiedType: const FullType(EnvironmentConfig),
+            ) as EnvironmentConfig),
           );
         case 'configFile':
           result.configFile.replace(
-            const _i3.XmlBuiltMapSerializer(
-              indexer: _i3.XmlIndexer.awsQueryMap,
-            ).deserialize(
-              serializers,
-              value is String ? const [] : (value as Iterable<Object?>),
-              specifiedType: const FullType(_i2.BuiltMap, [
-                FullType(String),
-                FullType(FileConfigSettings),
-              ]),
-            ),
+            const _i3.XmlBuiltMapSerializer(indexer: _i3.XmlIndexer.awsQueryMap)
+                .deserialize(
+                  serializers,
+                  value is String ? const [] : (value as Iterable<Object?>),
+                  specifiedType: const FullType(_i2.BuiltMap, [
+                    FullType(String),
+                    FullType(FileConfigSettings),
+                  ]),
+                ),
           );
         case 'credentialsFile':
           result.credentialsFile.replace(
-            const _i3.XmlBuiltMapSerializer(
-              indexer: _i3.XmlIndexer.awsQueryMap,
-            ).deserialize(
-              serializers,
-              value is String ? const [] : (value as Iterable<Object?>),
-              specifiedType: const FullType(_i2.BuiltMap, [
-                FullType(String),
-                FullType(FileConfigSettings),
-              ]),
-            ),
+            const _i3.XmlBuiltMapSerializer(indexer: _i3.XmlIndexer.awsQueryMap)
+                .deserialize(
+                  serializers,
+                  value is String ? const [] : (value as Iterable<Object?>),
+                  specifiedType: const FullType(_i2.BuiltMap, [
+                    FullType(String),
+                    FullType(FileConfigSettings),
+                  ]),
+                ),
           );
         case 'client':
           result.client.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(ClientConfig),
-                )
-                as ClientConfig),
+              value,
+              specifiedType: const FullType(ClientConfig),
+            ) as ClientConfig),
           );
         case 'operation':
           result.operation.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(OperationConfig),
-                )
-                as OperationConfig),
+              value,
+              specifiedType: const FullType(OperationConfig),
+            ) as OperationConfig),
           );
       }
     }
@@ -208,32 +203,30 @@ class ScopedConfigAwsQuerySerializer
       result$
         ..add(const _i3.XmlElementName('configFile'))
         ..add(
-          const _i3.XmlBuiltMapSerializer(
-            indexer: _i3.XmlIndexer.awsQueryMap,
-          ).serialize(
-            serializers,
-            configFile,
-            specifiedType: const FullType(_i2.BuiltMap, [
-              FullType(String),
-              FullType(FileConfigSettings),
-            ]),
-          ),
+          const _i3.XmlBuiltMapSerializer(indexer: _i3.XmlIndexer.awsQueryMap)
+              .serialize(
+                serializers,
+                configFile,
+                specifiedType: const FullType(_i2.BuiltMap, [
+                  FullType(String),
+                  FullType(FileConfigSettings),
+                ]),
+              ),
         );
     }
     if (credentialsFile != null) {
       result$
         ..add(const _i3.XmlElementName('credentialsFile'))
         ..add(
-          const _i3.XmlBuiltMapSerializer(
-            indexer: _i3.XmlIndexer.awsQueryMap,
-          ).serialize(
-            serializers,
-            credentialsFile,
-            specifiedType: const FullType(_i2.BuiltMap, [
-              FullType(String),
-              FullType(FileConfigSettings),
-            ]),
-          ),
+          const _i3.XmlBuiltMapSerializer(indexer: _i3.XmlIndexer.awsQueryMap)
+              .serialize(
+                serializers,
+                credentialsFile,
+                specifiedType: const FullType(_i2.BuiltMap, [
+                  FullType(String),
+                  FullType(FileConfigSettings),
+                ]),
+              ),
         );
     }
     if (client != null) {

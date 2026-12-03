@@ -19,12 +19,10 @@ import 'package:aws_signature_v4/aws_signature_v4.dart';
 class ConnectWriteService {
   /// {@macro amplify_connect_client.connect_write_service}
   ConnectWriteService({
-    required String endpoint,
-    required String region,
-    AWSHttpClient? httpClient,
-  }) : _endpoint = endpoint,
-       _region = region,
-       _httpClient = httpClient;
+    required this._endpoint,
+    required this._region,
+    this._httpClient,
+  });
 
   /// Route that creates or updates the caller's profile.
   static const identifyUserPath = '/identify-user';

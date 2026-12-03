@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_json1_1_v1.json_protocol.model.kitchen_sink; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -237,217 +237,177 @@ class KitchenSinkAwsJson11Serializer
       }
       switch (key) {
         case 'Blob':
-          result.blob =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i3.Uint8List),
-                  )
-                  as _i3.Uint8List);
+          result.blob = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i3.Uint8List),
+          ) as _i3.Uint8List);
         case 'Boolean':
-          result.boolean =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.boolean = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'Double':
-          result.double_ =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.double_ = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'EmptyStruct':
           result.emptyStruct.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(EmptyStruct),
-                )
-                as EmptyStruct),
+              value,
+              specifiedType: const FullType(EmptyStruct),
+            ) as EmptyStruct),
           );
         case 'Float':
-          result.float =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.float = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'HttpdateTimestamp':
           result.httpdateTimestamp = _i1.TimestampSerializer.httpDate
               .deserialize(serializers, value);
         case 'Integer':
-          result.integer =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.integer = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'Iso8601Timestamp':
           result.iso8601Timestamp = _i1.TimestampSerializer.dateTime
               .deserialize(serializers, value);
         case 'JsonValue':
-          result.jsonValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i5.JsonObject),
-                  )
-                  as _i5.JsonObject);
+          result.jsonValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i5.JsonObject),
+          ) as _i5.JsonObject);
         case 'ListOfLists':
           result.listOfLists.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltList, [
-                    FullType(_i6.BuiltList, [FullType(String)]),
-                  ]),
-                )
-                as _i6.BuiltList<_i6.BuiltList<String>>),
+              value,
+              specifiedType: const FullType(_i6.BuiltList, [
+                FullType(_i6.BuiltList, [FullType(String)]),
+              ]),
+            ) as _i6.BuiltList<_i6.BuiltList<String>>),
           );
         case 'ListOfMapsOfStrings':
           result.listOfMapsOfStrings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltList, [
-                    FullType(_i6.BuiltMap, [
-                      FullType(String),
-                      FullType(String),
-                    ]),
-                  ]),
-                )
-                as _i6.BuiltList<_i6.BuiltMap<String, String>>),
+              value,
+              specifiedType: const FullType(_i6.BuiltList, [
+                FullType(_i6.BuiltMap, [FullType(String), FullType(String)]),
+              ]),
+            ) as _i6.BuiltList<_i6.BuiltMap<String, String>>),
           );
         case 'ListOfStrings':
           result.listOfStrings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i6.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i6.BuiltList, [FullType(String)]),
+            ) as _i6.BuiltList<String>),
           );
         case 'ListOfStructs':
           result.listOfStructs.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltList, [
-                    FullType(SimpleStruct),
-                  ]),
-                )
-                as _i6.BuiltList<SimpleStruct>),
+              value,
+              specifiedType: const FullType(_i6.BuiltList, [
+                FullType(SimpleStruct),
+              ]),
+            ) as _i6.BuiltList<SimpleStruct>),
           );
         case 'Long':
-          result.long =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i4.Int64),
-                  )
-                  as _i4.Int64);
+          result.long = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i4.Int64),
+          ) as _i4.Int64);
         case 'MapOfListsOfStrings':
           result.mapOfListsOfStrings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltListMultimap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i6.BuiltListMultimap<String, String>),
+              value,
+              specifiedType: const FullType(_i6.BuiltListMultimap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i6.BuiltListMultimap<String, String>),
           );
         case 'MapOfMaps':
           result.mapOfMaps.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltMap, [
-                    FullType(String),
-                    FullType(_i6.BuiltMap, [
-                      FullType(String),
-                      FullType(String),
-                    ]),
-                  ]),
-                )
-                as _i6.BuiltMap<String, _i6.BuiltMap<String, String>>),
+              value,
+              specifiedType: const FullType(_i6.BuiltMap, [
+                FullType(String),
+                FullType(_i6.BuiltMap, [FullType(String), FullType(String)]),
+              ]),
+            ) as _i6.BuiltMap<String, _i6.BuiltMap<String, String>>),
           );
         case 'MapOfStrings':
           result.mapOfStrings.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltMap, [
-                    FullType(String),
-                    FullType(String),
-                  ]),
-                )
-                as _i6.BuiltMap<String, String>),
+              value,
+              specifiedType: const FullType(_i6.BuiltMap, [
+                FullType(String),
+                FullType(String),
+              ]),
+            ) as _i6.BuiltMap<String, String>),
           );
         case 'MapOfStructs':
           result.mapOfStructs.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltMap, [
-                    FullType(String),
-                    FullType(SimpleStruct),
-                  ]),
-                )
-                as _i6.BuiltMap<String, SimpleStruct>),
+              value,
+              specifiedType: const FullType(_i6.BuiltMap, [
+                FullType(String),
+                FullType(SimpleStruct),
+              ]),
+            ) as _i6.BuiltMap<String, SimpleStruct>),
           );
         case 'RecursiveList':
           result.recursiveList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltList, [
-                    FullType(KitchenSink),
-                  ]),
-                )
-                as _i6.BuiltList<KitchenSink>),
+              value,
+              specifiedType: const FullType(_i6.BuiltList, [
+                FullType(KitchenSink),
+              ]),
+            ) as _i6.BuiltList<KitchenSink>),
           );
         case 'RecursiveMap':
           result.recursiveMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i6.BuiltMap, [
-                    FullType(String),
-                    FullType(KitchenSink),
-                  ]),
-                )
-                as _i6.BuiltMap<String, KitchenSink>),
+              value,
+              specifiedType: const FullType(_i6.BuiltMap, [
+                FullType(String),
+                FullType(KitchenSink),
+              ]),
+            ) as _i6.BuiltMap<String, KitchenSink>),
           );
         case 'RecursiveStruct':
           result.recursiveStruct.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(KitchenSink),
-                )
-                as KitchenSink),
+              value,
+              specifiedType: const FullType(KitchenSink),
+            ) as KitchenSink),
           );
         case 'SimpleStruct':
           result.simpleStruct.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(SimpleStruct),
-                )
-                as SimpleStruct),
+              value,
+              specifiedType: const FullType(SimpleStruct),
+            ) as SimpleStruct),
           );
         case 'String':
-          result.string =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.string = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'StructWithJsonName':
           result.structWithJsonName.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(StructWithJsonName),
-                )
-                as StructWithJsonName),
+              value,
+              specifiedType: const FullType(StructWithJsonName),
+            ) as StructWithJsonName),
           );
         case 'Timestamp':
-          result.timestamp =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(DateTime),
-                  )
-                  as DateTime);
+          result.timestamp = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime);
         case 'UnixTimestamp':
           result.unixTimestamp = _i1.TimestampSerializer.epochSeconds
               .deserialize(serializers, value);

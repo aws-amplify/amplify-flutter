@@ -4,7 +4,7 @@
 import 'package:amplify_native_legacy_wrapper/amplify_native_legacy_wrapper.dart';
 import 'package:amplify_native_legacy_wrapper_example/amplifyconfiguration.dart';
 import 'package:aws_common/aws_common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());

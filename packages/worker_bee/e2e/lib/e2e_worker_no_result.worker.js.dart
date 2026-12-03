@@ -32,10 +32,7 @@ class E2EWorkerNoResultImpl extends E2EWorkerNoResult {
         .map(Uri.encodeComponent)
         .join('/');
     const relativePaths = zDebugMode
-        ? [
-            'packages/e2e/workers.js',
-            'packages/e2e/workers.debug.dart.js',
-          ]
+        ? ['packages/e2e/workers.js', 'packages/e2e/workers.debug.dart.js']
         : [
             'packages/e2e/workers.min.js',
             'packages/e2e/workers.release.dart.js',

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library aws_query_v1.query_protocol.model.simple_input_params_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -139,68 +139,50 @@ class SimpleInputParamsInputAwsQuerySerializer
       }
       switch (key) {
         case 'Foo':
-          result.foo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.foo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Bar':
-          result.bar =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.bar = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Baz':
-          result.baz =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(bool),
-                  )
-                  as bool);
+          result.baz = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool);
         case 'Bam':
-          result.bam =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.bam = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
         case 'FloatValue':
-          result.floatValue =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.floatValue = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'Boo':
-          result.boo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(double),
-                  )
-                  as double);
+          result.boo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(double),
+          ) as double);
         case 'Qux':
-          result.qux =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(_i3.Uint8List),
-                  )
-                  as _i3.Uint8List);
+          result.qux = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(_i3.Uint8List),
+          ) as _i3.Uint8List);
         case 'FooEnum':
-          result.fooEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'IntegerEnum':
-          result.integerEnum =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(int),
-                  )
-                  as int);
+          result.integerEnum = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int);
       }
     }
 

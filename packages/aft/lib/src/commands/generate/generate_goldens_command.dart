@@ -144,9 +144,9 @@ class GenerateGoldensCommand extends AmplifyCommand {
     }
 
     // Replace `coral` references
-    final allModelFiles = Directory(
-      modelsPath,
-    ).listSync(recursive: true).whereType<File>();
+    final allModelFiles = Directory(modelsPath)
+        .listSync(recursive: true)
+        .whereType<File>();
     for (final file in allModelFiles) {
       final content = file.readAsStringSync();
       file.writeAsStringSync(content.replaceAll('coral', 'example'));

@@ -24,10 +24,9 @@ final class IndexedDbRecordStorage extends RecordStorage {
     required super.maxBytesPerBatch,
     required super.maxRecordSizeBytes,
     required super.initialCachedSize,
-    required IDBDatabase database,
-    required String storeName,
-  }) : _database = database,
-       _storeName = storeName;
+    required this._database,
+    required this._storeName,
+  });
 
   /// {@macro amplify_record_cache.indexeddb_record_storage}
   ///

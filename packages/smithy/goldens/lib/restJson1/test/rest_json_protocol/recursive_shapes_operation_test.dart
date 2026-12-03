@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.recursive_shapes_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -25,8 +25,7 @@ void main() {
         documentation: 'Serializes recursive structures',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "nested": {\n        "foo": "Foo1",\n        "nested": {\n            "bar": "Bar1",\n            "recursiveMember": {\n                "foo": "Foo2",\n                "nested": {\n                    "bar": "Bar2"\n                }\n            }\n        }\n    }\n}',
+        body: '{\n    "nested": {\n        "foo": "Foo1",\n        "nested": {\n            "bar": "Bar1",\n            "recursiveMember": {\n                "foo": "Foo2",\n                "nested": {\n                    "bar": "Bar2"\n                }\n            }\n        }\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'nested': {
@@ -73,8 +72,7 @@ void main() {
         documentation: 'Serializes recursive structures',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "nested": {\n        "foo": "Foo1",\n        "nested": {\n            "bar": "Bar1",\n            "recursiveMember": {\n                "foo": "Foo2",\n                "nested": {\n                    "bar": "Bar2"\n                }\n            }\n        }\n    }\n}',
+        body: '{\n    "nested": {\n        "foo": "Foo1",\n        "nested": {\n            "bar": "Bar1",\n            "recursiveMember": {\n                "foo": "Foo2",\n                "nested": {\n                    "bar": "Bar2"\n                }\n            }\n        }\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'nested': {
@@ -138,12 +136,9 @@ class RecursiveShapesInputOutputRestJson1Serializer
         case 'nested':
           result.nested.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(
-                    RecursiveShapesInputOutputNested1,
-                  ),
-                )
-                as RecursiveShapesInputOutputNested1),
+              value,
+              specifiedType: const FullType(RecursiveShapesInputOutputNested1),
+            ) as RecursiveShapesInputOutputNested1),
           );
       }
     }
@@ -191,21 +186,16 @@ class RecursiveShapesInputOutputNested1RestJson1Serializer
       }
       switch (key) {
         case 'foo':
-          result.foo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.foo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'nested':
           result.nested.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(
-                    RecursiveShapesInputOutputNested2,
-                  ),
-                )
-                as RecursiveShapesInputOutputNested2),
+              value,
+              specifiedType: const FullType(RecursiveShapesInputOutputNested2),
+            ) as RecursiveShapesInputOutputNested2),
           );
       }
     }
@@ -253,21 +243,16 @@ class RecursiveShapesInputOutputNested2RestJson1Serializer
       }
       switch (key) {
         case 'bar':
-          result.bar =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.bar = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'recursiveMember':
           result.recursiveMember.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(
-                    RecursiveShapesInputOutputNested1,
-                  ),
-                )
-                as RecursiveShapesInputOutputNested1),
+              value,
+              specifiedType: const FullType(RecursiveShapesInputOutputNested1),
+            ) as RecursiveShapesInputOutputNested1),
           );
       }
     }

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v2.rest_json_protocol.test.greeting_with_errors_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -24,8 +24,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonGreetingWithErrors',
-        documentation:
-            'Ensures that operations with errors successfully know how\nto deserialize a successful response. As of January 2021,\nserver implementations are expected to respond with a\nJSON object regardless of if the output parameters are\nempty.',
+        documentation: 'Ensures that operations with errors successfully know how\nto deserialize a successful response. As of January 2021,\nserver implementations are expected to respond with a\nJSON object regardless of if the output parameters are\nempty.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{}',
@@ -51,8 +50,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonGreetingWithErrorsNoPayload',
-        documentation:
-            'This test is similar to RestJsonGreetingWithErrors, but it\nensures that clients can gracefully deal with a server\nomitting a response payload.',
+        documentation: 'This test is similar to RestJsonGreetingWithErrors, but it\nensures that clients can gracefully deal with a server\nomitting a response payload.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '',
@@ -87,8 +85,7 @@ void main() {
         documentation: 'Serializes a complex error with no message member',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "TopLevel": "Top level",\n    "Nested": {\n        "Fooooo": "bar"\n    }\n}',
+        body: '{\n    "TopLevel": "Top level",\n    "Nested": {\n        "Fooooo": "bar"\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'Header': 'Header',
@@ -166,8 +163,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonFooErrorUsingXAmznErrorType',
-        documentation:
-            'Serializes the X-Amzn-ErrorType header. For an example service, see Amazon EKS.',
+        documentation: 'Serializes the X-Amzn-ErrorType header. For an example service, see Amazon EKS.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: null,
@@ -199,8 +195,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonFooErrorUsingXAmznErrorTypeWithUri',
-        documentation:
-            'Some X-Amzn-Errortype headers contain URLs. Clients need to split the URL on \':\' and take only the first half of the string. For example, \'ValidationException:http://internal.amazon.com/example/com.amazon.example.validate/\'\nis to be interpreted as \'ValidationException\'.\n\nFor an example service see Amazon Polly.',
+        documentation: 'Some X-Amzn-Errortype headers contain URLs. Clients need to split the URL on \':\' and take only the first half of the string. For example, \'ValidationException:http://internal.amazon.com/example/com.amazon.example.validate/\'\nis to be interpreted as \'ValidationException\'.\n\nFor an example service see Amazon Polly.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: null,
@@ -209,8 +204,7 @@ void main() {
         vendorParamsShape: null,
         vendorParams: {},
         headers: {
-          'X-Amzn-Errortype':
-              'FooError:http://internal.amazon.com/example/com.amazon.example.validate/',
+          'X-Amzn-Errortype': 'FooError:http://internal.amazon.com/example/com.amazon.example.validate/',
         },
         forbidHeaders: [],
         requireHeaders: [],
@@ -237,8 +231,7 @@ void main() {
         ),
         testCase: const _i2.HttpResponseTestCase(
           id: 'RestJsonFooErrorUsingXAmznErrorTypeWithUriAndNamespace',
-          documentation:
-              'X-Amzn-Errortype might contain a URL and a namespace. Client should extract only the shape name. This is a pathalogical case that might not actually happen in any deployed AWS service.',
+          documentation: 'X-Amzn-Errortype might contain a URL and a namespace. Client should extract only the shape name. This is a pathalogical case that might not actually happen in any deployed AWS service.',
           protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
           authScheme: null,
           body: null,
@@ -247,8 +240,7 @@ void main() {
           vendorParamsShape: null,
           vendorParams: {},
           headers: {
-            'X-Amzn-Errortype':
-                'aws.protocoltests.restjson#FooError:http://internal.amazon.com/example/com.amazon.example.validate/',
+            'X-Amzn-Errortype': 'aws.protocoltests.restjson#FooError:http://internal.amazon.com/example/com.amazon.example.validate/',
           },
           forbidHeaders: [],
           requireHeaders: [],
@@ -274,8 +266,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonFooErrorUsingCode',
-        documentation:
-            'This example uses the \'code\' property in the output rather than X-Amzn-Errortype. Some services do this though it\'s preferable to send the X-Amzn-Errortype. Client implementations must first check for the X-Amzn-Errortype and then check for a top-level \'code\' property.\n\nFor example service see Amazon S3 Glacier.',
+        documentation: 'This example uses the \'code\' property in the output rather than X-Amzn-Errortype. Some services do this though it\'s preferable to send the X-Amzn-Errortype. Client implementations must first check for the X-Amzn-Errortype and then check for a top-level \'code\' property.\n\nFor example service see Amazon S3 Glacier.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{\n    "code": "FooError"\n}',
@@ -307,8 +298,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonFooErrorUsingCodeAndNamespace',
-        documentation:
-            'Some services serialize errors using code, and it might contain a namespace. Clients should just take the last part of the string after \'#\'.',
+        documentation: 'Some services serialize errors using code, and it might contain a namespace. Clients should just take the last part of the string after \'#\'.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{\n    "code": "aws.protocoltests.restjson#FooError"\n}',
@@ -340,12 +330,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonFooErrorUsingCodeUriAndNamespace',
-        documentation:
-            'Some services serialize errors using code, and it might contain a namespace. It also might contain a URI. Clients should just take the last part of the string after \'#\' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.',
+        documentation: 'Some services serialize errors using code, and it might contain a namespace. It also might contain a URI. Clients should just take the last part of the string after \'#\' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "code": "aws.protocoltests.restjson#FooError:http://internal.amazon.com/example/com.amazon.example.validate/"\n}',
+        body: '{\n    "code": "aws.protocoltests.restjson#FooError:http://internal.amazon.com/example/com.amazon.example.validate/"\n}',
         bodyMediaType: 'application/json',
         params: {},
         vendorParamsShape: null,
@@ -406,8 +394,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonFooErrorWithDunderTypeAndNamespace',
-        documentation:
-            'Some services serialize errors using __type, and it might contain a namespace. Clients should just take the last part of the string after \'#\'.',
+        documentation: 'Some services serialize errors using __type, and it might contain a namespace. Clients should just take the last part of the string after \'#\'.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{\n    "__type": "aws.protocoltests.restjson#FooError"\n}',
@@ -439,12 +426,10 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonFooErrorWithDunderTypeUriAndNamespace',
-        documentation:
-            'Some services serialize errors using __type, and it might contain a namespace. It also might contain a URI. Clients should just take the last part of the string after \'#\' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.',
+        documentation: 'Some services serialize errors using __type, and it might contain a namespace. It also might contain a URI. Clients should just take the last part of the string after \'#\' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
-        body:
-            '{\n    "__type": "aws.protocoltests.restjson#FooError:http://internal.amazon.com/example/com.amazon.example.validate/"\n}',
+        body: '{\n    "__type": "aws.protocoltests.restjson#FooError:http://internal.amazon.com/example/com.amazon.example.validate/"\n}',
         bodyMediaType: 'application/json',
         params: {},
         vendorParamsShape: null,
@@ -526,12 +511,10 @@ class GreetingWithErrorsOutputRestJson1Serializer
       }
       switch (key) {
         case 'greeting':
-          result.greeting =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.greeting = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -577,26 +560,21 @@ class ComplexErrorRestJson1Serializer
       }
       switch (key) {
         case 'Header':
-          result.header =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.header = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'TopLevel':
-          result.topLevel =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.topLevel = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
         case 'Nested':
           result.nested.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(ComplexNestedErrorData),
-                )
-                as ComplexNestedErrorData),
+              value,
+              specifiedType: const FullType(ComplexNestedErrorData),
+            ) as ComplexNestedErrorData),
           );
       }
     }
@@ -644,12 +622,10 @@ class ComplexNestedErrorDataRestJson1Serializer
       }
       switch (key) {
         case 'Foo':
-          result.foo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.foo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 
@@ -726,12 +702,10 @@ class InvalidGreetingRestJson1Serializer
       }
       switch (key) {
         case 'Message':
-          result.message =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.message = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

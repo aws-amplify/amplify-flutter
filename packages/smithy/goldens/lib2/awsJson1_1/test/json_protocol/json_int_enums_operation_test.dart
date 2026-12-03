@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_json1_1_v2.json_protocol.test.json_int_enums_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -29,8 +29,7 @@ void main() {
         documentation: 'Serializes simple scalar properties',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "intEnum1": 1,\n    "intEnum2": 2,\n    "intEnum3": 3,\n    "intEnumList": [\n        1,\n        2\n    ],\n    "intEnumSet": [\n        1,\n        2\n    ],\n    "intEnumMap": {\n        "a": 1,\n        "b": 2\n    }\n}',
+        body: '{\n    "intEnum1": 1,\n    "intEnum2": 2,\n    "intEnum3": 3,\n    "intEnumList": [\n        1,\n        2\n    ],\n    "intEnumSet": [\n        1,\n        2\n    ],\n    "intEnumMap": {\n        "a": 1,\n        "b": 2\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'intEnum1': 1,
@@ -75,8 +74,7 @@ void main() {
         documentation: 'Serializes simple scalar properties',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "intEnum1": 1,\n    "intEnum2": 2,\n    "intEnum3": 3,\n    "intEnumList": [\n        1,\n        2\n    ],\n    "intEnumSet": [\n        1,\n        2\n    ],\n    "intEnumMap": {\n        "a": 1,\n        "b": 2\n    }\n}',
+        body: '{\n    "intEnum1": 1,\n    "intEnum2": 2,\n    "intEnum3": 3,\n    "intEnumList": [\n        1,\n        2\n    ],\n    "intEnumSet": [\n        1,\n        2\n    ],\n    "intEnumMap": {\n        "a": 1,\n        "b": 2\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'intEnum1': 1,
@@ -133,56 +131,47 @@ class JsonIntEnumsInputOutputAwsJson11Serializer
       }
       switch (key) {
         case 'intEnum1':
-          result.intEnum1 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum1 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnum2':
-          result.intEnum2 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum2 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnum3':
-          result.intEnum3 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(IntegerEnum),
-                  )
-                  as IntegerEnum);
+          result.intEnum3 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(IntegerEnum),
+          ) as IntegerEnum);
         case 'intEnumList':
           result.intEnumList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltList, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i5.BuiltList<IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i5.BuiltList, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i5.BuiltList<IntegerEnum>),
           );
         case 'intEnumSet':
           result.intEnumSet.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltSet, [
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i5.BuiltSet<IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i5.BuiltSet, [
+                FullType(IntegerEnum),
+              ]),
+            ) as _i5.BuiltSet<IntegerEnum>),
           );
         case 'intEnumMap':
           result.intEnumMap.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i5.BuiltMap, [
-                    FullType(String),
-                    FullType(IntegerEnum),
-                  ]),
-                )
-                as _i5.BuiltMap<String, IntegerEnum>),
+              value,
+              specifiedType: const FullType(_i5.BuiltMap, [
+                FullType(String),
+                FullType(IntegerEnum),
+              ]),
+            ) as _i5.BuiltMap<String, IntegerEnum>),
           );
       }
     }

@@ -48,49 +48,45 @@ void main() {
     await dataStore.save(post);
   });
 
-  test(
-    'A PlatformException for malformed request results in the corresponding DataStoreError',
-    () async {
-      binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        dataStoreChannel,
-        (MethodCall methodCall) async {
-          throw PlatformException(
-            code: 'DataStoreException',
-            details: {
-              'message': 'Save failed for whatever known reason',
-              'recoverySuggestion': 'some insightful suggestion',
-              'underlyingException': 'Act of God',
-            },
-          );
+  test('A PlatformException for malformed request results in the corresponding DataStoreError', () async {
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(dataStoreChannel, (
+      MethodCall methodCall,
+    ) async {
+      throw PlatformException(
+        code: 'DataStoreException',
+        details: {
+          'message': 'Save failed for whatever known reason',
+          'recoverySuggestion': 'some insightful suggestion',
+          'underlyingException': 'Act of God',
         },
       );
-      expect(
-        () => dataStore.save(
-          Post(
-            title: 'Test Post',
-            rating: 10,
-            created: TemporalDateTime.fromString("2020-02-20T20:20:20-08:00"),
-          ),
+    });
+    expect(
+      () => dataStore.save(
+        Post(
+          title: 'Test Post',
+          rating: 10,
+          created: TemporalDateTime.fromString("2020-02-20T20:20:20-08:00"),
         ),
-        throwsA(
-          isA<DataStoreException>()
-              .having(
-                (exception) => exception.message,
-                'message',
-                'Save failed for whatever known reason',
-              )
-              .having(
-                (exception) => exception.recoverySuggestion,
-                'recoverySuggestion',
-                'some insightful suggestion',
-              )
-              .having(
-                (exception) => exception.underlyingException,
-                'underlyingException',
-                'Act of God',
-              ),
-        ),
-      );
-    },
-  );
+      ),
+      throwsA(
+        isA<DataStoreException>()
+            .having(
+              (exception) => exception.message,
+              'message',
+              'Save failed for whatever known reason',
+            )
+            .having(
+              (exception) => exception.recoverySuggestion,
+              'recoverySuggestion',
+              'some insightful suggestion',
+            )
+            .having(
+              (exception) => exception.underlyingException,
+              'underlyingException',
+              'Act of God',
+            ),
+      ),
+    );
+  });
 }

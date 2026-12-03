@@ -15,8 +15,8 @@ import 'package:meta/meta.dart';
 class AmplifySecureStorageLinux extends AmplifySecureStorageInterface {
   AmplifySecureStorageLinux({
     required super.config,
-    @visibleForTesting String? packageId,
-  }) : _packageId = packageId;
+    @visibleForTesting this._packageId,
+  });
 
   @override
   Future<void> write({required String key, required String value}) async {

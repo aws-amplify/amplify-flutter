@@ -9,9 +9,7 @@ import 'package:meta/meta.dart';
 @immutable
 mixin AWSEquatable<T extends AWSEquatable<T>> on Object {
   /// The type's equatable properties.
-  @JsonKey(
-    includeToJson: false,
-  ) // Workaround for https://github.com/google/json_serializable.dart/issues/1102
+  @JsonKey(includeToJson: false) // Workaround for https://github.com/google/json_serializable.dart/issues/1102
   List<Object?> get props;
 
   @override
@@ -20,8 +18,6 @@ mixin AWSEquatable<T extends AWSEquatable<T>> on Object {
       other is T && const DeepCollectionEquality().equals(props, other.props);
 
   @override
-  @JsonKey(
-    includeToJson: false,
-  ) // Workaround for https://github.com/google/json_serializable.dart/issues/1102
+  @JsonKey(includeToJson: false) // Workaround for https://github.com/google/json_serializable.dart/issues/1102
   int get hashCode => const DeepCollectionEquality().hash(props);
 }

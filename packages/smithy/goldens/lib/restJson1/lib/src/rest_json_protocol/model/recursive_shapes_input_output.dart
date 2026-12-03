@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v1.rest_json_protocol.model.recursive_shapes_input_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -94,12 +94,9 @@ class RecursiveShapesInputOutputRestJson1Serializer
         case 'nested':
           result.nested.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(
-                    RecursiveShapesInputOutputNested1,
-                  ),
-                )
-                as RecursiveShapesInputOutputNested1),
+              value,
+              specifiedType: const FullType(RecursiveShapesInputOutputNested1),
+            ) as RecursiveShapesInputOutputNested1),
           );
       }
     }

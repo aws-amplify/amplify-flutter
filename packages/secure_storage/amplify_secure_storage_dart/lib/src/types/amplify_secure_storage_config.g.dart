@@ -87,20 +87,16 @@ class _$AmplifySecureStorageConfigSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'namespace':
-          result.namespace =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.namespace = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'scope':
-          result.scope =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.scope = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'webOptions':
           result.webOptions.replace(

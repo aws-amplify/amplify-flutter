@@ -1,7 +1,7 @@
 import 'package:amplify_datastore_example/widgets/auth_view.dart';
 import 'package:amplify_datastore_example/widgets/public_view.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NavigatorScaffold extends StatefulWidget {
   const NavigatorScaffold({super.key, this.isAmplifyConfigured = false});

@@ -86,25 +86,26 @@ OAuthErrorCode _$valueOf(String name) {
   }
 }
 
-final BuiltSet<OAuthErrorCode> _$values =
-    BuiltSet<OAuthErrorCode>(const <OAuthErrorCode>[
-      _$invalidRequest,
-      _$unauthorizedClient,
-      _$accessDenied,
-      _$unsupportedResponseType,
-      _$invalidScope,
-      _$serverError,
-      _$temporarilyUnavailable,
-      _$interactionRequired,
-      _$loginRequired,
-      _$accountSelectionRequired,
-      _$consentRequired,
-      _$invalidRequestUri,
-      _$invalidRequestObject,
-      _$requestNotSupported,
-      _$requestUriNotSupported,
-      _$registrationUriNotSupported,
-    ]);
+final BuiltSet<OAuthErrorCode> _$values = BuiltSet<OAuthErrorCode>(
+  const <OAuthErrorCode>[
+    _$invalidRequest,
+    _$unauthorizedClient,
+    _$accessDenied,
+    _$unsupportedResponseType,
+    _$invalidScope,
+    _$serverError,
+    _$temporarilyUnavailable,
+    _$interactionRequired,
+    _$loginRequired,
+    _$accountSelectionRequired,
+    _$consentRequired,
+    _$invalidRequestUri,
+    _$invalidRequestObject,
+    _$requestNotSupported,
+    _$requestUriNotSupported,
+    _$registrationUriNotSupported,
+  ],
+);
 
 Serializers _$oauthSerializers =
     (Serializers().toBuilder()
@@ -259,36 +260,28 @@ class _$OAuthParametersSerializer
                   as String;
           break;
         case 'code':
-          result.code =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.code = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'error':
-          result.error =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(OAuthErrorCode),
-                  )
-                  as OAuthErrorCode?;
+          result.error = serializers.deserialize(
+            value,
+            specifiedType: const FullType(OAuthErrorCode),
+          ) as OAuthErrorCode?;
           break;
         case 'error_description':
-          result.errorDescription =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.errorDescription = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'error_uri':
-          result.errorUri =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.errorUri = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
       }
     }

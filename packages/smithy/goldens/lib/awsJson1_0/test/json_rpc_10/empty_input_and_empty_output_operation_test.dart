@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_json1_0_v1.json_rpc_10.test.empty_input_and_empty_output_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -61,8 +61,7 @@ void main() {
         ),
         testCase: const _i2.HttpResponseTestCase(
           id: 'AwsJson10EmptyInputAndEmptyOutputSendJsonObject',
-          documentation:
-              'A service will always return a JSON object for operations with modeled output.',
+          documentation: 'A service will always return a JSON object for operations with modeled output.',
           protocol: _i3.ShapeId(
             namespace: 'aws.protocols',
             shape: 'awsJson1_0',

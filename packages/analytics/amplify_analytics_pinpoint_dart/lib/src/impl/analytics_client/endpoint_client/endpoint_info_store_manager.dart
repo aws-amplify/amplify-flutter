@@ -15,10 +15,9 @@ import 'package:amplify_secure_storage_dart/amplify_secure_storage_dart.dart';
 class EndpointInfoStoreManager {
   /// {@macro amplify_analytics_pinpoint_dart.endpoint_info_store_manager}
   EndpointInfoStoreManager({
-    required SecureStorageInterface store,
-    LegacyNativeDataProvider? legacyNativeDataProvider,
-  }) : _store = store,
-       _legacyNativeDataProvider = legacyNativeDataProvider;
+    required this._store,
+    this._legacyNativeDataProvider,
+  });
 
   final SecureStorageInterface _store;
   final LegacyNativeDataProvider? _legacyNativeDataProvider;

@@ -3,7 +3,7 @@
 
 // ignore: implementation_imports
 import 'package:amplify_analytics_pinpoint_dart/src/impl/flutter_provider_interfaces/app_lifecycle_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// {@template amplify_analytics_pinpoint.flutter_app_lifecycle_provider}
 /// Provides callbacks to notify listeners when app is foregrounded or backgrounded.

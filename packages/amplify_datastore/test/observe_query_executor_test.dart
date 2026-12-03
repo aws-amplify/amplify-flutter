@@ -41,9 +41,8 @@ void main() {
       QueryPagination? pagination,
       List<QuerySortBy>? sortBy,
     }) {
-      return Future.delayed(
-        Duration(milliseconds: 100),
-      ).then((value) => [initialBlog as T]);
+      return Future.delayed(Duration(milliseconds: 100))
+          .then((value) => [initialBlog as T]);
     }
 
     Stream<SubscriptionEvent<T>> observe<T extends Model>(

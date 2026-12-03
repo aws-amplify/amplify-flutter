@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_json1_1_v1.json_protocol.test.json_unions_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -188,8 +188,7 @@ void main() {
         documentation: 'Serializes a timestamp union value',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "contents": {\n        "timestampValue": 1398796238\n    }\n}',
+        body: '{\n    "contents": {\n        "timestampValue": 1398796238\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'contents': {'timestampValue': 1398796238},
@@ -269,8 +268,7 @@ void main() {
         documentation: 'Serializes a list union value',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "contents": {\n        "listValue": ["foo", "bar"]\n    }\n}',
+        body: '{\n    "contents": {\n        "listValue": ["foo", "bar"]\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'contents': {
@@ -312,8 +310,7 @@ void main() {
         documentation: 'Serializes a map union value',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "contents": {\n        "mapValue": {\n            "foo": "bar",\n            "spam": "eggs"\n        }\n    }\n}',
+        body: '{\n    "contents": {\n        "mapValue": {\n            "foo": "bar",\n            "spam": "eggs"\n        }\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'contents': {
@@ -355,8 +352,7 @@ void main() {
         documentation: 'Serializes a structure union value',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "contents": {\n        "structureValue": {\n            "hi": "hello"\n        }\n    }\n}',
+        body: '{\n    "contents": {\n        "structureValue": {\n            "hi": "hello"\n        }\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'contents': {
@@ -522,8 +518,7 @@ void main() {
         documentation: 'Deserializes a timestamp union value',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "contents": {\n        "timestampValue": 1398796238\n    }\n}',
+        body: '{\n    "contents": {\n        "timestampValue": 1398796238\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'contents': {'timestampValue': 1398796238},
@@ -585,8 +580,7 @@ void main() {
         documentation: 'Deserializes a list union value',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "contents": {\n        "listValue": ["foo", "bar"]\n    }\n}',
+        body: '{\n    "contents": {\n        "listValue": ["foo", "bar"]\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'contents': {
@@ -619,8 +613,7 @@ void main() {
         documentation: 'Deserializes a map union value',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "contents": {\n        "mapValue": {\n            "foo": "bar",\n            "spam": "eggs"\n        }\n    }\n}',
+        body: '{\n    "contents": {\n        "mapValue": {\n            "foo": "bar",\n            "spam": "eggs"\n        }\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'contents': {
@@ -653,8 +646,7 @@ void main() {
         documentation: 'Deserializes a structure union value',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
-        body:
-            '{\n    "contents": {\n        "structureValue": {\n            "hi": "hello"\n        }\n    }\n}',
+        body: '{\n    "contents": {\n        "structureValue": {\n            "hi": "hello"\n        }\n    }\n}',
         bodyMediaType: 'application/json',
         params: {
           'contents': {
@@ -704,12 +696,10 @@ class UnionInputOutputAwsJson11Serializer
       }
       switch (key) {
         case 'contents':
-          result.contents =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(MyUnion),
-                  )
-                  as MyUnion);
+          result.contents = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(MyUnion),
+          ) as MyUnion);
       }
     }
 

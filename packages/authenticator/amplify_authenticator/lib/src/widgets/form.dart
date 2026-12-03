@@ -18,7 +18,7 @@ import 'package:amplify_core/src/config/amplify_outputs/auth/identity_provider.d
 import 'package:amplify_core/src/config/amplify_outputs/auth/mfa.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Base class for Authenticator forms and ancestor of all Authenticator
 /// form fields.
@@ -413,9 +413,11 @@ class _SignInFormState extends AuthenticatorFormState<SignInForm> {
       return const [];
     }
 
-    final socialProviders = InheritedConfig.of(
-      context,
-    ).amplifyOutputs?.auth?.oauth?.identityProviders;
+    final socialProviders = InheritedConfig.of(context)
+        .amplifyOutputs
+        ?.auth
+        ?.oauth
+        ?.identityProviders;
 
     if (socialProviders == null || socialProviders.isEmpty) {
       return const [];

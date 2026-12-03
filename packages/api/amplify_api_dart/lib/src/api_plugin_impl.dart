@@ -29,12 +29,10 @@ import 'package:meta/meta.dart';
 class AmplifyAPIDart extends APIPluginInterface with AWSDebuggable {
   /// {@macro amplify_api_dart.amplify_api_dart}
   AmplifyAPIDart({
-    APIPluginOptions options = const APIPluginOptions(),
-    ConnectivityPlatform connectivity = const ConnectivityPlatform(),
-    ProcessLifeCycle processLifeCycle = const ProcessLifeCycle(),
-  }) : _options = options,
-       _connectivity = connectivity,
-       _processLifeCycle = processLifeCycle {
+    this._options = const APIPluginOptions(),
+    this._connectivity = const ConnectivityPlatform(),
+    this._processLifeCycle = const ProcessLifeCycle(),
+  }) {
     _options.authProviders.forEach(registerAuthProvider);
   }
 

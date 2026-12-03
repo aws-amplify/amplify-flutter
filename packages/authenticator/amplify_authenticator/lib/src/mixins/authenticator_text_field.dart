@@ -4,9 +4,9 @@
 import 'package:amplify_authenticator/src/controllers/authenticator_text_field_controller.dart';
 import 'package:amplify_authenticator/src/widgets/form.dart';
 import 'package:amplify_authenticator/src/widgets/form_field.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 mixin AuthenticatorTextField<
   FieldType extends Enum,
@@ -177,9 +177,8 @@ mixin AuthenticatorTextField<
         ? widget.hintTextKey?.resolve(context, inputResolver)
         : widget.hintText!;
     return ValueListenableBuilder<bool>(
-      valueListenable: AuthenticatorFormState.of(
-        context,
-      ).obscureTextToggleValue,
+      valueListenable: AuthenticatorFormState.of(context)
+          .obscureTextToggleValue,
       builder: (BuildContext context, bool toggleObscureText, Widget? _) {
         final obscureText = this.obscureText && toggleObscureText;
         // Don't sync during build

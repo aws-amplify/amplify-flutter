@@ -20,13 +20,12 @@ abstract class ConfirmSignInFormField<FieldValue extends Object>
     super.title,
     super.hintText,
     super.validator,
-    CognitoUserAttributeKey? customAttributeKey,
+    this._customAttributeKey,
     bool? required,
     super.autofillHints,
     super.enabledOverride,
     super.visible,
-  }) : _customAttributeKey = customAttributeKey,
-       super._(requiredOverride: required);
+  }) : super._(requiredOverride: required);
 
   /// Creates a new password component.
   static ConfirmSignInFormField<String> newPassword({

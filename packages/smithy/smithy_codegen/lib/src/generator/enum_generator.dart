@@ -221,9 +221,10 @@ class EnumGenerator extends LibraryGenerator<EnumShape> {
                 (c) => c
                   ..lambda = true
                   ..requiredParameters.add(Parameter((p) => p..name = 'el'))
-                  ..body = refer(
-                    'el',
-                  ).property('value').equalTo(refer('value')).code,
+                  ..body = refer('el')
+                      .property('value')
+                      .equalTo(refer('value'))
+                      .code,
               ).closure,
             ]).code,
         ),

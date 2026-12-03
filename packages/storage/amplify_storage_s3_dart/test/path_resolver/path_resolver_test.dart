@@ -89,22 +89,19 @@ void main() {
       );
     });
 
-    test(
-      'should throw StorageAccessDeniedException if AuthProvider throws SessionExpiredException',
-      () async {
-        final tokenAmplifyAuthProvider = MockTokenIdentityAmplifyAuthProvider(
-          getIdException: const SessionExpiredException('Session Expired.'),
-        );
-        final pathResolver = S3PathResolver(
-          identityProvider: tokenAmplifyAuthProvider,
-        );
-        final path = StoragePath.fromIdentityId((id) => 'foo/$id/bar');
-        expect(
-          () => pathResolver.resolvePath(path: path),
-          throwsA(isA<StorageAccessDeniedException>()),
-        );
-      },
-    );
+    test('should throw StorageAccessDeniedException if AuthProvider throws SessionExpiredException', () async {
+      final tokenAmplifyAuthProvider = MockTokenIdentityAmplifyAuthProvider(
+        getIdException: const SessionExpiredException('Session Expired.'),
+      );
+      final pathResolver = S3PathResolver(
+        identityProvider: tokenAmplifyAuthProvider,
+      );
+      final path = StoragePath.fromIdentityId((id) => 'foo/$id/bar');
+      expect(
+        () => pathResolver.resolvePath(path: path),
+        throwsA(isA<StorageAccessDeniedException>()),
+      );
+    });
 
     test('should throw UnknownException for any other exception', () async {
       final tokenAmplifyAuthProvider = MockTokenIdentityAmplifyAuthProvider(

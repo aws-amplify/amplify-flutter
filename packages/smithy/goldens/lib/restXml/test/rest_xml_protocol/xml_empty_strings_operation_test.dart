@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_xml_v1.rest_xml_protocol.test.xml_empty_strings_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -23,8 +23,7 @@ void main() {
         documentation: 'Serializes xml empty strings',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlEmptyStringsInputOutput>\n    <emptyString></emptyString>\n</XmlEmptyStringsInputOutput>\n',
+        body: '<XmlEmptyStringsInputOutput>\n    <emptyString></emptyString>\n</XmlEmptyStringsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'emptyString': ''},
         vendorParamsShape: null,
@@ -56,8 +55,7 @@ void main() {
         documentation: 'Deserializes xml empty strings',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlEmptyStringsInputOutput>\n    <emptyString></emptyString>\n</XmlEmptyStringsInputOutput>\n',
+        body: '<XmlEmptyStringsInputOutput>\n    <emptyString></emptyString>\n</XmlEmptyStringsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'emptyString': ''},
         vendorParamsShape: null,
@@ -84,8 +82,7 @@ void main() {
             'Empty self closed string are deserialized as empty string',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restXml'),
         authScheme: null,
-        body:
-            '<XmlEmptyStringsInputOutput>\n    <emptyString/>\n</XmlEmptyStringsInputOutput>\n',
+        body: '<XmlEmptyStringsInputOutput>\n    <emptyString/>\n</XmlEmptyStringsInputOutput>\n',
         bodyMediaType: 'application/xml',
         params: {'emptyString': ''},
         vendorParamsShape: null,
@@ -132,12 +129,10 @@ class XmlEmptyStringsInputOutputRestXmlSerializer
       }
       switch (key) {
         case 'emptyString':
-          result.emptyString =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.emptyString = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

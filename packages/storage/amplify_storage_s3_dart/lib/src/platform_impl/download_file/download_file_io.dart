@@ -108,8 +108,7 @@ Future<String> _ensureDestinationWritable(AWSFile file) async {
   if (await FileSystemEntity.isDirectory(destinationPath)) {
     throw const UnknownException(
       'Download destination file path is a directory.',
-      recoverySuggestion:
-          'Ensure the `path` property of your `AWSFile` is pointing to a file and not a directory.',
+      recoverySuggestion: 'Ensure the `path` property of your `AWSFile` is pointing to a file and not a directory.',
     );
   }
 

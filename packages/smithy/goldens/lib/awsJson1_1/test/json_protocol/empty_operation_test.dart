@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_json1_1_v1.json_protocol.test.empty_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -103,8 +103,7 @@ void main() {
         ),
         testCase: const _i2.HttpRequestTestCase(
           id: 'json_1_1_client_sends_empty_payload_for_no_input_shape',
-          documentation:
-              'Clients must always send an empty JSON object payload for\noperations with no input (that is, `{}`). While AWS service\nimplementations support requests with no payload or requests\nthat send `{}`, always sending `{}` from the client is\npreferred for forward compatibility in case input is ever\nadded to an operation.',
+          documentation: 'Clients must always send an empty JSON object payload for\noperations with no input (that is, `{}`). While AWS service\nimplementations support requests with no payload or requests\nthat send `{}`, always sending `{}` from the client is\npreferred for forward compatibility in case input is ever\nadded to an operation.',
           protocol: _i4.ShapeId(
             namespace: 'aws.protocols',
             shape: 'awsJson1_1',
@@ -146,8 +145,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'handles_empty_output_shape',
-        documentation:
-            'When no output is defined, the service is expected to return\nan empty payload, however, client must ignore a JSON payload\nif one is returned. This ensures that if output is added later,\nthen it will not break the client.',
+        documentation: 'When no output is defined, the service is expected to return\nan empty payload, however, client must ignore a JSON payload\nif one is returned. This ensures that if output is added later,\nthen it will not break the client.',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
         body: '{}',
@@ -176,8 +174,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'handles_unexpected_json_output',
-        documentation:
-            'This client-only test builds on handles_empty_output_shape,\nby including unexpected fields in the JSON. A client\nneeds to ignore JSON output that is empty or that contains\nJSON object data.',
+        documentation: 'This client-only test builds on handles_empty_output_shape,\nby including unexpected fields in the JSON. A client\nneeds to ignore JSON output that is empty or that contains\nJSON object data.',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
         body: '{\n    "foo": true\n}',
@@ -206,8 +203,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'json_1_1_service_responds_with_no_payload',
-        documentation:
-            'When no output is defined, the service is expected to return\nan empty payload. Despite the lack of a payload, the service\nis expected to always send a Content-Type header. Clients must\nhandle cases where a service returns a JSON object and where\na service returns no JSON at all.',
+        documentation: 'When no output is defined, the service is expected to return\nan empty payload. Despite the lack of a payload, the service\nis expected to always send a Content-Type header. Clients must\nhandle cases where a service returns a JSON object and where\na service returns no JSON at all.',
         protocol: _i4.ShapeId(namespace: 'aws.protocols', shape: 'awsJson1_1'),
         authScheme: null,
         body: '',

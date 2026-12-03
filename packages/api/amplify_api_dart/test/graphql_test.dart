@@ -224,42 +224,33 @@ void main() {
       expect(res.errors, isEmpty);
     });
 
-    test(
-      'Mutation.create returns proper response.data for Models with custom types',
-      () async {
-        const expectedDoc = modelWithCustomTypeDocument;
-        const decodePath = 'createModelWithCustomType';
-        final req = ModelMutations.create<ModelWithCustomType>(
-          modelWithCustomType,
-        );
+    test('Mutation.create returns proper response.data for Models with custom types', () async {
+      const expectedDoc = modelWithCustomTypeDocument;
+      const decodePath = 'createModelWithCustomType';
+      final req = ModelMutations.create<ModelWithCustomType>(
+        modelWithCustomType,
+      );
 
-        final operation = Amplify.API.query(request: req);
-        final res = await operation.response;
+      final operation = Amplify.API.query(request: req);
+      final res = await operation.response;
 
-        // request asserts
-        expect(req.document, expectedDoc);
-        expect(
-          _deepEquals(req.variables, modelWithCustomTypeVariables),
-          isTrue,
-        );
-        expect(req.modelType, ModelWithCustomType.classType);
-        expect(req.decodePath, decodePath);
-        // response asserts
-        expect(res.data, isA<ModelWithCustomType>());
-        expect(res.data?.id, modelCustomTypeId);
+      // request asserts
+      expect(req.document, expectedDoc);
+      expect(_deepEquals(req.variables, modelWithCustomTypeVariables), isTrue);
+      expect(req.modelType, ModelWithCustomType.classType);
+      expect(req.decodePath, decodePath);
+      // response asserts
+      expect(res.data, isA<ModelWithCustomType>());
+      expect(res.data?.id, modelCustomTypeId);
 
-        final data = res.data!;
-        expect(
-          data.customTypeValue,
-          equals(modelWithCustomType.customTypeValue),
-        );
-        expect(
-          data.listOfCustomTypeValue,
-          equals(modelWithCustomType.listOfCustomTypeValue),
-        );
-        expect(res.errors, isEmpty);
-      },
-    );
+      final data = res.data!;
+      expect(data.customTypeValue, equals(modelWithCustomType.customTypeValue));
+      expect(
+        data.listOfCustomTypeValue,
+        equals(modelWithCustomType.listOfCustomTypeValue),
+      );
+      expect(res.errors, isEmpty);
+    });
   });
 
   const graphQLDocument = '''subscription MySubscription {
@@ -462,58 +453,55 @@ void main() {
       await mockWebSocketBloc!.done.future;
     });
 
-    test(
-      'should reconnect after 12 seconds when appsync ping fails multiple times',
-      () async {
-        final blocReady = Completer<void>();
+    test('should reconnect after 12 seconds when appsync ping fails multiple times', () async {
+      final blocReady = Completer<void>();
 
-        expect(
-          hubEvents,
-          emitsInOrder([
-            disconnectedHubEvent,
-            connectingHubEvent,
-            connectedHubEvent,
-            connectingHubEvent,
-            connectingHubEvent,
-            connectedHubEvent,
-          ]),
-        );
+      expect(
+        hubEvents,
+        emitsInOrder([
+          disconnectedHubEvent,
+          connectingHubEvent,
+          connectedHubEvent,
+          connectingHubEvent,
+          connectingHubEvent,
+          connectedHubEvent,
+        ]),
+      );
 
-        sendMockStartAck(mockWebSocketBloc!, mockWebSocketService!, [
-          modelSubscriptionRequest.id,
-        ]);
+      sendMockStartAck(mockWebSocketBloc!, mockWebSocketService!, [
+        modelSubscriptionRequest.id,
+      ]);
 
-        Amplify.API
-            .subscribe(
-              modelSubscriptionRequest,
-              onEstablished: blocReady.complete,
-            )
-            .listen(
-              expectAsync1((event) {
-                expect(event.data, isATestPost);
-              }),
-            );
+      Amplify.API
+          .subscribe(
+            modelSubscriptionRequest,
+            onEstablished: blocReady.complete,
+          )
+          .listen(
+            expectAsync1((event) {
+              expect(event.data, isATestPost);
+            }),
+          );
 
-        await blocReady.future;
+      await blocReady.future;
 
-        mockClient.induceTimeout = true;
+      mockClient.induceTimeout = true;
 
-        // Five retry attempts take by default 12400ms seconds,
-        // Wait 12 seconds to ensure retry/back off can recover on the 5th try
-        await Future<void>.delayed(const Duration(seconds: 12));
+      // Five retry attempts take by default 12400ms seconds,
+      // Wait 12 seconds to ensure retry/back off can recover on the 5th try
+      await Future<void>.delayed(const Duration(seconds: 12));
 
-        mockClient.induceTimeout = false;
+      mockClient.induceTimeout = false;
 
-        await expectLater(
-          mockWebSocketBloc!.stream,
-          emitsThrough(isA<ConnectedState>()),
-        );
+      await expectLater(
+        mockWebSocketBloc!.stream,
+        emitsThrough(isA<ConnectedState>()),
+      );
 
-        mockWebSocketService!.channel.sink.add(
-          json.encode(mockSubscriptionEvent),
-        );
-      },
-    );
+      mockWebSocketService!.channel.sink.add(
+        json.encode(mockSubscriptionEvent),
+      );
+    });
   });
 
   group('Error Handling', () {

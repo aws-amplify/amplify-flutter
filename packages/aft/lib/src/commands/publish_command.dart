@@ -614,9 +614,8 @@ class PublishCommand extends AmplifyCommand with GlobOptions, PublishHelpers {
     pubspecYaml
       ..writeln('environment:')
       ..writeln("  sdk: '$sdkConstraint'");
-    File(
-      p.join(pkgDir.path, 'pubspec.yaml'),
-    ).writeAsStringSync(pubspecYaml.toString());
+    File(p.join(pkgDir.path, 'pubspec.yaml'))
+        .writeAsStringSync(pubspecYaml.toString());
 
     // Overwrite README.md
     File(p.join(pkgDir.path, 'README.md')).writeAsStringSync(

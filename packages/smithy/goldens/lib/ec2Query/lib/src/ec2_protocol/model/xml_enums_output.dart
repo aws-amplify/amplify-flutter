@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library ec2_query_v1.ec2_protocol.model.xml_enums_output; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -106,26 +106,20 @@ class XmlEnumsOutputEc2QuerySerializer
       }
       switch (key) {
         case 'fooEnum1':
-          result.fooEnum1 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum1 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'fooEnum2':
-          result.fooEnum2 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum2 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'fooEnum3':
-          result.fooEnum3 =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(FooEnum),
-                  )
-                  as FooEnum);
+          result.fooEnum3 = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(FooEnum),
+          ) as FooEnum);
         case 'fooEnumList':
           result.fooEnumList.replace(
             (const _i3.XmlBuiltListSerializer(

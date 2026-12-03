@@ -13,9 +13,7 @@ import 'package:amplify_record_cache_dart/amplify_record_cache_dart.dart';
 /// {@endtemplate}
 class KinesisSender implements Sender {
   /// {@macro amplify_kinesis.kinesis_sender}
-  KinesisSender({required KinesisClient kinesisClient, required int maxRetries})
-    : _kinesisClient = kinesisClient,
-      _maxRetries = maxRetries;
+  KinesisSender({required this._kinesisClient, required this._maxRetries});
 
   final KinesisClient _kinesisClient;
   final int _maxRetries;

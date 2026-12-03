@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_xml_v2.s3.s3_client; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -109,12 +109,9 @@ class _S3Server extends _i1.HttpServer<S3ServerBase> {
     try {
       final payload =
           (await _deleteObjectTaggingProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(
-                  DeleteObjectTaggingRequestPayload,
-                ),
-              )
-              as DeleteObjectTaggingRequestPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(DeleteObjectTaggingRequestPayload),
+          ) as DeleteObjectTaggingRequestPayload);
       final input = DeleteObjectTaggingRequest.fromRequest(
         payload,
         awsRequest,
@@ -149,10 +146,9 @@ class _S3Server extends _i1.HttpServer<S3ServerBase> {
     try {
       final payload =
           (await _getBucketLocationProtocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(GetBucketLocationRequestPayload),
-              )
-              as GetBucketLocationRequestPayload);
+            await awsRequest.bodyBytes,
+            specifiedType: const FullType(GetBucketLocationRequestPayload),
+          ) as GetBucketLocationRequestPayload);
       final input = GetBucketLocationRequest.fromRequest(
         payload,
         awsRequest,
@@ -185,12 +181,10 @@ class _S3Server extends _i1.HttpServer<S3ServerBase> {
     context.response.headers['Content-Type'] =
         _listObjectsV2Protocol.contentType;
     try {
-      final payload =
-          (await _listObjectsV2Protocol.wireSerializer.deserialize(
-                await awsRequest.bodyBytes,
-                specifiedType: const FullType(ListObjectsV2RequestPayload),
-              )
-              as ListObjectsV2RequestPayload);
+      final payload = (await _listObjectsV2Protocol.wireSerializer.deserialize(
+        await awsRequest.bodyBytes,
+        specifiedType: const FullType(ListObjectsV2RequestPayload),
+      ) as ListObjectsV2RequestPayload);
       final input = ListObjectsV2Request.fromRequest(
         payload,
         awsRequest,

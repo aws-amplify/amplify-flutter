@@ -6,8 +6,8 @@ import 'dart:async';
 import 'package:actions/actions.dart';
 import 'package:actions/src/android/avd_manager.dart';
 import 'package:actions/src/android/sdk_manager.dart';
-import 'package:actions/src/shell_script.dart';
 import 'package:actions/src/android/types.dart';
+import 'package:actions/src/shell_script.dart';
 
 Future<void> main() => wrapMain(_action);
 

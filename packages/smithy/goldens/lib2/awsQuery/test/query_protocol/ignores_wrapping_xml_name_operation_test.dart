@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library aws_query_v2.query_protocol.test.ignores_wrapping_xml_name_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -24,8 +24,7 @@ void main() {
             'The xmlName trait on the output structure is ignored in AWS Query',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'awsQuery'),
         authScheme: null,
-        body:
-            '<IgnoresWrappingXmlNameResponse xmlns="https://example.com/">\n    <IgnoresWrappingXmlNameResult>\n        <foo>bar</foo>\n    </IgnoresWrappingXmlNameResult>\n</IgnoresWrappingXmlNameResponse>\n',
+        body: '<IgnoresWrappingXmlNameResponse xmlns="https://example.com/">\n    <IgnoresWrappingXmlNameResult>\n        <foo>bar</foo>\n    </IgnoresWrappingXmlNameResult>\n</IgnoresWrappingXmlNameResponse>\n',
         bodyMediaType: 'application/xml',
         params: {'foo': 'bar'},
         vendorParamsShape: null,
@@ -74,12 +73,10 @@ class IgnoresWrappingXmlNameOutputAwsQuerySerializer
       }
       switch (key) {
         case 'foo':
-          result.foo =
-              (serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String);
+          result.foo = (serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String);
       }
     }
 

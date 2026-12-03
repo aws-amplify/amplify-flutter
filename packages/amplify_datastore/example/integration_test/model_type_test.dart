@@ -25,13 +25,10 @@ void main() {
       testModelOperations(models: models);
     });
 
-    group(
-      'Schalar type value is null or a list of scalar types where the list is null',
-      () {
-        var models = List.generate(5, (_) => ModelWithAppsyncScalarTypes());
-        testModelOperations(models: models);
-      },
-    );
+    group('Schalar type value is null or a list of scalar types where the list is null', () {
+      var models = List.generate(5, (_) => ModelWithAppsyncScalarTypes());
+      testModelOperations(models: models);
+    });
 
     group('List<String>', () {
       var list = List.generate(3, (i) => '$i');

@@ -301,9 +301,8 @@ class StructureSerializerGenerator extends SerializerGenerator<StructureShape>
     }
 
     builder.addExpression(
-      declareFinal(
-        resultVar.symbol!,
-      ).assign(literalList([], DartTypes.core.object.boxed)),
+      declareFinal(resultVar.symbol!)
+          .assign(literalList([], DartTypes.core.object.boxed)),
     );
 
     // Destructure `payload` so that members can be null-checked w/ promotion.

@@ -85,9 +85,10 @@ class JmespathExpressionVisitor extends JmesVisitor<Expression> {
     if ((_root == node && base != null) ||
         parentNode.value == 'input' ||
         parentNode.value == 'output') {
-      final path = buildEmitter(
-        Allocator.none,
-      ).visitCodeExpression(codeExp).toString().replaceAll(RegExp(r'\s'), '');
+      final path = buildEmitter(Allocator.none)
+          .visitCodeExpression(codeExp)
+          .toString()
+          .replaceAll(RegExp(r'\s'), '');
       final shape = parentNode.value == 'input' ? input : output;
       final item = shape.parsePathToExpression(context, path);
       var expression = item.buildExpression(

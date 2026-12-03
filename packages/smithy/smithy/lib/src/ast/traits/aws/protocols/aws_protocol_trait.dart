@@ -8,12 +8,11 @@ import 'package:smithy/ast.dart';
 abstract class AWSProtocolTrait implements ProtocolDefinitionTrait {
   const AWSProtocolTrait(
     this.shapeId, {
-    List<AlpnProtocol> http = defaultHttpProtocols,
-    List<AlpnProtocol>? eventStreamHttp,
+    this._http = defaultHttpProtocols,
+    this._eventStreamHttp,
     required this.timestampFormat,
     this.noInlineDocumentSupport = false,
-  }) : _http = http,
-       _eventStreamHttp = eventStreamHttp;
+  });
 
   // A client SHOULD assume that a service supports http/1.1 when no http or
   // eventStreamHttp values are provided.

@@ -47,9 +47,8 @@ class GenericJsonProtocol<InputPayload, Input, OutputPayload, Output>
     this.requestInterceptors = const [],
     this.responseInterceptors = const [],
     List<SmithySerializer<dynamic>> serializers = const [],
-    Map<FullType, Function> builderFactories = const {},
-  }) : _userSerializers = serializers,
-       _builderFactories = builderFactories;
+    this._builderFactories = const {},
+  }) : _userSerializers = serializers;
 
   @override
   final List<HttpRequestInterceptor> requestInterceptors;

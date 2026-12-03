@@ -63,9 +63,8 @@ void main() {
           password: password,
         );
 
-        check(
-          resignInRes.nextStep.signInStep,
-        ).equals(AuthSignInStep.confirmSignInWithOtpCode);
+        check(resignInRes.nextStep.signInStep)
+            .equals(AuthSignInStep.confirmSignInWithOtpCode);
         check(resignInRes.nextStep.codeDeliveryDetails)
             .isNotNull()
             .has((d) => d.deliveryMedium, 'deliveryMedium')
@@ -110,9 +109,8 @@ void main() {
           confirmationValue: 'SMS',
         );
 
-        check(
-          selectMfaRes.nextStep.signInStep,
-        ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+        check(selectMfaRes.nextStep.signInStep)
+            .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
 
         final confirmRes = await Amplify.Auth.confirmSignIn(
           confirmationValue: await mfaCode.code,
@@ -235,9 +233,8 @@ void main() {
           confirmationValue: 'SMS',
         );
 
-        check(
-          selectMfaRes.nextStep.signInStep,
-        ).equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
+        check(selectMfaRes.nextStep.signInStep)
+            .equals(AuthSignInStep.confirmSignInWithSmsMfaCode);
 
         final confirmRes = await Amplify.Auth.confirmSignIn(
           confirmationValue: await mfaCode.code,

@@ -3,7 +3,7 @@
 
 import 'package:amplify_authenticator/src/enums/status_type.dart';
 import 'package:amplify_authenticator/src/keys.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Creates an Authenticator-themed Material banner.
 MaterialBanner createMaterialBanner(

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library ec2_query_v2.ec2_protocol.model.query_lists_input; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -168,10 +168,9 @@ class QueryListsInputEc2QuerySerializer
         case 'NestedWithList':
           result.nestedWithList.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(NestedStructWithList),
-                )
-                as NestedStructWithList),
+              value,
+              specifiedType: const FullType(NestedStructWithList),
+            ) as NestedStructWithList),
           );
       }
     }
@@ -215,15 +214,14 @@ class QueryListsInputEc2QuerySerializer
       result$
         ..add(const _i1.XmlElementName('ComplexListArg'))
         ..add(
-          const _i1.XmlBuiltListSerializer(
-            indexer: _i1.XmlIndexer.ec2QueryList,
-          ).serialize(
-            serializers,
-            complexListArg,
-            specifiedType: const FullType(_i3.BuiltList, [
-              FullType(GreetingStruct),
-            ]),
-          ),
+          const _i1.XmlBuiltListSerializer(indexer: _i1.XmlIndexer.ec2QueryList)
+              .serialize(
+                serializers,
+                complexListArg,
+                specifiedType: const FullType(_i3.BuiltList, [
+                  FullType(GreetingStruct),
+                ]),
+              ),
         );
     }
     if (listArgWithXmlNameMember != null) {

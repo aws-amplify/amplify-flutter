@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 library rest_json1_v2.api_gateway.model.endpoint_configuration; // ignore_for_file: no_leading_underscores_for_library_prefixes
 
@@ -86,22 +86,18 @@ class EndpointConfigurationRestJson1Serializer
         case 'types':
           result.types.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i2.BuiltList, [
-                    FullType(EndpointType),
-                  ]),
-                )
-                as _i2.BuiltList<EndpointType>),
+              value,
+              specifiedType: const FullType(_i2.BuiltList, [
+                FullType(EndpointType),
+              ]),
+            ) as _i2.BuiltList<EndpointType>),
           );
         case 'vpcEndpointIds':
           result.vpcEndpointIds.replace(
             (serializers.deserialize(
-                  value,
-                  specifiedType: const FullType(_i2.BuiltList, [
-                    FullType(String),
-                  ]),
-                )
-                as _i2.BuiltList<String>),
+              value,
+              specifiedType: const FullType(_i2.BuiltList, [FullType(String)]),
+            ) as _i2.BuiltList<String>),
           );
       }
     }

@@ -1,5 +1,5 @@
 // Generated with smithy-dart 0.3.2. DO NOT MODIFY.
-// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,unnecessary_library_name
+// ignore_for_file: avoid_unused_constructor_parameters,deprecated_member_use_from_same_package,non_constant_identifier_names,prefer_initializing_formals,unnecessary_library_name
 
 // ignore_for_file: unused_element
 library rest_json1_v1.rest_json_protocol.test.empty_input_and_empty_output_operation_test_test; // ignore_for_file: no_leading_underscores_for_library_prefixes
@@ -21,8 +21,7 @@ void main() {
       ),
       testCase: const _i2.HttpRequestTestCase(
         id: 'RestJsonEmptyInputAndEmptyOutput',
-        documentation:
-            'Clients should not serialize a JSON payload when no parameters\nare given that are sent in the body. A service will tolerate\nclients that omit a payload or that send a JSON object.',
+        documentation: 'Clients should not serialize a JSON payload when no parameters\nare given that are sent in the body. A service will tolerate\nclients that omit a payload or that send a JSON object.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '',
@@ -56,8 +55,7 @@ void main() {
       ),
       testCase: const _i2.HttpResponseTestCase(
         id: 'RestJsonEmptyInputAndEmptyOutput',
-        documentation:
-            'As of January 2021, server implementations are expected to\nrespond with a JSON object regardless of if the output\nparameters are empty.',
+        documentation: 'As of January 2021, server implementations are expected to\nrespond with a JSON object regardless of if the output\nparameters are empty.',
         protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
         authScheme: null,
         body: '{}',
@@ -87,8 +85,7 @@ void main() {
         ),
         testCase: const _i2.HttpResponseTestCase(
           id: 'RestJsonEmptyInputAndEmptyOutputJsonObjectOutput',
-          documentation:
-              'This test ensures that clients can gracefully handle\nsituations where a service omits a JSON payload entirely.',
+          documentation: 'This test ensures that clients can gracefully handle\nsituations where a service omits a JSON payload entirely.',
           protocol: _i3.ShapeId(namespace: 'aws.protocols', shape: 'restJson1'),
           authScheme: null,
           body: '',

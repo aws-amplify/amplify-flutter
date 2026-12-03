@@ -23,11 +23,11 @@ import 'package:meta/meta.dart';
 class JsonWebToken with AWSEquatable<JsonWebToken>, AWSSerializable {
   /// {@macro amplify_auth_cognito.json_web_token}
   const JsonWebToken({
-    String? raw,
+    this._raw,
     required this.header,
     required this.claims,
     required this.signature,
-  }) : _raw = raw;
+  });
 
   /// Parses a JSON Web Token.
   ///

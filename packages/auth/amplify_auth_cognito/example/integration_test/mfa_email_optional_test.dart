@@ -53,9 +53,8 @@ void main() {
             username: username,
             password: password,
           );
-          check(
-            signInRes.nextStep.signInStep,
-          ).equals(AuthSignInStep.confirmSignInWithOtpCode);
+          check(signInRes.nextStep.signInStep)
+              .equals(AuthSignInStep.confirmSignInWithOtpCode);
           check(signInRes.nextStep.codeDeliveryDetails)
               .isNotNull()
               .has((d) => d.deliveryMedium, 'deliveryMedium')

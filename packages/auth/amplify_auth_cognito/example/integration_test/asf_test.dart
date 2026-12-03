@@ -162,9 +162,9 @@ void main() {
         AuthResetPasswordStep.confirmResetPasswordWithCode,
       );
 
-      final forgotPasswordEvents = (await adminListAuthEvents(
-        username,
-      )).toSet().difference(signInEvents);
+      final forgotPasswordEvents = (await adminListAuthEvents(username))
+          .toSet()
+          .difference(signInEvents);
       validateEvents(forgotPasswordEvents, EventType.forgotPassword);
 
       password = generatePassword();
@@ -176,9 +176,10 @@ void main() {
           );
       expect(confirmForgotPasswordResult.isPasswordReset, isTrue);
 
-      final confirmForgotPasswordEvents = (await adminListAuthEvents(
-        username,
-      )).toSet().difference(signInEvents).difference(forgotPasswordEvents);
+      final confirmForgotPasswordEvents = (await adminListAuthEvents(username))
+          .toSet()
+          .difference(signInEvents)
+          .difference(forgotPasswordEvents);
       validateEvents(confirmForgotPasswordEvents, EventType.forgotPassword);
     });
 
@@ -202,9 +203,9 @@ void main() {
       final resendSignUpCode = await getOtpCode(UserAttribute.email(email));
       await Amplify.Auth.resendSignUpCode(username: username);
 
-      final resendEvents = (await adminListAuthEvents(
-        username,
-      )).toSet().difference(signUpEvents);
+      final resendEvents = (await adminListAuthEvents(username))
+          .toSet()
+          .difference(signUpEvents);
       validateEvents(resendEvents, EventType.resendCode);
 
       final confirmSignUpResult = await Amplify.Auth.confirmSignUp(
@@ -213,9 +214,10 @@ void main() {
       );
       expect(confirmSignUpResult.nextStep.signUpStep, AuthSignUpStep.done);
 
-      final confirmEvents = (await adminListAuthEvents(
-        username,
-      )).toSet().difference(signUpEvents).difference(resendEvents);
+      final confirmEvents = (await adminListAuthEvents(username))
+          .toSet()
+          .difference(signUpEvents)
+          .difference(resendEvents);
       validateEvents(confirmEvents, EventType.signUp);
     });
   });

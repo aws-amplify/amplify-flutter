@@ -70,8 +70,7 @@ void main() {
                 expect(
                   checker.checkConstraints(amplifyFlutter),
                   isFalse,
-                  reason:
-                      'Package is publishable and must match the global SDK constraint',
+                  reason: 'Package is publishable and must match the global SDK constraint',
                 );
                 expect(
                   checker.mismatchedDependencies.single,

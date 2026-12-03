@@ -77,9 +77,8 @@ void main() {
 
     setUpAll(() async {
       mockPathProvider = MockPathProvider();
-      when(
-        mockPathProvider.getApplicationSupportPath,
-      ).thenAnswer((_) async => '/tmp');
+      when(mockPathProvider.getApplicationSupportPath)
+          .thenAnswer((_) async => '/tmp');
 
       mockAuthProvider = MockIamAuthProvider();
       when(mockAuthProvider.retrieve).thenAnswer(
