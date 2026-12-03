@@ -3,7 +3,7 @@
 
 import 'package:amplify_event_enrichment/amplify_event_enrichment.dart';
 import 'package:amplify_foundation_dart/amplify_foundation_dart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A simple [EnrichedEventSender] that prints the full enriched JSON to the console.
 class ConsoleSender implements EnrichedEventSender {

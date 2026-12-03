@@ -695,6 +695,26 @@ updates:
         patterns:
           - "uuid"
   - package-ecosystem: "pub"
+    directory: "packages/amplify_event_enrichment/amplify_event_enrichment/example"
+    schedule:
+      interval: "daily"
+    ignore:
+      # Ignore patch version bumps
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-patch"
+      # Ignore all repo packages
+      - dependency-name: "amplify_event_enrichment"
+      - dependency-name: "amplify_event_enrichment_dart"
+      - dependency-name: "amplify_foundation_dart"
+      - dependency-name: "amplify_lints"
+      - dependency-name: "aws_common"
+    # Group dependencies which have a constraint set in the global "pubspec.yaml"
+    groups:
+      material_ui:
+        patterns:
+          - "material_ui"
+  - package-ecosystem: "pub"
     directory: "packages/amplify_event_enrichment/amplify_event_enrichment_dart"
     schedule:
       interval: "daily"
