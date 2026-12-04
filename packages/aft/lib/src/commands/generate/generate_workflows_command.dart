@@ -396,7 +396,12 @@ ${dependabotGroups.join('\n')}
     // pushes to draft PRs. Package workflows without E2E tests only run
     // analyze/format/unit jobs, which are cheap and wanted while iterating, so
     // they keep running on drafts.
-    final gateOnDraftPrs = needsE2ETest;
+    //
+    // `e2eWorkflows` is empty when the example app targets no E2E platform, so
+    // test `needsE2ETest` against it: a package can declare integration tests
+    // and still emit no E2E job, and gating that workflow would skip its
+    // analyze/unit job for nothing.
+    final gateOnDraftPrs = needsE2ETest && e2eWorkflows.isNotEmpty;
     final prTypes = gateOnDraftPrs ? draftGatedPullRequestTypes : '';
     final jobGate = gateOnDraftPrs ? draftGateJobCondition : '';
 
@@ -406,7 +411,7 @@ ${dependabotGroups.join('\n')}
     // skips a job whose dependency was skipped, so gating `test` would skip the
     // ungated E2E jobs along with it.
     final hasUngatedE2eJob =
-        needsE2ETest &&
+        gateOnDraftPrs &&
         e2eWorkflows.keys.any(draftUngatedE2ePlatforms.contains);
     final testJobGate = hasUngatedE2eJob ? '' : jobGate;
 
