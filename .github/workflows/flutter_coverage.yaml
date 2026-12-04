@@ -78,11 +78,14 @@ jobs:
             echo "No coverage data generated" >> $GITHUB_STEP_SUMMARY
           fi
 
+      # Authenticates with OIDC (`id-token: write` above), so no Codecov token
+      # is stored. Fork PRs fall back to Codecov's tokenless upload
+      # automatically. Dependabot PRs get no OIDC token, so skip them.
       - name: Upload to Codecov
-        if: always()
+        if: ${{ always() && github.actor != 'dependabot[bot]' }}
         uses: codecov/codecov-action@v5
         with:
           name: flutter-dart-coverage
           flags: flutter-tests
           files: coverage/merged_lcov.info
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
