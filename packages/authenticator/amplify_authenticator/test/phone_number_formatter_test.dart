@@ -74,7 +74,9 @@ void main() {
     });
 
     test('keeps the digits a wider prefix pattern would consume', () {
-      expect(nationalPhoneNumber('03211234567', DialCode.co), '3211234567');
+      // Colombia does not dial a trunk prefix before a mobile, so the parser
+      // (like libphonenumber) rejects it rather than reading "03" as a prefix
+      expect(nationalPhoneNumber('03211234567', DialCode.co), '03211234567');
     });
 
     test('keeps a value that is not a number the region assigns', () {
