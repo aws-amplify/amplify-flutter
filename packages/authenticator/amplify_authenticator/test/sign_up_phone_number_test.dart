@@ -148,5 +148,18 @@ void main() {
       );
       expect(phoneNumber, '+77011234567');
     });
+
+    testWidgets('drops a trunk prefix before a carrier selection digit', (
+      tester,
+    ) async {
+      // Colombian mobiles start with 3, which also selects a carrier after 0
+      final phoneNumber = await signUpWithPhoneNumber(
+        tester,
+        country: 'Colombia',
+        countryCode: '+57',
+        phoneNumber: '03211234567',
+      );
+      expect(phoneNumber, '+573211234567');
+    });
   });
 }

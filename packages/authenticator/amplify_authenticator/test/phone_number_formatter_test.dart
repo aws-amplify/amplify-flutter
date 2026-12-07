@@ -74,9 +74,49 @@ void main() {
     });
 
     test('keeps the digits a wider prefix pattern would consume', () {
-      // Colombia does not dial a trunk prefix before a mobile, so the parser
-      // (like libphonenumber) rejects it rather than reading "03" as a prefix
-      expect(nationalPhoneNumber('03211234567', DialCode.co), '03211234567');
+      expect(nationalPhoneNumber('03211234567', DialCode.co), '3211234567');
+    });
+
+    test('drops a trunk prefix the way a caller dials it nationally', () {
+      const cases = [
+        (DialCode.ar, '01123456789', '1123456789'),
+        (DialCode.ar, '0111523456789', '91123456789'),
+        (DialCode.au, '0412345678', '412345678'),
+        (DialCode.br, '011961234567', '11961234567'),
+        (DialCode.co, '06012345678', '6012345678'),
+        (DialCode.de, '015123456789', '15123456789'),
+        (DialCode.de, '030123456', '30123456'),
+        (DialCode.fr, '0612345678', '612345678'),
+        (DialCode.gb, '07400123456', '7400123456'),
+        (DialCode.gb, '02079460958', '2079460958'),
+        (DialCode.in1, '09876543210', '9876543210'),
+        (DialCode.kz, '87011234567', '7011234567'),
+        (DialCode.ru, '89123456789', '9123456789'),
+        (DialCode.ru, '88005553535', '8005553535'),
+        (DialCode.us, '12015550123', '2015550123'),
+      ];
+      for (final (dialCode, entry, expected) in cases) {
+        expect(
+          nationalPhoneNumber(entry, dialCode),
+          expected,
+          reason: '${dialCode.dialCode} $entry',
+        );
+      }
+    });
+
+    test('keeps a number the region dials without a trunk prefix', () {
+      const cases = [
+        (DialCode.it, '3123456789'),
+        (DialCode.it, '0212345678'),
+        (DialCode.mx, '5512345678'),
+      ];
+      for (final (dialCode, entry) in cases) {
+        expect(
+          nationalPhoneNumber(entry, dialCode),
+          entry,
+          reason: '${dialCode.dialCode} $entry',
+        );
+      }
     });
 
     test('keeps a value that is not a number the region assigns', () {
