@@ -45,7 +45,12 @@ class SmithyXmlPlugin implements SerializerPlugin {
         while (iterator.moveNext()) {
           final key = iterator.current;
           if (key is XmlAttribute) {
-            builder.attribute(key.name.qualified, key.value);
+            _attribute(
+              builder,
+              key.name.qualified,
+              key.value,
+              namespaceUri: namespace?.uri,
+            );
             continue;
           }
           iterator.moveNext();
@@ -109,10 +114,76 @@ class SmithyXmlPlugin implements SerializerPlugin {
     return res;
   }
 
-  Map<String, String> _toAttributeMap(List<XmlAttribute> attributes) => {
-    for (final attr in attributes)
-      if (!attr.isNamespace) attr.name.qualified: attr.value,
-  };
+  /// Adds every attribute in [attributes] that is not a namespace declaration,
+  /// keeping the namespace prefixes. [namespaceUri] is the URI of the element
+  /// they sit on. See [_attribute].
+  static void _attributes(
+    XmlBuilder builder,
+    List<XmlAttribute> attributes,
+    String? namespaceUri,
+  ) {
+    for (final attr in attributes) {
+      if (attr.isNamespace) {
+        continue;
+      }
+      _attribute(
+        builder,
+        attr.name.qualified,
+        attr.value,
+        namespaceUri: namespaceUri,
+      );
+    }
+  }
+
+  /// [_attributes] as a value `XmlBuilder.element` nests.
+  ///
+  /// The attributes cannot be passed to `element` as a map, because it reads
+  /// each key as a name to resolve and so drops the namespace prefixes.
+  static void Function() _attributesNest(
+    XmlBuilder builder,
+    List<XmlAttribute> attributes,
+    String? namespaceUri,
+  ) =>
+      () => _attributes(builder, attributes, namespaceUri);
+
+  /// Adds the attribute [qualified] holds, keeping its namespace prefix.
+  ///
+  /// `XmlBuilder.attribute` resolves a name it is handed against the namespace
+  /// in scope. Given a qualified name such as `xsi:someName` it drops the
+  /// `xsi` prefix and binds the attribute to the default namespace instead
+  /// (xml 7.2.0), so the prefix is passed separately.
+  ///
+  /// A prefix has to be declared before it can be used. [namespaceUri] is the
+  /// URI of the element the attribute sits on, and the prefix is bound to it
+  /// when it is not already in scope. A parent element that carries the real
+  /// declaration drops this one again, because [_attributes] skips the
+  /// attributes that are namespace declarations.
+  static void _attribute(
+    XmlBuilder builder,
+    String qualified,
+    String value, {
+    String? namespaceUri,
+  }) {
+    final separator = qualified.indexOf(':');
+    if (separator <= 0) {
+      builder.attribute(qualified, value);
+      return;
+    }
+    final prefix = qualified.substring(0, separator);
+    final localName = qualified.substring(separator + 1);
+    try {
+      builder.attribute(localName, value, namespacePrefix: prefix);
+    } on ArgumentError {
+      // The prefix is not in scope, so declare it on this element first.
+      if (namespaceUri == null) {
+        builder.attribute(qualified, value);
+        return;
+      }
+      builder
+        ..namespaceUri(prefix, namespaceUri)
+        ..attribute(localName, value, namespacePrefix: prefix);
+    }
+  }
 
   void _nest(
     XmlBuilder builder,
@@ -138,15 +209,19 @@ class SmithyXmlPlugin implements SerializerPlugin {
         builder.element(
           elementName,
           namespaceUris: namespaceUris,
-          attributes: _toAttributeMap([...attributes, ...value.attributes]),
-          nest: value.children,
+          nest: [
+            _attributesNest(builder, [
+              ...attributes,
+              ...value.attributes,
+            ], namespace?.uri),
+            ...value.children,
+          ],
         );
       } else {
         builder.element(
           elementName,
-          attributes: _toAttributeMap(attributes),
           namespaceUris: namespaceUris,
-          nest: value,
+          nest: [_attributesNest(builder, attributes, namespace?.uri), ?value],
         );
       }
       return;
@@ -154,9 +229,9 @@ class SmithyXmlPlugin implements SerializerPlugin {
 
     builder.element(
       elementName,
-      attributes: _toAttributeMap(attributes),
       namespaceUris: namespaceUris,
       nest: () {
+        _attributes(builder, attributes, namespace?.uri);
         final values = value.toList();
         for (var i = 0; i < values.length; i++) {
           final el = values[i];
