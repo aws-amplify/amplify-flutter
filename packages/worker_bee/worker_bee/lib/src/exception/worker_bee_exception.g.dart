@@ -70,12 +70,10 @@ class _$WorkerBeeExceptionImplSerializer
                   as String;
           break;
         case 'stackTrace':
-          result.stackTrace =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(StackTrace),
-                  )
-                  as StackTrace?;
+          result.stackTrace = serializers.deserialize(
+            value,
+            specifiedType: const FullType(StackTrace),
+          ) as StackTrace?;
           break;
       }
     }

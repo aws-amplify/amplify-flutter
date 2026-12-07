@@ -83,12 +83,10 @@ class _$ServiceShapeSerializer implements StructuredSerializer<ServiceShape> {
       final Object? value = iterator.current;
       switch (key) {
         case 'version':
-          result.version =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )
-                  as String?;
+          result.version = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'rename':
           result.rename.replace(
