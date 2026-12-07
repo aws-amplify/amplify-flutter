@@ -17,7 +17,10 @@ void main() {
     test('keeps the prefix of an attribute on the element itself', () {
       final xml = serialize([
         const XmlElementName('Element', XmlNamespace('https://example.com')),
-        XmlAttribute(XmlName('xsi:someName'), 'attrValue'),
+        XmlAttribute(
+          const XmlName.parts('someName', prefix: 'xsi'),
+          'attrValue',
+        ),
       ]);
       expect(xml, contains('xsi:someName="attrValue"'));
     });
@@ -25,7 +28,10 @@ void main() {
     test('keeps the prefix of an attribute on a nested element', () {
       final nested = serialize([
         const XmlElementName('Nested', XmlNamespace('https://example.com')),
-        XmlAttribute(XmlName('xsi:someName'), 'nestedAttrValue'),
+        XmlAttribute(
+          const XmlName.parts('someName', prefix: 'xsi'),
+          'nestedAttrValue',
+        ),
       ]);
       final xml = serialize([
         const XmlElementName('Element', XmlNamespace('https://example.com')),
@@ -42,7 +48,7 @@ void main() {
     test('leaves an attribute without a prefix alone', () {
       final xml = serialize([
         const XmlElementName('Element', XmlNamespace('https://example.com')),
-        XmlAttribute(XmlName('someName'), 'attrValue'),
+        XmlAttribute(const XmlName.parts('someName'), 'attrValue'),
       ]);
       expect(xml, contains('someName="attrValue"'));
       expect(xml, isNot(contains(':someName')));
@@ -51,7 +57,10 @@ void main() {
     test('does not emit a namespace declaration as a plain attribute', () {
       final xml = serialize([
         const XmlElementName('Element', XmlNamespace('https://example.com')),
-        XmlAttribute(XmlName('xsi:someName'), 'attrValue'),
+        XmlAttribute(
+          const XmlName.parts('someName', prefix: 'xsi'),
+          'attrValue',
+        ),
       ]);
       expect(xml, isNot(contains('xmlns="xmlns"')));
     });
