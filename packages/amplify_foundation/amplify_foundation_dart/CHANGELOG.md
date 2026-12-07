@@ -1,3 +1,8 @@
+## 2.13.0
+
+### Features
+- feat(foundation): add a device ID provider shared by Connect and event enrichment ([#7636](https://github.com/aws-amplify/amplify-flutter/pull/7636))
+
 ## 2.12.1
 
 - Minor bug fixes and improvements
