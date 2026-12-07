@@ -89,34 +89,35 @@ ShapeType _$shapeTypeValueOf(String name) {
   }
 }
 
-final BuiltSet<ShapeType> _$shapeTypeValues =
-    BuiltSet<ShapeType>(const <ShapeType>[
-      _$apply,
-      _$blob,
-      _$boolean,
-      _$string,
-      _$enum,
-      _$timestamp,
-      _$byte,
-      _$short,
-      _$integer,
-      _$intEnum,
-      _$long,
-      _$float,
-      _$document,
-      _$double,
-      _$bigDecimal,
-      _$bigInteger,
-      _$list,
-      _$set,
-      _$map,
-      _$structure,
-      _$union,
-      _$member,
-      _$service,
-      _$resource,
-      _$operation,
-    ]);
+final BuiltSet<ShapeType> _$shapeTypeValues = BuiltSet<ShapeType>(
+  const <ShapeType>[
+    _$apply,
+    _$blob,
+    _$boolean,
+    _$string,
+    _$enum,
+    _$timestamp,
+    _$byte,
+    _$short,
+    _$integer,
+    _$intEnum,
+    _$long,
+    _$float,
+    _$document,
+    _$double,
+    _$bigDecimal,
+    _$bigInteger,
+    _$list,
+    _$set,
+    _$map,
+    _$structure,
+    _$union,
+    _$member,
+    _$service,
+    _$resource,
+    _$operation,
+  ],
+);
 
 Serializer<ShapeType> _$shapeTypeSerializer = _$ShapeTypeSerializer();
 

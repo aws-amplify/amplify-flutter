@@ -63,81 +63,68 @@ class MockPushNotificationsHostApi extends _i1.Mock
   }
 
   @override
-  String get pigeonVar_messageChannelSuffix =>
-      (super.noSuchMethod(
-            Invocation.getter(#pigeonVar_messageChannelSuffix),
-            returnValue: _i5.dummyValue<String>(
-              this,
-              Invocation.getter(#pigeonVar_messageChannelSuffix),
-            ),
-          )
-          as String);
+  String get pigeonVar_messageChannelSuffix => (super.noSuchMethod(
+    Invocation.getter(#pigeonVar_messageChannelSuffix),
+    returnValue: _i5.dummyValue<String>(
+      this,
+      Invocation.getter(#pigeonVar_messageChannelSuffix),
+    ),
+  ) as String);
 
   @override
-  _i6.Future<void> requestInitialToken() =>
-      (super.noSuchMethod(
-            Invocation.method(#requestInitialToken, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  _i6.Future<void> requestInitialToken() => (super.noSuchMethod(
+    Invocation.method(#requestInitialToken, []),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
   _i6.Future<_i2.GetPermissionStatusResult> getPermissionStatus() =>
       (super.noSuchMethod(
+        Invocation.method(#getPermissionStatus, []),
+        returnValue: _i6.Future<_i2.GetPermissionStatusResult>.value(
+          _FakeGetPermissionStatusResult_0(
+            this,
             Invocation.method(#getPermissionStatus, []),
-            returnValue: _i6.Future<_i2.GetPermissionStatusResult>.value(
-              _FakeGetPermissionStatusResult_0(
-                this,
-                Invocation.method(#getPermissionStatus, []),
-              ),
-            ),
-          )
-          as _i6.Future<_i2.GetPermissionStatusResult>);
+          ),
+        ),
+      ) as _i6.Future<_i2.GetPermissionStatusResult>);
 
   @override
   _i6.Future<bool> requestPermissions(
     _i2.PermissionsOptions? withPermissionOptions,
-  ) =>
-      (super.noSuchMethod(
-            Invocation.method(#requestPermissions, [withPermissionOptions]),
-            returnValue: _i6.Future<bool>.value(false),
-          )
-          as _i6.Future<bool>);
+  ) => (super.noSuchMethod(
+    Invocation.method(#requestPermissions, [withPermissionOptions]),
+    returnValue: _i6.Future<bool>.value(false),
+  ) as _i6.Future<bool>);
 
   @override
   _i6.Future<Map<Object?, Object?>?> getLaunchNotification() =>
       (super.noSuchMethod(
-            Invocation.method(#getLaunchNotification, []),
-            returnValue: _i6.Future<Map<Object?, Object?>?>.value(),
-          )
-          as _i6.Future<Map<Object?, Object?>?>);
+        Invocation.method(#getLaunchNotification, []),
+        returnValue: _i6.Future<Map<Object?, Object?>?>.value(),
+      ) as _i6.Future<Map<Object?, Object?>?>);
 
   @override
-  _i6.Future<int> getBadgeCount() =>
-      (super.noSuchMethod(
-            Invocation.method(#getBadgeCount, []),
-            returnValue: _i6.Future<int>.value(0),
-          )
-          as _i6.Future<int>);
+  _i6.Future<int> getBadgeCount() => (super.noSuchMethod(
+    Invocation.method(#getBadgeCount, []),
+    returnValue: _i6.Future<int>.value(0),
+  ) as _i6.Future<int>);
 
   @override
-  _i6.Future<void> setBadgeCount(int? withBadgeCount) =>
-      (super.noSuchMethod(
-            Invocation.method(#setBadgeCount, [withBadgeCount]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  _i6.Future<void> setBadgeCount(int? withBadgeCount) => (super.noSuchMethod(
+    Invocation.method(#setBadgeCount, [withBadgeCount]),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
   _i6.Future<void> registerCallbackFunction(int? callbackHandle) =>
       (super.noSuchMethod(
-            Invocation.method(#registerCallbackFunction, [callbackHandle]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+        Invocation.method(#registerCallbackFunction, [callbackHandle]),
+        returnValue: _i6.Future<void>.value(),
+        returnValueForMissingStub: _i6.Future<void>.value(),
+      ) as _i6.Future<void>);
 }
 
 /// A class which mocks [ServiceProviderClient].
@@ -153,55 +140,47 @@ class MockServiceProviderClient extends _i1.Mock
   _i6.Future<void> init({
     required _i7.NotificationsOutputs? config,
     required _i4.AmplifyAuthProviderRepository? authProviderRepo,
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(#init, [], {
-              #config: config,
-              #authProviderRepo: authProviderRepo,
-            }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  }) => (super.noSuchMethod(
+    Invocation.method(#init, [], {
+      #config: config,
+      #authProviderRepo: authProviderRepo,
+    }),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
-  _i6.Future<void> registerDevice(String? deviceToken) =>
-      (super.noSuchMethod(
-            Invocation.method(#registerDevice, [deviceToken]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  _i6.Future<void> registerDevice(String? deviceToken) => (super.noSuchMethod(
+    Invocation.method(#registerDevice, [deviceToken]),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
   _i6.Future<void> recordNotificationEvent({
     required _i4.PinpointEventType? eventType,
     required _i4.PushNotificationMessage? notification,
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(#recordNotificationEvent, [], {
-              #eventType: eventType,
-              #notification: notification,
-            }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  }) => (super.noSuchMethod(
+    Invocation.method(#recordNotificationEvent, [], {
+      #eventType: eventType,
+      #notification: notification,
+    }),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
   _i6.Future<void> identifyUser({
     required String? userId,
     _i4.UserProfile? userProfile,
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(#identifyUser, [], {
-              #userId: userId,
-              #userProfile: userProfile,
-            }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  }) => (super.noSuchMethod(
+    Invocation.method(#identifyUser, [], {
+      #userId: userId,
+      #userProfile: userProfile,
+    }),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 }
 
 /// A class which mocks [AmplifySecureStorage].
@@ -214,69 +193,56 @@ class MockAmplifySecureStorage extends _i1.Mock
   }
 
   @override
-  _i3.AmplifySecureStorageConfig get config =>
-      (super.noSuchMethod(
-            Invocation.getter(#config),
-            returnValue: _FakeAmplifySecureStorageConfig_1(
-              this,
-              Invocation.getter(#config),
-            ),
-          )
-          as _i3.AmplifySecureStorageConfig);
+  _i3.AmplifySecureStorageConfig get config => (super.noSuchMethod(
+    Invocation.getter(#config),
+    returnValue: _FakeAmplifySecureStorageConfig_1(
+      this,
+      Invocation.getter(#config),
+    ),
+  ) as _i3.AmplifySecureStorageConfig);
 
   @override
-  String get runtimeTypeName =>
-      (super.noSuchMethod(
-            Invocation.getter(#runtimeTypeName),
-            returnValue: _i5.dummyValue<String>(
-              this,
-              Invocation.getter(#runtimeTypeName),
-            ),
-          )
-          as String);
+  String get runtimeTypeName => (super.noSuchMethod(
+    Invocation.getter(#runtimeTypeName),
+    returnValue: _i5.dummyValue<String>(
+      this,
+      Invocation.getter(#runtimeTypeName),
+    ),
+  ) as String);
 
   @override
-  _i4.AWSLogger get logger =>
-      (super.noSuchMethod(
-            Invocation.getter(#logger),
-            returnValue: _FakeAWSLogger_2(this, Invocation.getter(#logger)),
-          )
-          as _i4.AWSLogger);
+  _i4.AWSLogger get logger => (super.noSuchMethod(
+    Invocation.getter(#logger),
+    returnValue: _FakeAWSLogger_2(this, Invocation.getter(#logger)),
+  ) as _i4.AWSLogger);
 
   @override
-  _i6.Future<void> delete({required String? key}) =>
-      (super.noSuchMethod(
-            Invocation.method(#delete, [], {#key: key}),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  _i6.Future<void> delete({required String? key}) => (super.noSuchMethod(
+    Invocation.method(#delete, [], {#key: key}),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
-  _i6.Future<String?> read({required String? key}) =>
-      (super.noSuchMethod(
-            Invocation.method(#read, [], {#key: key}),
-            returnValue: _i6.Future<String?>.value(),
-          )
-          as _i6.Future<String?>);
+  _i6.Future<String?> read({required String? key}) => (super.noSuchMethod(
+    Invocation.method(#read, [], {#key: key}),
+    returnValue: _i6.Future<String?>.value(),
+  ) as _i6.Future<String?>);
 
   @override
   _i6.Future<void> write({required String? key, required String? value}) =>
       (super.noSuchMethod(
-            Invocation.method(#write, [], {#key: key, #value: value}),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+        Invocation.method(#write, [], {#key: key, #value: value}),
+        returnValue: _i6.Future<void>.value(),
+        returnValueForMissingStub: _i6.Future<void>.value(),
+      ) as _i6.Future<void>);
 
   @override
-  _i6.Future<void> removeAll() =>
-      (super.noSuchMethod(
-            Invocation.method(#removeAll, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  _i6.Future<void> removeAll() => (super.noSuchMethod(
+    Invocation.method(#removeAll, []),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 }
 
 /// A class which mocks [AmplifyPushNotificationsFlutterApi].
@@ -289,12 +255,10 @@ class MockAmplifyPushNotificationsFlutterApi extends _i1.Mock
   }
 
   @override
-  List<_i4.PushNotificationMessage> get eventQueue =>
-      (super.noSuchMethod(
-            Invocation.getter(#eventQueue),
-            returnValue: <_i4.PushNotificationMessage>[],
-          )
-          as List<_i4.PushNotificationMessage>);
+  List<_i4.PushNotificationMessage> get eventQueue => (super.noSuchMethod(
+    Invocation.getter(#eventQueue),
+    returnValue: <_i4.PushNotificationMessage>[],
+  ) as List<_i4.PushNotificationMessage>);
 
   @override
   set onNullifyLaunchNotificationCallback(void Function()? callback) =>
@@ -321,13 +285,11 @@ class MockAmplifyPushNotificationsFlutterApi extends _i1.Mock
   @override
   _i6.Future<void> onNotificationReceivedInBackground(
     Map<Object?, Object?>? payload,
-  ) =>
-      (super.noSuchMethod(
-            Invocation.method(#onNotificationReceivedInBackground, [payload]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  ) => (super.noSuchMethod(
+    Invocation.method(#onNotificationReceivedInBackground, [payload]),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
   void nullifyLaunchNotification() => super.noSuchMethod(
