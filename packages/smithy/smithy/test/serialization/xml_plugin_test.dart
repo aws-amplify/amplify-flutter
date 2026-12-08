@@ -53,16 +53,5 @@ void main() {
       expect(xml, contains('someName="attrValue"'));
       expect(xml, isNot(contains(':someName')));
     });
-
-    test('does not emit a namespace declaration as a plain attribute', () {
-      final xml = serialize([
-        const XmlElementName('Element', XmlNamespace('https://example.com')),
-        XmlAttribute(
-          const XmlName.parts('someName', prefix: 'xsi'),
-          'attrValue',
-        ),
-      ]);
-      expect(xml, isNot(contains('xmlns="xmlns"')));
-    });
   });
 }

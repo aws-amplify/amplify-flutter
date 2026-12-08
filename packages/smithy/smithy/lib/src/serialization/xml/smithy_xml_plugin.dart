@@ -114,9 +114,6 @@ class SmithyXmlPlugin implements SerializerPlugin {
     return res;
   }
 
-  /// Adds every attribute in [attributes] that is not a namespace declaration,
-  /// keeping the namespace prefixes. [namespaceUri] is the URI of the element
-  /// they sit on. See [_attribute].
   static void _attributes(
     XmlBuilder builder,
     List<XmlAttribute> attributes,
@@ -135,10 +132,6 @@ class SmithyXmlPlugin implements SerializerPlugin {
     }
   }
 
-  /// [_attributes] as a value `XmlBuilder.element` nests.
-  ///
-  /// The attributes cannot be passed to `element` as a map, because it reads
-  /// each key as a name to resolve and so drops the namespace prefixes.
   static void Function() _attributesNest(
     XmlBuilder builder,
     List<XmlAttribute> attributes,
@@ -146,18 +139,6 @@ class SmithyXmlPlugin implements SerializerPlugin {
   ) =>
       () => _attributes(builder, attributes, namespaceUri);
 
-  /// Adds the attribute [qualified] holds, keeping its namespace prefix.
-  ///
-  /// `XmlBuilder.attribute` resolves a name it is handed against the namespace
-  /// in scope. Given a qualified name such as `xsi:someName` it drops the
-  /// `xsi` prefix and binds the attribute to the default namespace instead
-  /// (xml 7.2.0), so the prefix is passed separately.
-  ///
-  /// A prefix has to be declared before it can be used. [namespaceUri] is the
-  /// URI of the element the attribute sits on, and the prefix is bound to it
-  /// when it is not already in scope. A parent element that carries the real
-  /// declaration drops this one again, because [_attributes] skips the
-  /// attributes that are namespace declarations.
   static void _attribute(
     XmlBuilder builder,
     String qualified,
@@ -169,12 +150,14 @@ class SmithyXmlPlugin implements SerializerPlugin {
       builder.attribute(qualified, value);
       return;
     }
+    // A qualified name is resolved against the namespace in scope, which
+    // drops the prefix, so pass it separately
     final prefix = qualified.substring(0, separator);
     final localName = qualified.substring(separator + 1);
     try {
       builder.attribute(localName, value, namespacePrefix: prefix);
     } on ArgumentError {
-      // The prefix is not in scope, so declare it on this element first.
+      // The prefix is not in scope, so declare it here
       if (namespaceUri == null) {
         builder.attribute(qualified, value);
         return;
