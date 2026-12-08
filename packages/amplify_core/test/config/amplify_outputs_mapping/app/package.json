@@ -21,7 +21,7 @@
       
     },
     "overrides": {
-    "cross-spawn": "^7.0.6"
+    "cross-spawn": "^7.1.2"
     }
   }
   
