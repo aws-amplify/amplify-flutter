@@ -105,11 +105,49 @@ void main() {
     });
 
     test('drops a trunk prefix a caller enters twice', () {
+      // Only where the region reaches another one through some other prefix,
+      // so that a repeated prefix cannot read as an international dial
       const cases = [
         (DialCode.by, '888011234567', '8011234567'),
-        (DialCode.de, '0015123456789', '15123456789'),
-        (DialCode.gb, '007400123456', '7400123456'),
         (DialCode.ru, '888005553535', '8005553535'),
+      ];
+      for (final (dialCode, entry, expected) in cases) {
+        expect(
+          nationalPhoneNumber(entry, dialCode),
+          expected,
+          reason: '${dialCode.dialCode} $entry',
+        );
+      }
+    });
+
+    test('keeps a number another region assigns, entered after 00', () {
+      const cases = [
+        (DialCode.de, '0015123456789'),
+        (DialCode.de, '0017183456789'),
+        (DialCode.de, '0033612345678'),
+        (DialCode.de, '0041781234567'),
+        // The parser cannot read these as the number the caller reached, so
+        // only the international prefix tells them apart from a trunk prefix
+        (DialCode.id, '0085251234567'),
+        (DialCode.kr, '00299221234'),
+      ];
+      for (final (dialCode, entry) in cases) {
+        expect(
+          nationalPhoneNumber(entry, dialCode),
+          entry,
+          reason: '${dialCode.dialCode} $entry',
+        );
+      }
+    });
+
+    test('drops a trunk prefix a separator precedes', () {
+      const cases = [
+        (DialCode.co, '0321 123 4567', '3211234567'),
+        (DialCode.co, ' 0321 123 4567', '3211234567'),
+        (DialCode.co, '(0) 321 123 4567', '3211234567'),
+        (DialCode.co, '0321-123-4567', '3211234567'),
+        (DialCode.co, '0321.123.4567', '3211234567'),
+        (DialCode.co, '0321/123/4567', '3211234567'),
       ];
       for (final (dialCode, entry, expected) in cases) {
         expect(
