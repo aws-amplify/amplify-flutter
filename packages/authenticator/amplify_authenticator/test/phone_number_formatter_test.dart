@@ -104,6 +104,22 @@ void main() {
       }
     });
 
+    test('drops a trunk prefix a caller enters twice', () {
+      const cases = [
+        (DialCode.by, '888011234567', '8011234567'),
+        (DialCode.de, '0015123456789', '15123456789'),
+        (DialCode.gb, '007400123456', '7400123456'),
+        (DialCode.ru, '888005553535', '8005553535'),
+      ];
+      for (final (dialCode, entry, expected) in cases) {
+        expect(
+          nationalPhoneNumber(entry, dialCode),
+          expected,
+          reason: '${dialCode.dialCode} $entry',
+        );
+      }
+    });
+
     test('keeps a number the region dials without a trunk prefix', () {
       const cases = [
         (DialCode.it, '3123456789'),
