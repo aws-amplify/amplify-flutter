@@ -1,3 +1,8 @@
+## 2.17.0
+
+### Fixes
+- fix(push_notifications): Expose Firebase BOM to consumers ([#7645](https://github.com/aws-amplify/amplify-flutter/pull/7645))
+
 ## 2.16.0
 
 - Minor bug fixes and improvements
