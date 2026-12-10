@@ -1,0 +1,5 @@
+{
+  "description": "Configure with nothing stored.",
+  "logs": [],
+  "scenario": "configure_fresh"
+}

@@ -1,0 +1,5 @@
+{
+  "description": "fetchAuthSession while signed out: guest credentials from the identity pool.",
+  "logs": [],
+  "scenario": "fetch_auth_session_guest"
+}

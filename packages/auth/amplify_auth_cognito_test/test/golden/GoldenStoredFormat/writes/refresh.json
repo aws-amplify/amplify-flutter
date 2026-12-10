@@ -1,0 +1,32 @@
+{
+  "description": "fetchAuthSession with an expired access token: the tokens are refreshed and stored.",
+  "scenario": "refresh",
+  "storedAfter": {
+    "appClientId.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMTU0OTEyMDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+    "appClientId.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+    "appClientId.refreshToken": "refreshToken",
+    "identityPoolId.accessKeyId": "accessKeyId",
+    "identityPoolId.expiration": "2100-01-01T00:00:00.000Z",
+    "identityPoolId.identityId": "identityId",
+    "identityPoolId.secretAccessKey": "secretAccessKey",
+    "identityPoolId.sessionToken": "sessionToken",
+    "version": "v1"
+  },
+  "writes": [
+    {
+      "key": "appClientId.accessToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMTU0OTEyMDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0."
+    },
+    {
+      "key": "appClientId.refreshToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "refreshToken"
+    },
+    {
+      "key": "appClientId.idToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0."
+    }
+  ]
+}

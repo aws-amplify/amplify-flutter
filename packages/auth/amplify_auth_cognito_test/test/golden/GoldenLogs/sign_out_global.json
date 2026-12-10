@@ -1,0 +1,5 @@
+{
+  "description": "Global sign-out of a stored session: GlobalSignOut and RevokeToken succeed.",
+  "logs": [],
+  "scenario": "sign_out_global"
+}

@@ -1,0 +1,49 @@
+{
+  "description": "federateToIdentityPool with a Facebook token, fetchAuthSession, then clearFederationToIdentityPool.",
+  "scenario": "federation",
+  "storedAfter": {
+    "version": "v1"
+  },
+  "writes": [
+    {
+      "key": "version",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "v1"
+    },
+    {
+      "key": "identityPoolId.identityId",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "identityId"
+    },
+    {
+      "key": "identityPoolId.accessKeyId",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "accessKeyId"
+    },
+    {
+      "key": "identityPoolId.secretAccessKey",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "secretAccessKey"
+    },
+    {
+      "key": "identityPoolId.sessionToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "sessionToken"
+    },
+    {
+      "key": "identityPoolId.expiration",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "2100-01-01T00:00:00.000Z"
+    },
+    {
+      "key": "identityPoolId.provider",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "{\"name\":\"facebook\",\"identityPoolProvider\":null}"
+    },
+    {
+      "key": "identityPoolId.idToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "federatedToken"
+    }
+  ]
+}

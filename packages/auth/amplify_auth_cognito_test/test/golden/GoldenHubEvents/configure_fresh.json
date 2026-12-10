@@ -1,0 +1,11 @@
+{
+  "description": "Configure with nothing stored.",
+  "events": [],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    }
+  ],
+  "scenario": "configure_fresh"
+}

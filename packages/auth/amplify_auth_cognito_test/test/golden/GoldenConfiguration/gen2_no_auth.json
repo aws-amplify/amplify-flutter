@@ -1,0 +1,49 @@
+{
+  "authOutputs": null,
+  "hostedUiSignInUrls": [],
+  "initiateAuthRequests": [],
+  "parsedBy": "gen2",
+  "steps": [
+    {
+      "error": {
+        "message": "No Cognito plugin config available",
+        "type": "ConfigurationError"
+      },
+      "step": "configure"
+    },
+    {
+      "error": {
+        "message": "Bad state: No instance found for AuthOutputs",
+        "type": "StateError"
+      },
+      "step": "fetchAuthSession"
+    }
+  ],
+  "storageOps": [
+    {
+      "key": "version",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "version",
+      "op": "write",
+      "scope": "awsCognitoAuthPlugin"
+    }
+  ],
+  "uncaughtErrors": [
+    {
+      "message": "No Cognito plugin config available",
+      "type": "ConfigurationError"
+    },
+    {
+      "message": "Bad state: No instance found for AuthOutputs",
+      "type": "StateError"
+    },
+    {
+      "message": "Bad state: No instance found for AuthOutputs",
+      "type": "StateError"
+    }
+  ]
+}

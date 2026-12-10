@@ -1,0 +1,72 @@
+{
+  "before_browser_package_name": {
+    "optionsGivenToSignOut": [
+      {
+        "isPreferPrivateSession": true
+      }
+    ],
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signedOutLocally": true
+        },
+        "step": "signOut"
+      }
+    ],
+    "stored": "{\"isPreferPrivateSession\":true}"
+  },
+  "before_oidc_parameters": {
+    "optionsGivenToSignOut": [
+      {
+        "browserPackageName": "com.example",
+        "isPreferPrivateSession": false
+      }
+    ],
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signedOutLocally": true
+        },
+        "step": "signOut"
+      }
+    ],
+    "stored": "{\"isPreferPrivateSession\":false,\"browserPackageName\":\"com.example\"}"
+  },
+  "current_every_field": {
+    "optionsGivenToSignOut": [
+      {
+        "browserPackageName": "com.example",
+        "isPreferPrivateSession": true,
+        "language": "en",
+        "loginHint": "h",
+        "nonce": "n",
+        "prompt": [
+          "login",
+          "consent"
+        ],
+        "resource": "r"
+      }
+    ],
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signedOutLocally": true
+        },
+        "step": "signOut"
+      }
+    ],
+    "stored": "{\"isPreferPrivateSession\":true,\"browserPackageName\":\"com.example\",\"nonce\":\"n\",\"language\":\"en\",\"loginHint\":\"h\",\"prompt\":[\"login\",\"consent\"],\"resource\":\"r\"}"
+  }
+}

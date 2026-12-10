@@ -1,0 +1,1021 @@
+{
+  "AliasExistsException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "AliasExistsException message",
+        "type": "AliasExistsException",
+        "underlyingException": {
+          "message": "AliasExistsException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#AliasExistsException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "CodeDeliveryFailureException": [
+    {
+      "error": {
+        "message": "CodeDeliveryFailureException message",
+        "type": "CodeDeliveryFailureException",
+        "underlyingException": {
+          "message": "CodeDeliveryFailureException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#CodeDeliveryFailureException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "CodeMismatchException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "CodeMismatchException message",
+        "type": "CodeMismatchException",
+        "underlyingException": {
+          "message": "CodeMismatchException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#CodeMismatchException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "ConcurrentModificationException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "DeviceKeyExistsException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "EnableSoftwareTokenMFAException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "ExpiredCodeException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "ExpiredCodeException message",
+        "type": "ExpiredCodeException",
+        "underlyingException": {
+          "message": "ExpiredCodeException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#ExpiredCodeException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "ExternalServiceException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "ForbiddenException": [
+    {
+      "error": {
+        "message": "ForbiddenException message",
+        "type": "ForbiddenException",
+        "underlyingException": {
+          "message": "ForbiddenException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#ForbiddenException",
+          "statusCode": 403,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "ForbiddenException message",
+        "type": "ForbiddenException",
+        "underlyingException": {
+          "message": "ForbiddenException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#ForbiddenException",
+          "statusCode": 403,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "InternalErrorException": [
+    {
+      "error": {
+        "message": "InternalErrorException message",
+        "type": "InternalErrorException",
+        "underlyingException": {
+          "message": "InternalErrorException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InternalErrorException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "InternalErrorException message",
+        "type": "InternalErrorException",
+        "underlyingException": {
+          "message": "InternalErrorException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InternalErrorException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "InvalidEmailRoleAccessPolicyException": [
+    {
+      "error": {
+        "message": "InvalidEmailRoleAccessPolicyException message",
+        "type": "InvalidEmailRoleAccessPolicyException",
+        "underlyingException": {
+          "message": "InvalidEmailRoleAccessPolicyException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "InvalidIdentityPoolConfigurationException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "InvalidLambdaResponseException": [
+    {
+      "error": {
+        "message": "InvalidLambdaResponseException message",
+        "type": "InvalidLambdaResponseException",
+        "underlyingException": {
+          "message": "InvalidLambdaResponseException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "InvalidLambdaResponseException message",
+        "type": "InvalidLambdaResponseException",
+        "underlyingException": {
+          "message": "InvalidLambdaResponseException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "InvalidParameterException": [
+    {
+      "error": {
+        "message": "InvalidParameterException message",
+        "type": "InvalidParameterException",
+        "underlyingException": {
+          "message": "InvalidParameterException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InvalidParameterException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "InvalidParameterException message",
+        "type": "InvalidParameterException",
+        "underlyingException": {
+          "message": "InvalidParameterException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InvalidParameterException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "InvalidPasswordException": [
+    {
+      "error": {
+        "message": "InvalidPasswordException message",
+        "type": "InvalidPasswordException",
+        "underlyingException": {
+          "message": "InvalidPasswordException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InvalidPasswordException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "InvalidSmsRoleAccessPolicyException": [
+    {
+      "error": {
+        "message": "InvalidSmsRoleAccessPolicyException message",
+        "type": "InvalidSmsRoleAccessPolicyException",
+        "underlyingException": {
+          "message": "InvalidSmsRoleAccessPolicyException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "InvalidSmsRoleTrustRelationshipException": [
+    {
+      "error": {
+        "message": "InvalidSmsRoleTrustRelationshipException message",
+        "type": "InvalidSmsRoleTrustRelationshipException",
+        "underlyingException": {
+          "message": "InvalidSmsRoleTrustRelationshipException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "InvalidUserPoolConfigurationException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "LimitExceededException": [
+    {
+      "error": {
+        "message": "LimitExceededException message",
+        "type": "LimitExceededException",
+        "underlyingException": {
+          "message": "LimitExceededException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#LimitExceededException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "LimitExceededException message",
+        "type": "LimitExceededException",
+        "underlyingException": {
+          "message": "LimitExceededException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#LimitExceededException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "MFAMethodNotFoundException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "NotAShapeCognitoReturnsException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "NotAuthorizedException": [
+    {
+      "error": {
+        "message": "NotAuthorizedException message",
+        "type": "NotAuthorizedServiceException",
+        "underlyingException": {
+          "message": "NotAuthorizedException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException",
+          "statusCode": 403,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "NotAuthorizedException message",
+        "type": "NotAuthorizedServiceException",
+        "underlyingException": {
+          "message": "NotAuthorizedException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException",
+          "statusCode": 403,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "PasswordHistoryPolicyViolationException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "PasswordResetRequiredException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "RefreshTokenReuseException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "ResourceConflictException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "ResourceNotFoundException": [
+    {
+      "error": {
+        "message": "ResourceNotFoundException message",
+        "type": "ResourceNotFoundException",
+        "underlyingException": {
+          "message": "ResourceNotFoundException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException",
+          "statusCode": 404,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "ResourceNotFoundException message",
+        "type": "ResourceNotFoundException",
+        "underlyingException": {
+          "message": "ResourceNotFoundException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException",
+          "statusCode": 404,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "SoftwareTokenMFANotFoundException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "TooManyFailedAttemptsException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "TooManyFailedAttemptsException message",
+        "type": "TooManyFailedAttemptsException",
+        "underlyingException": {
+          "message": "TooManyFailedAttemptsException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#TooManyFailedAttemptsException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "TooManyRequestsException": [
+    {
+      "error": {
+        "message": "TooManyRequestsException message",
+        "type": "TooManyRequestsException",
+        "underlyingException": {
+          "message": "TooManyRequestsException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException",
+          "statusCode": 429,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "TooManyRequestsException message",
+        "type": "TooManyRequestsException",
+        "underlyingException": {
+          "message": "TooManyRequestsException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException",
+          "statusCode": 429,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "UnauthorizedException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "UnexpectedLambdaException": [
+    {
+      "error": {
+        "message": "UnexpectedLambdaException message",
+        "type": "UnexpectedLambdaException",
+        "underlyingException": {
+          "message": "UnexpectedLambdaException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "UnexpectedLambdaException message",
+        "type": "UnexpectedLambdaException",
+        "underlyingException": {
+          "message": "UnexpectedLambdaException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "UnsupportedOperationException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "UnsupportedTokenTypeException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "UserLambdaValidationException": [
+    {
+      "error": {
+        "message": "UserLambdaValidationException message",
+        "type": "UserLambdaValidationException",
+        "underlyingException": {
+          "message": "UserLambdaValidationException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "UserLambdaValidationException message",
+        "type": "UserLambdaValidationException",
+        "underlyingException": {
+          "message": "UserLambdaValidationException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "UserNotConfirmedException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "UserNotFoundException": [
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "UserNotFoundException message",
+        "type": "UserNotFoundException",
+        "underlyingException": {
+          "message": "UserNotFoundException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#UserNotFoundException",
+          "statusCode": 404,
+          "type": "SmithyException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ],
+  "UsernameExistsException": [
+    {
+      "error": {
+        "message": "UsernameExistsException message",
+        "type": "UsernameExistsException",
+        "underlyingException": {
+          "message": "UsernameExistsException message",
+          "shape": "com.amazonaws.cognitoidentityprovider#UsernameExistsException",
+          "statusCode": 400,
+          "type": "SmithyException"
+        }
+      },
+      "step": "signUp"
+    },
+    {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "confirmSignUp"
+    }
+  ]
+}

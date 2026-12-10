@@ -1,0 +1,21 @@
+{
+  "description": "Global sign-out of a stored session: GlobalSignOut and RevokeToken succeed.",
+  "events": [
+    {
+      "event": "SIGNED_OUT"
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "signedOutLocally": true
+      },
+      "step": "signOut"
+    }
+  ],
+  "scenario": "sign_out_global"
+}

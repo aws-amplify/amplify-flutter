@@ -1,0 +1,63 @@
+{
+  "description": "USER_SRP_AUTH sign-in: InitiateAuth returns PASSWORD_VERIFIER, RespondToAuthChallenge returns tokens.",
+  "events": [
+    {
+      "event": "SIGNED_IN",
+      "user": {
+        "signInDetails": {
+          "authFlowType": "USER_SRP_AUTH",
+          "signInType": "apiBased",
+          "username": "username"
+        },
+        "userId": "userSub",
+        "username": "username"
+      }
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "isSignedIn": true,
+        "nextStep": {
+          "additionalInfo": {},
+          "missingAttributes": [],
+          "signInStep": "done"
+        }
+      },
+      "step": "signIn"
+    },
+    {
+      "result": {
+        "credentials": {
+          "value": {
+            "access_key_id": "accessKeyId",
+            "expiration": "2100-01-01T00:00:00.000Z",
+            "secret_access_key": "secretAccessKey",
+            "token": "sessionToken"
+          }
+        },
+        "identityId": {
+          "value": "identityId"
+        },
+        "isSignedIn": true,
+        "userPoolTokens": {
+          "value": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "default$"
+          }
+        },
+        "userSub": {
+          "value": "userSub"
+        }
+      },
+      "step": "fetchAuthSession"
+    }
+  ],
+  "scenario": "sign_in_srp"
+}

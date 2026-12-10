@@ -1,0 +1,71 @@
+{
+  "description": "CUSTOM_AUTH without SRP: one custom challenge, answered with confirmSignIn.",
+  "logs": [
+    {
+      "level": "debug",
+      "logger": "AWS.Amplify.AmplifyAuthCognitoDart.SignInStateMachine",
+      "message": "Device secrets not present for user: username"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.ASFContextDataProvider",
+      "message": "Got native context data: ASFContextData {\n  deviceName=golden-device,\n  thirdPartyDeviceId=golden-third-party-device-id,\n  deviceFingerprint=golden/fingerprint,\n  clientTimezone=+00:00,\n  applicationName=golden-app,\n  applicationVersion=1.0.0,\n  deviceLanguage=en-US,\n  deviceOsReleaseVersion=golden-os/1.0,\n  screenHeightPixels=800,\n  screenWidthPixels=600,\n}"
+    },
+    {
+      "level": "debug",
+      "logger": "AWS.ASFContextDataProvider.ASFWorker",
+      "message": "Starting worker"
+    },
+    {
+      "level": "debug",
+      "logger": "AWS.ASFContextDataProvider.ASFWorker",
+      "message": "Connected from worker"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.ASFContextDataProvider.ASFWorker",
+      "message": "Sending payload: {\n  \"contextData\": {\n    \"DeviceId\": \"<uuid>:<timestamp>\",\n    \"DeviceName\": \"golden-device\",\n    \"ThirdPartyDeviceId\": \"golden-third-party-device-id\",\n    \"DeviceFingerprint\": \"golden/fingerprint\",\n    \"ClientTimezone\": \"+00:00\",\n    \"ApplicationName\": \"golden-app\",\n    \"ApplicationVersion\": \"1.0.0\",\n    \"DeviceLanguage\": \"en-US\",\n    \"DeviceOsReleaseVersion\": \"golden-os/1.0\",\n    \"ScreenHeightPixels\": \"800\",\n    \"ScreenWidthPixels\": \"600\"\n  },\n  \"username\": \"username\",\n  \"userPoolId\": \"us-east-1_userPoolId\",\n  \"timestamp\": \"<epoch-ms>\"\n}"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.ASFContextDataProvider.ASFWorker",
+      "message": "Got message: ASFWorkerResponse"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.Amplify.AmplifyAuthCognitoDart.SignInStateMachine",
+      "message": "InitiateAuthRequest {\n  authFlow=CUSTOM_AUTH,\n  authParameters=***SENSITIVE***,\n  clientMetadata={},\n  clientId=***SENSITIVE***,\n  userContextData=***SENSITIVE***,\n  session=***SENSITIVE***,\n}"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.Amplify.AmplifyAuthCognitoDart.SignInStateMachine",
+      "message": "InitiateAuthResponse {\n  challengeName=CUSTOM_CHALLENGE,\n  session=***SENSITIVE***,\n  challengeParameters={question: answer?},\n}"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.ASFContextDataProvider",
+      "message": "Got native context data: ASFContextData {\n  deviceName=golden-device,\n  thirdPartyDeviceId=golden-third-party-device-id,\n  deviceFingerprint=golden/fingerprint,\n  clientTimezone=+00:00,\n  applicationName=golden-app,\n  applicationVersion=1.0.0,\n  deviceLanguage=en-US,\n  deviceOsReleaseVersion=golden-os/1.0,\n  screenHeightPixels=800,\n  screenWidthPixels=600,\n}"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.ASFContextDataProvider.ASFWorker",
+      "message": "Sending payload: {\n  \"contextData\": {\n    \"DeviceId\": \"<uuid>:<timestamp>\",\n    \"DeviceName\": \"golden-device\",\n    \"ThirdPartyDeviceId\": \"golden-third-party-device-id\",\n    \"DeviceFingerprint\": \"golden/fingerprint\",\n    \"ClientTimezone\": \"+00:00\",\n    \"ApplicationName\": \"golden-app\",\n    \"ApplicationVersion\": \"1.0.0\",\n    \"DeviceLanguage\": \"en-US\",\n    \"DeviceOsReleaseVersion\": \"golden-os/1.0\",\n    \"ScreenHeightPixels\": \"800\",\n    \"ScreenWidthPixels\": \"600\"\n  },\n  \"username\": \"username\",\n  \"userPoolId\": \"us-east-1_userPoolId\",\n  \"timestamp\": \"<epoch-ms>\"\n}"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.ASFContextDataProvider.ASFWorker",
+      "message": "Got message: ASFWorkerResponse"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.Amplify.AmplifyAuthCognitoDart.SignInStateMachine",
+      "message": "RespondToAuthChallengeRequest {\n  clientId=***SENSITIVE***,\n  challengeName=CUSTOM_CHALLENGE,\n  session=***SENSITIVE***,\n  challengeResponses=***SENSITIVE***,\n  userContextData=***SENSITIVE***,\n  clientMetadata={},\n}"
+    },
+    {
+      "level": "verbose",
+      "logger": "AWS.Amplify.AmplifyAuthCognitoDart.SignInStateMachine",
+      "message": "RespondToAuthChallengeResponse {\n  session=***SENSITIVE***,\n  authenticationResult=AuthenticationResultType {\n    accessToken=***SENSITIVE***,\n    expiresIn=0,\n    refreshToken=***SENSITIVE***,\n    idToken=***SENSITIVE***,\n  },\n}"
+    }
+  ],
+  "scenario": "sign_in_custom_auth"
+}

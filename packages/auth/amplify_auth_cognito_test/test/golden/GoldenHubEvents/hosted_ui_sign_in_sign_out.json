@@ -1,0 +1,74 @@
+{
+  "description": "Hosted UI sign-in with Google and every web UI option, then sign-out, which also shows the hosted UI sign-out page.",
+  "events": [
+    {
+      "event": "SIGNED_IN",
+      "user": {
+        "signInDetails": {
+          "provider": {
+            "identityPoolProvider": null,
+            "name": "google"
+          },
+          "signInType": "hostedUi"
+        },
+        "userId": "userSub",
+        "username": "username"
+      }
+    },
+    {
+      "event": "SIGNED_OUT"
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "isSignedIn": true,
+        "nextStep": {
+          "additionalInfo": {},
+          "missingAttributes": [],
+          "signInStep": "done"
+        }
+      },
+      "step": "signInWithWebUI"
+    },
+    {
+      "result": {
+        "credentials": {
+          "value": {
+            "access_key_id": "accessKeyId",
+            "expiration": "2100-01-01T00:00:00.000Z",
+            "secret_access_key": "secretAccessKey",
+            "token": "sessionToken"
+          }
+        },
+        "identityId": {
+          "value": "identityId"
+        },
+        "isSignedIn": true,
+        "userPoolTokens": {
+          "value": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "hostedUi"
+          }
+        },
+        "userSub": {
+          "value": "userSub"
+        }
+      },
+      "step": "fetchAuthSession"
+    },
+    {
+      "result": {
+        "signedOutLocally": true
+      },
+      "step": "signOut"
+    }
+  ],
+  "scenario": "hosted_ui_sign_in_sign_out"
+}

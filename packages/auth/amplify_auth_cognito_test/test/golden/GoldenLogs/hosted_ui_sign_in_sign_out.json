@@ -1,0 +1,5 @@
+{
+  "description": "Hosted UI sign-in with Google and every web UI option, then sign-out, which also shows the hosted UI sign-out page.",
+  "logs": [],
+  "scenario": "hosted_ui_sign_in_sign_out"
+}

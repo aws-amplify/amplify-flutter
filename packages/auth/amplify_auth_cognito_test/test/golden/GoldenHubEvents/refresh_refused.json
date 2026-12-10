@@ -1,0 +1,53 @@
+{
+  "description": "fetchAuthSession with an expired access token whose refresh is refused as not authorized: the keys are deleted and sessionExpired is sent.",
+  "events": [
+    {
+      "event": "SESSION_EXPIRED"
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "credentials": {
+          "value": {
+            "access_key_id": "accessKeyId",
+            "expiration": "2100-01-01T00:00:00.000Z",
+            "secret_access_key": "secretAccessKey",
+            "token": "sessionToken"
+          }
+        },
+        "identityId": {
+          "value": "identityId"
+        },
+        "isSignedIn": true,
+        "userPoolTokens": {
+          "error": {
+            "message": "The tokens could not be refreshed",
+            "recoverySuggestion": "Invoke Amplify.Auth.signIn to re-authenticate the user",
+            "type": "SessionExpiredException"
+          }
+        },
+        "userSub": {
+          "error": {
+            "message": "The tokens could not be refreshed",
+            "recoverySuggestion": "Invoke Amplify.Auth.signIn to re-authenticate the user",
+            "type": "SessionExpiredException"
+          }
+        }
+      },
+      "step": "fetchAuthSession"
+    },
+    {
+      "error": {
+        "message": "No user is currently signed in",
+        "type": "SignedOutException"
+      },
+      "step": "getCurrentUser"
+    }
+  ],
+  "scenario": "refresh_refused"
+}

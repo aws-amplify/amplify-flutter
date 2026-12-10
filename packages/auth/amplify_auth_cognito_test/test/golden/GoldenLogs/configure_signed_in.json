@@ -1,0 +1,5 @@
+{
+  "description": "Configure with a v1 user pool and identity pool session stored, then fetch the session.",
+  "logs": [],
+  "scenario": "configure_signed_in"
+}

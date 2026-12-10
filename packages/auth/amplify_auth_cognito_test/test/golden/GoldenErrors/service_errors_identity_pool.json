@@ -1,0 +1,1540 @@
+{
+  "AliasExistsException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "CodeDeliveryFailureException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "CodeMismatchException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "ConcurrentModificationException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "DeviceKeyExistsException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "EnableSoftwareTokenMFAException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "ExpiredCodeException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "ExternalServiceException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "ExternalServiceException message",
+          "type": "ExternalServiceException",
+          "underlyingException": {
+            "message": "ExternalServiceException message",
+            "shape": "com.amazonaws.cognitoidentity#ExternalServiceException",
+            "statusCode": 400,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "ExternalServiceException message",
+          "type": "ExternalServiceException",
+          "underlyingException": {
+            "message": "ExternalServiceException message",
+            "shape": "com.amazonaws.cognitoidentity#ExternalServiceException",
+            "statusCode": 400,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "ForbiddenException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "InternalErrorException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "InternalErrorException message",
+          "type": "InternalErrorException",
+          "underlyingException": {
+            "message": "InternalErrorException message",
+            "shape": "com.amazonaws.cognitoidentity#InternalErrorException",
+            "statusCode": 400,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "InternalErrorException message",
+          "type": "InternalErrorException",
+          "underlyingException": {
+            "message": "InternalErrorException message",
+            "shape": "com.amazonaws.cognitoidentity#InternalErrorException",
+            "statusCode": 400,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "InvalidEmailRoleAccessPolicyException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "InvalidIdentityPoolConfigurationException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "InvalidLambdaResponseException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "InvalidParameterException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "InvalidParameterException message",
+          "type": "InvalidParameterException",
+          "underlyingException": {
+            "message": "InvalidParameterException message",
+            "shape": "com.amazonaws.cognitoidentity#InvalidParameterException",
+            "statusCode": 400,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "InvalidParameterException message",
+          "type": "InvalidParameterException",
+          "underlyingException": {
+            "message": "InvalidParameterException message",
+            "shape": "com.amazonaws.cognitoidentity#InvalidParameterException",
+            "statusCode": 400,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "InvalidPasswordException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "InvalidSmsRoleAccessPolicyException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "InvalidSmsRoleTrustRelationshipException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "InvalidUserPoolConfigurationException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "LimitExceededException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "LimitExceededException message",
+          "type": "LimitExceededException",
+          "underlyingException": {
+            "message": "LimitExceededException message",
+            "shape": "com.amazonaws.cognitoidentity#LimitExceededException",
+            "statusCode": 400,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "LimitExceededException message",
+          "type": "LimitExceededException",
+          "underlyingException": {
+            "message": "LimitExceededException message",
+            "shape": "com.amazonaws.cognitoidentity#LimitExceededException",
+            "statusCode": 400,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "MFAMethodNotFoundException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "NotAShapeCognitoReturnsException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "NotAuthorizedException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "The AWS credentials could not be retrieved",
+          "recoverySuggestion": "Invoke Amplify.Auth.signIn to re-authenticate the user",
+          "type": "SessionExpiredException",
+          "underlyingException": {
+            "message": "NotAuthorizedException message",
+            "shape": "com.amazonaws.cognitoidentity#NotAuthorizedException",
+            "statusCode": 403,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "The AWS credentials could not be retrieved",
+          "recoverySuggestion": "Invoke Amplify.Auth.signIn to re-authenticate the user",
+          "type": "SessionExpiredException",
+          "underlyingException": {
+            "message": "NotAuthorizedException message",
+            "shape": "com.amazonaws.cognitoidentity#NotAuthorizedException",
+            "statusCode": 403,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "PasswordHistoryPolicyViolationException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "PasswordResetRequiredException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "RefreshTokenReuseException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "ResourceConflictException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "ResourceConflictException message",
+          "type": "ResourceConflictException",
+          "underlyingException": {
+            "message": "ResourceConflictException message",
+            "shape": "com.amazonaws.cognitoidentity#ResourceConflictException",
+            "statusCode": 409,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "ResourceConflictException message",
+          "type": "ResourceConflictException",
+          "underlyingException": {
+            "message": "ResourceConflictException message",
+            "shape": "com.amazonaws.cognitoidentity#ResourceConflictException",
+            "statusCode": 409,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "ResourceNotFoundException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "ResourceNotFoundException message",
+          "type": "ResourceNotFoundException",
+          "underlyingException": {
+            "message": "ResourceNotFoundException message",
+            "shape": "com.amazonaws.cognitoidentity#ResourceNotFoundException",
+            "statusCode": 404,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "ResourceNotFoundException message",
+          "type": "ResourceNotFoundException",
+          "underlyingException": {
+            "message": "ResourceNotFoundException message",
+            "shape": "com.amazonaws.cognitoidentity#ResourceNotFoundException",
+            "statusCode": 404,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "SoftwareTokenMFANotFoundException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "TooManyFailedAttemptsException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "TooManyRequestsException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "TooManyRequestsException message",
+          "type": "TooManyRequestsException",
+          "underlyingException": {
+            "message": "TooManyRequestsException message",
+            "shape": "com.amazonaws.cognitoidentity#TooManyRequestsException",
+            "statusCode": 429,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "TooManyRequestsException message",
+          "type": "TooManyRequestsException",
+          "underlyingException": {
+            "message": "TooManyRequestsException message",
+            "shape": "com.amazonaws.cognitoidentity#TooManyRequestsException",
+            "statusCode": 429,
+            "type": "SmithyException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "UnauthorizedException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "UnexpectedLambdaException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "UnsupportedOperationException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "UnsupportedTokenTypeException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "UserLambdaValidationException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "UserNotConfirmedException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "UserNotFoundException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  },
+  "UsernameExistsException": {
+    "result": {
+      "credentials": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "identityId": {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        }
+      },
+      "isSignedIn": false,
+      "userPoolTokens": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      },
+      "userSub": {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        }
+      }
+    },
+    "step": "fetchAuthSession"
+  }
+}

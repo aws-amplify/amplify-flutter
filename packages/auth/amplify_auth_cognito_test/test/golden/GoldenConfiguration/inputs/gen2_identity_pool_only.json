@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "auth": {
+    "aws_region": "us-east-1",
+    "identity_pool_id": "us-east-1:identityPoolId",
+    "unauthenticated_identities_enabled": true
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "http_500_without_body": {
+    "identityPool": {
+      "result": {
+        "credentials": {
+          "error": {
+            "message": "Unexpected end of input",
+            "type": "UnknownException",
+            "underlyingException": {
+              "message": "FormatException: Unexpected end of input (at character 1)\n\n^\n",
+              "type": "FormatException"
+            }
+          }
+        },
+        "identityId": {
+          "error": {
+            "message": "Unexpected end of input",
+            "type": "UnknownException",
+            "underlyingException": {
+              "message": "FormatException: Unexpected end of input (at character 1)\n\n^\n",
+              "type": "FormatException"
+            }
+          }
+        },
+        "isSignedIn": false,
+        "userPoolTokens": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        },
+        "userSub": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        }
+      },
+      "step": "fetchAuthSession"
+    },
+    "signUp": [
+      {
+        "error": {
+          "message": "Unexpected end of input",
+          "type": "UnknownException",
+          "underlyingException": {
+            "message": "FormatException: Unexpected end of input (at character 1)\n\n^\n",
+            "type": "FormatException"
+          }
+        },
+        "step": "signUp"
+      },
+      {
+        "error": {
+          "message": "Unexpected end of input",
+          "type": "UnknownException",
+          "underlyingException": {
+            "message": "FormatException: Unexpected end of input (at character 1)\n\n^\n",
+            "type": "FormatException"
+          }
+        },
+        "step": "confirmSignUp"
+      }
+    ],
+    "userPool": {
+      "error": {
+        "message": "Unexpected end of input",
+        "type": "UnknownException",
+        "underlyingException": {
+          "message": "FormatException: Unexpected end of input (at character 1)\n\n^\n",
+          "type": "FormatException"
+        }
+      },
+      "step": "signIn"
+    }
+  },
+  "lambda_message_on_unknown_shape": {
+    "identityPool": {
+      "result": {
+        "credentials": {
+          "error": {
+            "message": "An unknown error occurred",
+            "type": "UnknownServiceException",
+            "underlyingException": {
+              "message": "An unknown error occurred",
+              "statusCode": 400,
+              "type": "UnknownSmithyHttpException"
+            }
+          }
+        },
+        "identityId": {
+          "error": {
+            "message": "An unknown error occurred",
+            "type": "UnknownServiceException",
+            "underlyingException": {
+              "message": "An unknown error occurred",
+              "statusCode": 400,
+              "type": "UnknownSmithyHttpException"
+            }
+          }
+        },
+        "isSignedIn": false,
+        "userPoolTokens": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        },
+        "userSub": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        }
+      },
+      "step": "fetchAuthSession"
+    },
+    "signUp": [
+      {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        },
+        "step": "signUp"
+      },
+      {
+        "error": {
+          "message": "An unknown error occurred",
+          "type": "UnknownServiceException",
+          "underlyingException": {
+            "message": "An unknown error occurred",
+            "statusCode": 400,
+            "type": "UnknownSmithyHttpException"
+          }
+        },
+        "step": "confirmSignUp"
+      }
+    ],
+    "userPool": {
+      "error": {
+        "message": "An unknown error occurred",
+        "type": "UnknownServiceException",
+        "underlyingException": {
+          "message": "An unknown error occurred",
+          "statusCode": 400,
+          "type": "UnknownSmithyHttpException"
+        }
+      },
+      "step": "signIn"
+    }
+  },
+  "network_failure": {
+    "identityPool": {
+      "result": {
+        "credentials": {
+          "error": {
+            "message": "The request failed due to a network error.",
+            "recoverySuggestion": "Ensure that you have an active network connection",
+            "type": "NetworkException",
+            "underlyingException": {
+              "message": "POST https://cognito-identity.region.amazonaws.com/? failed: FormatException: offline",
+              "type": "AWSHttpException"
+            }
+          }
+        },
+        "identityId": {
+          "error": {
+            "message": "The request failed due to a network error.",
+            "recoverySuggestion": "Ensure that you have an active network connection",
+            "type": "NetworkException",
+            "underlyingException": {
+              "message": "POST https://cognito-identity.region.amazonaws.com/? failed: FormatException: offline",
+              "type": "AWSHttpException"
+            }
+          }
+        },
+        "isSignedIn": false,
+        "userPoolTokens": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        },
+        "userSub": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        }
+      },
+      "step": "fetchAuthSession"
+    },
+    "signUp": [
+      {
+        "error": {
+          "message": "The request failed due to a network error.",
+          "recoverySuggestion": "Ensure that you have an active network connection",
+          "type": "NetworkException",
+          "underlyingException": {
+            "message": "POST https://cognito-idp.region.amazonaws.com/? failed: FormatException: offline",
+            "type": "AWSHttpException"
+          }
+        },
+        "step": "signUp"
+      },
+      {
+        "error": {
+          "message": "The request failed due to a network error.",
+          "recoverySuggestion": "Ensure that you have an active network connection",
+          "type": "NetworkException",
+          "underlyingException": {
+            "message": "POST https://cognito-idp.region.amazonaws.com/? failed: FormatException: offline",
+            "type": "AWSHttpException"
+          }
+        },
+        "step": "confirmSignUp"
+      }
+    ],
+    "userPool": {
+      "error": {
+        "message": "The request failed due to a network error.",
+        "recoverySuggestion": "Ensure that you have an active network connection",
+        "type": "NetworkException",
+        "underlyingException": {
+          "message": "POST https://cognito-idp.region.amazonaws.com/? failed: FormatException: offline",
+          "type": "AWSHttpException"
+        }
+      },
+      "step": "signIn"
+    }
+  }
+}

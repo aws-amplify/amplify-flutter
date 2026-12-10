@@ -1,0 +1,40 @@
+{
+  "description": "fetchAuthSession while signed out: guest credentials from the identity pool.",
+  "events": [],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "credentials": {
+          "value": {
+            "access_key_id": "accessKeyId",
+            "expiration": "2100-01-01T00:00:00.000Z",
+            "secret_access_key": "secretAccessKey",
+            "token": "sessionToken"
+          }
+        },
+        "identityId": {
+          "value": "identityId"
+        },
+        "isSignedIn": false,
+        "userPoolTokens": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        },
+        "userSub": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        }
+      },
+      "step": "fetchAuthSession"
+    }
+  ],
+  "scenario": "fetch_auth_session_guest"
+}

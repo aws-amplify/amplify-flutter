@@ -1,0 +1,19 @@
+{
+  "UserAgent": "aws-amplify-cli/2.0",
+  "Version": "1.0",
+  "auth": {
+    "plugins": {
+      "awsCognitoAuthPlugin": {
+        "UserAgent": "aws-amplify-cli/0.1.0",
+        "Version": "0.1.0",
+        "IdentityManager": {"Default": {}},
+        "CognitoUserPool": {
+          "Default": {"PoolId": "us-east-1_userPoolId", "AppClientId": "appClientId", "Region": "us-east-1"}
+        },
+        "Auth": {
+          "Default": {"authenticationFlowType": "CUSTOM_AUTH"}
+        }
+      }
+    }
+  }
+}
