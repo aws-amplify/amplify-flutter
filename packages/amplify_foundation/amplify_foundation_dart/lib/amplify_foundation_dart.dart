@@ -7,8 +7,11 @@ library;
 // Amplify Exceptions
 export 'package:amplify_foundation_dart/src/amplify_exception/amplify_exception.dart';
 // AWS Credentials
+export 'package:amplify_foundation_dart/src/credentials/access_token_provider.dart';
 export 'package:amplify_foundation_dart/src/credentials/aws_credentials.dart';
 export 'package:amplify_foundation_dart/src/credentials/aws_credentials_provider.dart';
+export 'package:amplify_foundation_dart/src/credentials/credentials_exception.dart';
+export 'package:amplify_foundation_dart/src/credentials/storage_unavailable_reason.dart';
 // Logger
 export 'package:amplify_foundation_dart/src/logger/amplify_logging.dart';
 export 'package:amplify_foundation_dart/src/logger/amplify_simple_printer_log_sink.dart';
