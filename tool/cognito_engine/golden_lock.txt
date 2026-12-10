@@ -1,0 +1,8 @@
+# Golden fixture directories and their pinned git tree hashes (gate G8).
+# Change a pin only together with the fixtures it pins; see README.md.
+packages/auth/amplify_auth_cognito_test/test/golden/GoldenConfiguration 6cd33bd4241f7585f9b03dea3667be7d46291fff
+packages/auth/amplify_auth_cognito_test/test/golden/GoldenErrors 1b04084767cf41ac0076a675cbc39cc9817b28f3
+packages/auth/amplify_auth_cognito_test/test/golden/GoldenHubEvents 4611aee82b4e8af2aaa34927eb1667c32d771061
+packages/auth/amplify_auth_cognito_test/test/golden/GoldenLogs 5359485a6987d6f28292d06655aad809e473bba6
+packages/auth/amplify_auth_cognito_test/test/golden/GoldenStorageOps 539b55cf79dbedbfefb5ca784985e6e884ac3e69
+packages/auth/amplify_auth_cognito_test/test/golden/GoldenStoredFormat f17bb426e28ae2b8f06a68fc427b6cc3a0c15c2c
