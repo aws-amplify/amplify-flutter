@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'dart:collection';
+import 'dart:math';
 
 import 'package:amplify_record_cache_dart/src/model/record_input.dart';
 import 'package:amplify_record_cache_dart/src/storage/record_storage.dart';
@@ -68,6 +69,15 @@ final class InMemoryRecordStorage extends RecordStorage {
     for (final id in ids) {
       _records.remove(id);
     }
+  }
+
+  @override
+  Future<int?> doMaxRecordId() async =>
+      _records.isEmpty ? null : _records.keys.reduce(max);
+
+  @override
+  Future<void> doDeleteRecordsUpTo(int id) async {
+    _records.removeWhere((key, _) => key <= id);
   }
 
   @override

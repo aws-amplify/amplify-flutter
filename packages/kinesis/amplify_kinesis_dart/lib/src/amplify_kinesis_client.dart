@@ -89,7 +89,9 @@ class AmplifyKinesisClient {
   /// platforms. On web, pass `null` (the path is unused; IndexedDB storage
   /// is used instead, with an in-memory fallback).
   /// The [region] is used as the database identifier to namespace
-  /// the database file (e.g. `kinesis_records_us-east-1`).
+  /// the database file (e.g. `kinesis_records_us-east-1`), followed by a
+  /// hash of [AmplifyKinesisClientOptions.cacheIdentifier] when it is set.
+  /// Throws [KinesisValidationException] for an empty cache identifier.
   static Future<AmplifyKinesisClient> create({
     required String region,
     required AWSCredentialsProvider credentialsProvider,
@@ -98,8 +100,18 @@ class AmplifyKinesisClient {
   }) async {
     final opts = options ?? const AmplifyKinesisClientOptions();
 
+    final String identifier;
+    try {
+      identifier = recordStorageIdentifier(
+        region: region,
+        cacheIdentifier: opts.cacheIdentifier,
+      );
+    } on RecordCacheException catch (e) {
+      throw AmplifyKinesisException.from(e);
+    }
+
     final storage = await createPlatformRecordStorage(
-      identifier: region,
+      identifier: identifier,
       storagePath: storagePath,
       maxCacheBytes: opts.cacheMaxBytes,
       maxRecordsPerBatch: limits.maxRecordsPerStream,
@@ -122,6 +134,7 @@ class AmplifyKinesisClient {
         maxRetries: opts.maxRetries,
       ),
       maxRetries: opts.maxRetries,
+      ownsCache: opts.cacheIdentifier != null,
     );
 
     final scheduler = switch (opts.flushStrategy) {
@@ -238,6 +251,15 @@ class AmplifyKinesisClient {
   /// SDK Kinesis errors (throttling, invalid stream, etc.) are logged and
   /// skipped so other streams can still flush. Non-SDK errors (e.g. network,
   /// storage) abort the flush and are returned as [Result.error].
+  ///
+  /// A credentials failure (the credentials provider throws a
+  /// `CredentialsException`) stops the flush and is returned as
+  /// [KinesisCredentialsException]. A signed-out session discards the records
+  /// cached when the flush began if
+  /// [AmplifyKinesisClientOptions.cacheIdentifier] is set, and otherwise counts
+  /// a retry. Other failures keep the records with no retry counted, and the
+  /// automatic flush backs off up to 15 minutes until a flush gets past
+  /// credentials or [enable] is called.
   ///
   /// If a flush is already in progress, the call returns immediately with
   /// `FlushData(recordsFlushed: 0, flushInProgress: true)`.

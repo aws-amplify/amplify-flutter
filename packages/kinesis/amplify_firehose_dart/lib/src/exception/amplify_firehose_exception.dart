@@ -2,7 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:amplify_core/amplify_core.dart';
+import 'package:amplify_foundation_dart/amplify_foundation_dart.dart'
+    show CredentialsException;
 import 'package:amplify_record_cache_dart/amplify_record_cache_dart.dart';
+import 'package:meta/meta.dart';
 
 /// {@template amplify_firehose.amplify_firehose_exception}
 /// Base exception for Amplify Firehose errors.
@@ -31,6 +34,16 @@ sealed class AmplifyFirehoseException extends AmplifyException {
       e.message,
       recoverySuggestion: e.recoverySuggestion,
       underlyingException: e.cause,
+    ),
+    final RecordCacheCredentialsException e => FirehoseCredentialsException(
+      e.message,
+      recoverySuggestion: e.recoverySuggestion,
+      underlyingException: e.cause,
+    ),
+    final CredentialsException e => FirehoseCredentialsException(
+      e.message,
+      recoverySuggestion: e.recoverySuggestion,
+      underlyingException: e,
     ),
     final Exception e => FirehoseUnknownException(
       e.toString(),
@@ -82,6 +95,24 @@ final class FirehoseValidationException extends AmplifyFirehoseException {
 
   @override
   String get runtimeTypeName => 'FirehoseValidationException';
+}
+
+/// {@template amplify_firehose.firehose_credentials_exception}
+/// Thrown when the credentials provider throws a `CredentialsException`,
+/// which stops the flush. [underlyingException] is that exception: its
+/// `disposition` says what happened to the cached records.
+/// {@endtemplate}
+@experimental
+final class FirehoseCredentialsException extends AmplifyFirehoseException {
+  /// {@macro amplify_firehose.firehose_credentials_exception}
+  const FirehoseCredentialsException(
+    super.message, {
+    super.recoverySuggestion,
+    super.underlyingException,
+  });
+
+  @override
+  String get runtimeTypeName => 'FirehoseCredentialsException';
 }
 
 /// {@template amplify_firehose.firehose_unknown_exception}
