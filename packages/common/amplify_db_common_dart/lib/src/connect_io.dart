@@ -25,15 +25,40 @@ QueryExecutor connect({required String name, FutureOr<String>? path}) {
       final dbPath = p.join(resolvedPath!, 'com.amplify.$name.sqlite');
 
       final receiveDriftIsolate = ReceivePort();
+      final driftIsolateExit = ReceivePort();
       await Isolate.spawn(
         _entrypointForDriftIsolate,
         _IsolateStartRequest(receiveDriftIsolate.sendPort, dbPath),
+        onExit: driftIsolateExit.sendPort,
       );
 
       final driftIsolate = await receiveDriftIsolate.first as DriftIsolate;
-      return driftIsolate.connect();
+      // The isolate serves only this connection, so closing the connection
+      // shuts the isolate down, which closes the database file.
+      final connection = await driftIsolate.connect(singleClientMode: true);
+      return connection.withExecutor(
+        connection.executor.interceptWith(
+          _AwaitIsolateExit(driftIsolateExit.first),
+          sticky: false,
+        ),
+      );
     }),
   ).executor;
+}
+
+/// Completes `close()` only once the drift isolate has exited, and with it
+/// released the database file. Until then the file cannot be deleted on
+/// Windows.
+class _AwaitIsolateExit extends QueryInterceptor {
+  _AwaitIsolateExit(this._exited);
+
+  final Future<Object?> _exited;
+
+  @override
+  Future<void> close(QueryExecutor inner) async {
+    await inner.close();
+    await _exited;
+  }
 }
 
 class _IsolateStartRequest {
@@ -48,6 +73,7 @@ void _entrypointForDriftIsolate(_IsolateStartRequest request) {
 
   final driftServer = DriftIsolate.inCurrent(
     () => DatabaseConnection(databaseImpl),
+    killIsolateWhenDone: true,
   );
 
   request.talkToMain.send(driftServer);
