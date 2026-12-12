@@ -12,6 +12,55 @@ inputs:
 runs:
   using: "composite"
   steps:
+    # Git for Windows 2.56.1.windows.2 (runner images 20261207+) no longer
+    # ships `unzip`, which subosito/flutter-action's setup.sh needs to extract
+    # the Flutter SDK. Provide a minimal `unzip` backed by the Windows inbox
+    # bsdtar (C:\Windows\System32\tar.exe), as recommended by Git for Windows.
+    # No-op when `unzip` is available. Remove once flutter-action no longer
+    # needs unzip on Windows.
+    # https://github.com/actions/runner-images/issues/15504
+    # https://github.com/git-for-windows/git/issues/6585
+    # https://github.com/subosito/flutter-action/issues/408
+    - name: Provide unzip (Windows)
+      if: runner.os == 'Windows'
+      shell: bash
+      run: |
+        if command -v unzip >/dev/null 2>&1; then
+          echo "unzip is available at $(command -v unzip)"
+          exit 0
+        fi
+        shim_dir="$(cygpath -u "$RUNNER_TEMP")/unzip-shim"
+        mkdir -p "$shim_dir"
+        cat > "$shim_dir/unzip" <<'EOF'
+        #!/usr/bin/env bash
+        # Supports only `unzip [-q] [-o] ARCHIVE [-d DIR]`.
+        set -euo pipefail
+        archive=""
+        dest="."
+        while [ $# -gt 0 ]; do
+          case "$1" in
+            -q | -o | -qo | -oq) ;;
+            -d)
+              [ $# -ge 2 ] || { echo "unzip shim: -d requires a directory" >&2; exit 2; }
+              dest="$2"
+              shift
+              ;;
+            -*) echo "unzip shim: unsupported option: $1" >&2; exit 2 ;;
+            *)
+              [ -z "$archive" ] || { echo "unzip shim: extracting selected members is not supported" >&2; exit 2; }
+              archive="$1"
+              ;;
+          esac
+          shift
+        done
+        [ -n "$archive" ] || { echo "unzip shim: no archive given" >&2; exit 2; }
+        mkdir -p "$dest"
+        exec "$(cygpath --sysdir)/tar.exe" -xf "$archive" -C "$dest"
+        EOF
+        chmod +x "$shim_dir/unzip"
+        cygpath -w "$shim_dir" >> "$GITHUB_PATH"
+        echo "unzip not found; installed tar.exe-backed shim at $shim_dir/unzip"
+
     - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # 2.21.0
       with:
         cache: true
