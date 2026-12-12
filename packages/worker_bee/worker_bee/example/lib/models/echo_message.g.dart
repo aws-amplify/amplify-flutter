@@ -61,9 +61,10 @@ class _$EchoMessageSerializer implements StructuredSerializer<EchoMessage> {
                   as String;
           break;
         case 'delayMs':
-          result.delayMs =
-              serializers.deserialize(value, specifiedType: const FullType(int))
-                  as int?;
+          result.delayMs = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int?;
           break;
       }
     }

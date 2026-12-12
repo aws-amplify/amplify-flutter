@@ -749,18 +749,16 @@ abstract class _$PubDatabase extends GeneratedDatabase {
   ];
 }
 
-typedef $$PackagesTableCreateCompanionBuilder =
-    PackagesCompanion Function({
-      required String name,
-      required String latest,
-      Value<int> rowid,
-    });
-typedef $$PackagesTableUpdateCompanionBuilder =
-    PackagesCompanion Function({
-      Value<String> name,
-      Value<String> latest,
-      Value<int> rowid,
-    });
+typedef $$PackagesTableCreateCompanionBuilder = PackagesCompanion Function({
+  required String name,
+  required String latest,
+  Value<int> rowid,
+});
+typedef $$PackagesTableUpdateCompanionBuilder = PackagesCompanion Function({
+  Value<String> name,
+  Value<String> latest,
+  Value<int> rowid,
+});
 
 class $$PackagesTableFilterComposer
     extends Composer<_$PubDatabase, $PackagesTable> {
@@ -844,12 +842,11 @@ class $$PackagesTableTableManager
               $$PackagesTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$PackagesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<String> name = const Value.absent(),
-                Value<String> latest = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => PackagesCompanion(name: name, latest: latest, rowid: rowid),
+          updateCompanionCallback: ({
+            Value<String> name = const Value.absent(),
+            Value<String> latest = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => PackagesCompanion(name: name, latest: latest, rowid: rowid),
           createCompanionCallback:
               ({
                 required String name,
@@ -861,7 +858,16 @@ class $$PackagesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$PackagesTable, Package>(table),
+                  BaseReferences<_$PubDatabase, $PackagesTable, Package>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1125,7 +1131,16 @@ class $$PackageVersionsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$PackageVersionsTable, PackageVersion>(table),
+                  BaseReferences<
+                    _$PubDatabase,
+                    $PackageVersionsTable,
+                    PackageVersion
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
