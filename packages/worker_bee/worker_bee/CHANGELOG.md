@@ -1,3 +1,7 @@
+## 0.3.16
+
+- Minor bug fixes and improvements
+
 ## 0.3.15
 
 ### Fixes
