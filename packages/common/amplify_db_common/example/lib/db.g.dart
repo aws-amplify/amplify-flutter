@@ -306,7 +306,16 @@ class $$CountTableTableTableManager
             required int count,
           }) => CountTableCompanion.insert(id: id, count: count),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$CountTableTable, CountTableData>(table),
+                  BaseReferences<_$AppDb, $CountTableTable, CountTableData>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
