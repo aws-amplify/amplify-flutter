@@ -1,3 +1,7 @@
+## 2.17.0
+
+- Minor bug fixes and improvements
+
 ## 2.16.0
 
 - Minor bug fixes and improvements

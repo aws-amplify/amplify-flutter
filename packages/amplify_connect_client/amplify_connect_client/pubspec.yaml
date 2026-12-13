@@ -1,6 +1,6 @@
 name: amplify_connect_client
 description: A Flutter client for Amazon Connect Customer Profiles that identifies users and registers device push tokens, backed by Amplify Auth credentials and secure storage.
-version: 2.16.0
+version: 2.17.0
 homepage: https://docs.amplify.aws/lib/q/platform/flutter/
 repository: https://github.com/aws-amplify/amplify-flutter/tree/main/packages/amplify_connect_client/amplify_connect_client
 issue_tracker: https://github.com/aws-amplify/amplify-flutter/issues
@@ -25,10 +25,10 @@ platforms:
   web:
 
 dependencies:
-  amplify_auth_cognito: ">=2.16.0 <2.17.0"
-  amplify_connect_client_dart: ">=0.1.1 <0.2.0"
-  amplify_flutter: ">=2.16.0 <2.17.0"
-  amplify_foundation_dart: ">=2.12.1 <2.13.0"
+  amplify_auth_cognito: ">=2.17.0 <2.18.0"
+  amplify_connect_client_dart: ">=0.1.2 <0.2.0"
+  amplify_flutter: ">=2.17.0 <2.18.0"
+  amplify_foundation_dart: ">=2.13.0 <2.14.0"
   flutter:
     sdk: flutter
   shared_preferences: ^2.3.0
@@ -36,7 +36,7 @@ dependencies:
   uuid: ^4.5.0
 
 dev_dependencies:
-  amplify_lints: ">=3.1.6 <3.2.0"
+  amplify_lints: ">=3.1.7 <3.2.0"
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.0

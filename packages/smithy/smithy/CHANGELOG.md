@@ -1,3 +1,8 @@
+## 0.7.14
+
+### Fixes
+- fix(smithy): Keep an XML attribute's namespace prefix on xml 7.2.0 ([#7654](https://github.com/aws-amplify/amplify-flutter/pull/7654))
+
 ## 0.7.13
 
 ### Features
