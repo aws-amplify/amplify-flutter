@@ -1,10 +1,10 @@
 ## 2.17.0
 
 ### Features
-- feat(foundation): add a device ID provider shared by Connect and event enrichment ([#7636](https://github.com/aws-amplify/amplify-flutter/pull/7636))
+- feat(foundation): Add a device ID provider shared by Connect and event enrichment ([#7636](https://github.com/aws-amplify/amplify-flutter/pull/7636))
 
 ### Fixes
-- fix(core): support Connect-only notifications shape in AmplifyOutputs ([#7228](https://github.com/aws-amplify/amplify-flutter/pull/7228))
+- fix(core): Support Connect-only notifications shape in AmplifyOutputs ([#7228](https://github.com/aws-amplify/amplify-flutter/pull/7228))
 - fix(push_notifications): Expose Firebase BOM to consumers ([#7645](https://github.com/aws-amplify/amplify-flutter/pull/7645))
 
 ## 2.16.0
