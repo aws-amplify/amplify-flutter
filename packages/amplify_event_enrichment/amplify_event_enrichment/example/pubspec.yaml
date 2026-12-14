@@ -1,0 +1,26 @@
+name: amplify_event_enrichment_example
+description: Demonstrates the amplify_event_enrichment plugin.
+version: 0.1.0
+
+publish_to: "none"
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  amplify_event_enrichment:
+    path: ../
+  amplify_foundation_dart: any
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  amplify_lints:
+    path: ../../../amplify_lints
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
