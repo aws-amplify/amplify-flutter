@@ -13,21 +13,7 @@ import 'package:aft/src/publish_scheduler.dart';
 import 'package:aws_common/aws_common.dart';
 import 'package:collection/collection.dart';
 import 'package:graphs/graphs.dart';
-import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
-
-/// The arguments passed to `dart` or `flutter` to publish a package.
-///
-/// A real publish passes `--force` so `pub` does not prompt for confirmation;
-/// aft confirms with the user itself (unless `--force` or `--ci` is set), and
-/// since Flutter 3.50 `flutter pub publish` no longer forwards stdin to `pub`,
-/// so the prompt cannot be answered.
-@visibleForTesting
-List<String> pubPublishArgs({required bool dryRun}) => [
-  'pub',
-  'publish',
-  if (dryRun) '--dry-run' else '--force',
-];
 
 /// Helpers for commands which publish packages to `pub.dev`.
 mixin PublishHelpers on AmplifyCommand {
@@ -218,7 +204,7 @@ mixin PublishHelpers on AmplifyCommand {
     );
     final publishCmd = await Process.start(
       package.flavor.entrypoint,
-      pubPublishArgs(dryRun: dryRun),
+      ['pub', 'publish', if (dryRun) '--dry-run' else '--force'],
       workingDirectory: package.path,
       runInShell: true,
     );
