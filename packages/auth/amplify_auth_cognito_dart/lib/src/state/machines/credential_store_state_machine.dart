@@ -424,7 +424,15 @@ final class CredentialStoreStateMachine
 
     if (_hasUserPool) {
       final userPoolKeys = CognitoUserPoolKeys(_authOutputs.userPoolClientId!);
+      // The ASF device ID identifies the installation for Cognito threat
+      // protection, not the user session. It must survive sign-out, user
+      // deletion, and terminal token-refresh failures, and should only be
+      // reset on app-data removal/reinstall. Exclude it from every credential
+      // clear so a reused installation keeps a stable device identity. See
+      // https://github.com/aws-amplify/amplify-flutter/issues/7677.
+      final asfDeviceIdKey = userPoolKeys[CognitoUserPoolKey.asfDeviceId];
       for (final key in userPoolKeys) {
+        if (key == asfDeviceIdKey) continue;
         if (shouldDelete(key)) {
           deletions.add(key);
         }

@@ -1107,6 +1107,73 @@ void main() {
         });
       });
 
+      // Regression test for
+      // https://github.com/aws-amplify/amplify-flutter/issues/7677: a terminal
+      // AuthNotAuthorizedException on refresh must clear the auth token keys
+      // but preserve the ASF device ID, which identifies the installation.
+      group('asfDeviceId preservation (#7677)', () {
+        const sentinelAsfDeviceId =
+            'sentinel-asf-device-id:2026-12-14T00:00:00.000Z';
+        final asfDeviceIdKey = userPoolKeys[CognitoUserPoolKey.asfDeviceId];
+        late MockSecureStorage mockStorage;
+
+        setUp(() async {
+          mockStorage = secureStorage as MockSecureStorage;
+          seedStorage(
+            secureStorage,
+            identityPoolKeys: identityPoolKeys,
+            userPoolKeys: userPoolKeys,
+          );
+          // seedStorage omits the ASF device ID; seed a sentinel value plus
+          // an expired access token so a forced refresh runs and fails.
+          mockStorage
+            ..write(key: asfDeviceIdKey, value: sentinelAsfDeviceId)
+            ..write(
+              key: userPoolKeys[CognitoUserPoolKey.accessToken],
+              value: expiredAccessToken.raw,
+            );
+          await configureAmplify(config);
+          stateMachine.addInstance<CognitoIdentityProviderClient>(
+            MockCognitoIdentityProviderClient(
+              getTokensFromRefreshToken: () async =>
+                  throw const AuthNotAuthorizedException('Tokens expired'),
+            ),
+          );
+          session = await fetchAuthSession(
+            willRefresh: true,
+            forceRefresh: true,
+          );
+        });
+
+        test('returns a session expired for user pool tokens', () {
+          expect(
+            () => session.userPoolTokensResult.value,
+            throwsA(isA<SessionExpiredException>()),
+          );
+        });
+
+        test('preserves asfDeviceId after terminal refresh failure', () {
+          expect(mockStorage.read(key: asfDeviceIdKey), sentinelAsfDeviceId);
+        });
+
+        test('clears user pool token keys after terminal refresh failure', () {
+          expect(
+            mockStorage.read(key: userPoolKeys[CognitoUserPoolKey.accessToken]),
+            isNull,
+          );
+          expect(
+            mockStorage.read(
+              key: userPoolKeys[CognitoUserPoolKey.refreshToken],
+            ),
+            isNull,
+          );
+          expect(
+            mockStorage.read(key: userPoolKeys[CognitoUserPoolKey.idToken]),
+            isNull,
+          );
+        });
+      });
+
       group('no user pool tokens (not signed in)', () {
         group('unauthorized access supported', () {
           group('fetch', () {
