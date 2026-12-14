@@ -3,6 +3,7 @@
 
 import 'package:amplify_auth_cognito_dart/amplify_auth_cognito_dart.dart';
 import 'package:amplify_core/amplify_core.dart';
+import 'package:os_detect/os_detect.dart' as os;
 import 'package:test/test.dart';
 
 final _logger = AWSLogger().createChild('ASF');
@@ -27,7 +28,21 @@ void runAsfDeviceInfoTests([DependencyManager Function()? getManager]) {
             isNotNull,
           )
           .having((d) => d.screenHeightPixels, 'screenHeightPixels', isNotNull)
-          .having((d) => d.screenWidthPixels, 'screenWidthPixels', isNotNull),
+          .having((d) => d.screenWidthPixels, 'screenWidthPixels', isNotNull)
+          // Regression guard for https://github.com/aws-amplify/amplify-flutter/issues/7678:
+          // `thirdPartyDeviceId` must never be the literal settings-key name.
+          .having(
+            (d) => d.thirdPartyDeviceId,
+            'thirdPartyDeviceId',
+            isNot('android_id'),
+          ),
     );
+    if (os.isAndroid) {
+      expect(
+        contextData.thirdPartyDeviceId,
+        allOf(isNotNull, isNotEmpty),
+        reason: 'Android must send the real ANDROID_ID value (#7678)',
+      );
+    }
   });
 }
