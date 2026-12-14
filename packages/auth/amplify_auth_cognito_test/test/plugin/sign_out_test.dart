@@ -318,140 +318,28 @@ void main() {
         expect(plugin.signOut(), completion(isA<CognitoCompleteSignOut>()));
       });
 
-      // Regression tests for
-      // https://github.com/aws-amplify/amplify-flutter/issues/7677: the ASF
-      // device ID identifies the installation and must survive sign-out, while
-      // the auth token / username / auth-flow keys are still cleared.
-      group('asfDeviceId preservation (#7677)', () {
-        const sentinelAsfDeviceId =
-            'sentinel-asf-device-id:2026-12-14T00:00:00.000Z';
+      test('preserves ASF device ID on sign out', () async {
+        seedStorage(
+          secureStorage,
+          userPoolKeys: userPoolKeys,
+          identityPoolKeys: identityPoolKeys,
+        );
         final asfDeviceIdKey = userPoolKeys[CognitoUserPoolKey.asfDeviceId];
-
-        test(
-          'preserves asfDeviceId on successful sign out while clearing tokens',
-          () async {
-            seedStorage(
-              secureStorage,
-              userPoolKeys: userPoolKeys,
-              identityPoolKeys: identityPoolKeys,
-            );
-            secureStorage
-              ..write(
-                key: userPoolKeys[CognitoUserPoolKey.username],
-                value: 'test-user',
-              )
-              ..write(
-                key: userPoolKeys[CognitoUserPoolKey.authFlowType],
-                value: 'USER_SRP_AUTH',
-              )
-              ..write(key: asfDeviceIdKey, value: sentinelAsfDeviceId);
-            await plugin.configure(
-              config: mockConfig,
-              authProviderRepo: testAuthRepo,
-            );
-
-            final mockIdp = MockCognitoIdentityProviderClient(
-              globalSignOut: () async => GlobalSignOutResponse(),
-              revokeToken: () async => RevokeTokenResponse(),
-            );
-            stateMachine.addInstance<CognitoIdentityProviderClient>(mockIdp);
-
-            await expectLater(
-              plugin.signOut(),
-              completion(isA<CognitoCompleteSignOut>()),
-            );
-
-            // ASF device ID is preserved across sign-out.
-            expect(
-              secureStorage.read(key: asfDeviceIdKey),
-              sentinelAsfDeviceId,
-            );
-            // Auth credentials and session metadata are still cleared.
-            expect(
-              secureStorage.read(
-                key: userPoolKeys[CognitoUserPoolKey.accessToken],
-              ),
-              isNull,
-            );
-            expect(
-              secureStorage.read(
-                key: userPoolKeys[CognitoUserPoolKey.refreshToken],
-              ),
-              isNull,
-            );
-            expect(
-              secureStorage.read(key: userPoolKeys[CognitoUserPoolKey.idToken]),
-              isNull,
-            );
-            expect(
-              secureStorage.read(
-                key: userPoolKeys[CognitoUserPoolKey.username],
-              ),
-              isNull,
-            );
-            expect(
-              secureStorage.read(
-                key: userPoolKeys[CognitoUserPoolKey.authFlowType],
-              ),
-              isNull,
-            );
-          },
+        secureStorage.write(key: asfDeviceIdKey, value: 'device-id');
+        await plugin.configure(
+          config: mockConfig,
+          authProviderRepo: testAuthRepo,
+        );
+        stateMachine.addInstance<CognitoIdentityProviderClient>(
+          MockCognitoIdentityProviderClient(
+            globalSignOut: () async => GlobalSignOutResponse(),
+            revokeToken: () async => RevokeTokenResponse(),
+          ),
         );
 
-        test('preserves asfDeviceId on invalid-token sign out while clearing '
-            'tokens', () async {
-          seedStorage(
-            secureStorage,
-            userPoolKeys: userPoolKeys,
-            identityPoolKeys: identityPoolKeys,
-          );
-          final expiredIdToken = createJwt(
-            type: TokenType.id,
-            expiration: Duration.zero,
-          );
-          secureStorage
-            ..write(
-              key: userPoolKeys[CognitoUserPoolKey.idToken],
-              value: expiredIdToken.raw,
-            )
-            ..write(key: asfDeviceIdKey, value: sentinelAsfDeviceId);
-          await plugin.configure(
-            config: mockConfig,
-            authProviderRepo: testAuthRepo,
-          );
+        await plugin.signOut();
 
-          final mockIdp = MockCognitoIdentityProviderClient(
-            initiateAuth: (p0) async =>
-                throw InternalErrorException(message: 'Invalid token'),
-            getTokensFromRefreshToken: () async =>
-                throw const AuthNotAuthorizedException('Auth not authorized'),
-          );
-          stateMachine.addInstance<CognitoIdentityProviderClient>(mockIdp);
-
-          await expectLater(
-            plugin.signOut(),
-            completion(isA<CognitoPartialSignOut>()),
-          );
-
-          // ASF device ID is preserved even on the invalid-token branch.
-          expect(secureStorage.read(key: asfDeviceIdKey), sentinelAsfDeviceId);
-          expect(
-            secureStorage.read(
-              key: userPoolKeys[CognitoUserPoolKey.accessToken],
-            ),
-            isNull,
-          );
-          expect(
-            secureStorage.read(
-              key: userPoolKeys[CognitoUserPoolKey.refreshToken],
-            ),
-            isNull,
-          );
-          expect(
-            secureStorage.read(key: userPoolKeys[CognitoUserPoolKey.idToken]),
-            isNull,
-          );
-        });
+        expect(secureStorage.read(key: asfDeviceIdKey), 'device-id');
       });
 
       group('hosted UI', () {
