@@ -1422,6 +1422,9 @@ updates:
       http:
         patterns:
           - "http"
+      os_detect:
+        patterns:
+          - "os_detect"
       test:
         patterns:
           - "test"
