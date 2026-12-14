@@ -184,7 +184,12 @@ open class AmplifyAuthCognitoPlugin :
     val deviceName = Build.DEVICE
 
     // ThirdPartyDeviceId
-    val thirdPartyDeviceId = Settings.Secure.ANDROID_ID
+    // `Settings.Secure.ANDROID_ID` is only the settings key name; the device value must be
+    // read via `getString`. A null result is acceptable (the Pigeon field is nullable).
+    val thirdPartyDeviceId = Settings.Secure.getString(
+      applicationContext!!.contentResolver,
+      Settings.Secure.ANDROID_ID,
+    )
 
     // DeviceFingerprint
     val deviceFingerprint = Build.FINGERPRINT
