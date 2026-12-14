@@ -15,7 +15,7 @@ environment:
   sdk: ^3.13.0
 
 dependencies:
-  amplify_foundation_dart: ">=2.12.1 <2.13.0"
+  amplify_foundation_dart: ">=2.13.0 <2.14.0"
   aws_common: ">=0.7.15 <0.8.0"
   clock: ^1.1.1
   json_annotation: ^4.9.0
