@@ -57,6 +57,9 @@ class AmplifyFirehoseClient {
        _logger = AmplifyLogging.logger('AmplifyFirehoseClient');
 
   /// {@macro amplify_firehose.amplify_firehose_client}
+  ///
+  /// Throws [FirehoseValidationException] for an empty
+  /// [AmplifyFirehoseClientOptions.cacheIdentifier].
   static Future<AmplifyFirehoseClient> create({
     required String region,
     required AWSCredentialsProvider credentialsProvider,
@@ -65,8 +68,18 @@ class AmplifyFirehoseClient {
   }) async {
     final opts = options ?? const AmplifyFirehoseClientOptions();
 
+    final String identifier;
+    try {
+      identifier = recordStorageIdentifier(
+        region: region,
+        cacheIdentifier: opts.cacheIdentifier,
+      );
+    } on RecordCacheException catch (e) {
+      throw AmplifyFirehoseException.from(e);
+    }
+
     final storage = await createPlatformRecordStorage(
-      identifier: region,
+      identifier: identifier,
       storagePath: storagePath,
       maxCacheBytes: opts.cacheMaxBytes,
       maxRecordsPerBatch: limits.maxRecordsPerBatch,
@@ -89,6 +102,7 @@ class AmplifyFirehoseClient {
         maxRetries: opts.maxRetries,
       ),
       maxRetries: opts.maxRetries,
+      ownsCache: opts.cacheIdentifier != null,
     );
 
     final scheduler = switch (opts.flushStrategy) {
@@ -166,6 +180,15 @@ class AmplifyFirehoseClient {
   }
 
   /// Flushes cached records to their respective Firehose streams.
+  ///
+  /// A credentials failure (the credentials provider throws a
+  /// `CredentialsException`) stops the flush and is returned as
+  /// [FirehoseCredentialsException]. A signed-out session discards the records
+  /// cached when the flush began if
+  /// [AmplifyFirehoseClientOptions.cacheIdentifier] is set, and otherwise
+  /// counts a retry. Other failures keep the records with no retry counted, and
+  /// the automatic flush backs off up to 15 minutes until a flush gets past
+  /// credentials or [enable] is called.
   Future<Result<FlushData>> flush() async {
     if (_closed) return const Result.error(FirehoseClientClosedException());
     _logger.verbose('Starting flush');

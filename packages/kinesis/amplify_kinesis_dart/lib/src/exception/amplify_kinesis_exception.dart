@@ -2,7 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:amplify_core/amplify_core.dart';
+import 'package:amplify_foundation_dart/amplify_foundation_dart.dart'
+    show CredentialsException;
 import 'package:amplify_record_cache_dart/amplify_record_cache_dart.dart';
+import 'package:meta/meta.dart';
 
 /// {@template amplify_kinesis.amplify_kinesis_exception}
 /// Base exception for Amplify Kinesis Data Streams errors.
@@ -18,7 +21,8 @@ sealed class AmplifyKinesisException extends AmplifyException {
   /// Maps an arbitrary error into the appropriate [AmplifyKinesisException]
   /// subtype. If [error] is already an [AmplifyKinesisException], it is
   /// returned as-is. [RecordCacheException] subtypes are mapped to their
-  /// corresponding public exception types.
+  /// corresponding public exception types, and a [CredentialsException] to
+  /// [KinesisCredentialsException].
   static AmplifyKinesisException from(Object error) => switch (error) {
     final AmplifyKinesisException e => e,
     final RecordCacheValidationException e => KinesisValidationException(
@@ -33,6 +37,16 @@ sealed class AmplifyKinesisException extends AmplifyException {
       e.message,
       recoverySuggestion: e.recoverySuggestion,
       underlyingException: e.cause,
+    ),
+    final RecordCacheCredentialsException e => KinesisCredentialsException(
+      e.message,
+      recoverySuggestion: e.recoverySuggestion,
+      underlyingException: e.cause,
+    ),
+    final CredentialsException e => KinesisCredentialsException(
+      e.message,
+      recoverySuggestion: e.recoverySuggestion,
+      underlyingException: e,
     ),
     final Exception e => KinesisUnknownException(
       e.toString(),
@@ -85,6 +99,24 @@ final class KinesisValidationException extends AmplifyKinesisException {
 
   @override
   String get runtimeTypeName => 'KinesisValidationException';
+}
+
+/// {@template amplify_kinesis.kinesis_credentials_exception}
+/// Thrown when the credentials provider throws a `CredentialsException`,
+/// which stops the flush. [underlyingException] is that exception: its
+/// `disposition` says what happened to the cached records.
+/// {@endtemplate}
+@experimental
+final class KinesisCredentialsException extends AmplifyKinesisException {
+  /// {@macro amplify_kinesis.kinesis_credentials_exception}
+  const KinesisCredentialsException(
+    super.message, {
+    super.recoverySuggestion,
+    super.underlyingException,
+  });
+
+  @override
+  String get runtimeTypeName => 'KinesisCredentialsException';
 }
 
 /// {@template amplify_kinesis.kinesis_unknown_exception}

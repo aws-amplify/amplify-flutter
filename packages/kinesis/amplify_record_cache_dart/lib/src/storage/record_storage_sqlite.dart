@@ -118,6 +118,21 @@ final class SqliteRecordStorage extends RecordStorage {
   }
 
   @override
+  Future<int?> doMaxRecordId() async {
+    final maxId = _db.kinesisRecords.id.max();
+    final query = _db.selectOnly(_db.kinesisRecords)..addColumns([maxId]);
+    final result = await query.getSingleOrNull();
+    return result?.read(maxId);
+  }
+
+  @override
+  Future<void> doDeleteRecordsUpTo(int id) async {
+    await (_db.delete(
+      _db.kinesisRecords,
+    )..where((t) => t.id.isSmallerOrEqualValue(id))).go();
+  }
+
+  @override
   Future<int> doQueryCacheSize() => _queryCacheSize(_db);
 
   @override

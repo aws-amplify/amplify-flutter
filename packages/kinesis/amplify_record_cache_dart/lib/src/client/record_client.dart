@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:amplify_foundation_dart/amplify_foundation_dart.dart';
+import 'package:amplify_record_cache_dart/src/exception/record_cache_exception.dart';
 import 'package:amplify_record_cache_dart/src/model/clear_cache_data.dart';
 import 'package:amplify_record_cache_dart/src/model/flush_data.dart';
 import 'package:amplify_record_cache_dart/src/model/record_data.dart';
@@ -22,18 +23,32 @@ import 'package:smithy/smithy.dart'
 /// {@endtemplate}
 class RecordClient {
   /// {@macro amplify_record_cache.record_client}
+  ///
+  /// `ownsCache` is true when the client was given a cache identifier, so a
+  /// [CredentialsDisposition.discard] failure may delete what the cache
+  /// holds. The shared cache can hold other sessions' records.
   RecordClient({
     required this._storage,
     required this._sender,
     required this._maxRetries,
+    this._ownsCache = false,
   });
 
   final RecordStorage _storage;
   final Sender _sender;
   final int _maxRetries;
+  final bool _ownsCache;
   final Logger _logger = AmplifyLogging.logger('RecordClient');
 
   bool _flushing = false;
+  int _credentialsFailureStreak = 0;
+
+  /// How many flushes in a row failed for credentials and kept their
+  /// records. The auto-flush backs off on it.
+  int get credentialsFailureStreak => _credentialsFailureStreak;
+
+  /// Ends the credentials failure streak.
+  void resetCredentialsFailureStreak() => _credentialsFailureStreak = 0;
 
   /// Provides access to the underlying storage (for testing).
   @visibleForTesting
@@ -74,11 +89,24 @@ class RecordClient {
   ///
   /// Non-SDK errors (e.g. network failure, storage error) abort the
   /// flush entirely and are rethrown to the caller.
+  ///
+  /// A [CredentialsException] from the sender aborts the flush and is
+  /// thrown as [RecordCacheCredentialsException]. Its disposition decides
+  /// what happens to the records:
+  /// - [CredentialsDisposition.discard] when the client owns its cache:
+  ///   every record cached when the flush began is deleted. Records added
+  ///   during the flush are kept.
+  /// - [CredentialsDisposition.discard] over the shared cache: the batch
+  ///   counts a retry, as for any failed request.
+  /// - Any other disposition: the records are kept with no retry counted,
+  ///   and [credentialsFailureStreak] is incremented.
   Future<FlushData> flush() async {
     if (_flushing) return const FlushData(flushInProgress: true);
     _flushing = true;
 
     try {
+      // What a discard removes: everything cached when this flush began.
+      final idAtStart = _ownsCache ? await _storage.maxRecordId() : null;
       final recordsByStream = await _storage.getRecordsByStream();
       _logger.debug(
         'Retrieved ${recordsByStream.length} stream(s) with records to flush',
@@ -95,6 +123,8 @@ class RecordClient {
         try {
           final flushed = await _sendStreamBatch(streamName, records);
           totalFlushed += flushed;
+        } on CredentialsException catch (e) {
+          throw await _handleCredentialsFailure(e, records, idAtStart);
         } on SmithyHttpException catch (e) {
           final details = e is UnknownSmithyHttpException
               ? 'HTTP ${e.statusCode}: ${e.body}'
@@ -105,11 +135,13 @@ class RecordClient {
           await _handleFailedRequest(records);
         } catch (e) {
           _logger.warn('Error flushing stream $streamName: $e. Aborting flush');
+          _credentialsFailureStreak = 0;
           await _handleFailedRequest(records);
           rethrow;
         }
       }
 
+      _credentialsFailureStreak = 0;
       return FlushData(recordsFlushed: totalFlushed);
     } finally {
       _flushing = false;
@@ -133,6 +165,36 @@ class RecordClient {
     );
 
     return result.successfulIds.length;
+  }
+
+  /// Applies [error]'s disposition and returns what the flush throws.
+  Future<RecordCacheCredentialsException> _handleCredentialsFailure(
+    CredentialsException error,
+    List<Record> records,
+    int? idAtStart,
+  ) async {
+    switch (error.disposition) {
+      case CredentialsDisposition.discard:
+        // Nothing is left waiting for the provider, so nothing to back off.
+        _credentialsFailureStreak = 0;
+        if (!_ownsCache) {
+          await _handleFailedRequest(records);
+        } else if (idAtStart != null) {
+          try {
+            await _storage.deleteRecordsUpTo(idAtStart);
+            _logger.warn(
+              'Discarded records cached before the flush: ${error.message}',
+            );
+          } on Object catch (e) {
+            _logger.error('Failed to discard cached records: $e', e);
+          }
+        }
+      case CredentialsDisposition.retryAfterReauthentication:
+      case CredentialsDisposition.retryWithBackoff:
+      case CredentialsDisposition.failLoudly:
+        _credentialsFailureStreak++;
+    }
+    return RecordCacheCredentialsException(error);
   }
 
   Future<void> _handleFailedRequest(List<Record> records) async {

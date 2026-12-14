@@ -122,6 +122,20 @@ final class IndexedDbRecordStorage extends RecordStorage {
   }
 
   @override
+  Future<int?> doMaxRecordId() async {
+    final cursor = await _getStore('readonly')
+        .openKeyCursor(null, 'prev')
+        .future;
+    if (cursor == null || cursor.isUndefinedOrNull) return null;
+    return ((cursor as IDBCursor).key! as JSNumber).toDartInt;
+  }
+
+  @override
+  Future<void> doDeleteRecordsUpTo(int id) async {
+    await _getStore().delete(IDBKeyRange.upperBound(id.toJS)).future;
+  }
+
+  @override
   Future<int> doQueryCacheSize() => _computeCacheSize(_database, _storeName);
 
   @override

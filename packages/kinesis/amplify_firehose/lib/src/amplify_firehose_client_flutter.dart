@@ -23,7 +23,8 @@ import 'package:amplify_foundation_dart/amplify_foundation_dart.dart'
 ///
 /// The storage path is resolved automatically using the platform's
 /// application support directory. The [region] is used as the database
-/// identifier.
+/// identifier, followed by a hash of the options' `cacheIdentifier` when it
+/// is set.
 /// {@endtemplate}
 class AmplifyFirehoseClient {
   AmplifyFirehoseClient._(this._delegate);
