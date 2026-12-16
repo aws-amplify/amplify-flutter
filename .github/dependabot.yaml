@@ -61,7 +61,6 @@ updates:
     ignore:
       # Ignore dependencies pinned in the global "pubspec.yaml"
       - dependency-name: "os_detect"
-      - dependency-name: "source_helper"
     # Group dependencies which have a constraint set in the global "pubspec.yaml"
     groups:
       async:
