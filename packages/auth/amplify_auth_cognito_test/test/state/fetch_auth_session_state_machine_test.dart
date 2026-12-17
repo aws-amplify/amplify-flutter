@@ -1107,6 +1107,27 @@ void main() {
         });
       });
 
+      test('preserves ASF device ID when refresh is not authorized', () async {
+        seedStorage(
+          secureStorage,
+          identityPoolKeys: identityPoolKeys,
+          userPoolKeys: userPoolKeys,
+        );
+        final asfDeviceIdKey = userPoolKeys[CognitoUserPoolKey.asfDeviceId];
+        await secureStorage.write(key: asfDeviceIdKey, value: 'device-id');
+        await configureAmplify(config);
+        stateMachine.addInstance<CognitoIdentityProviderClient>(
+          MockCognitoIdentityProviderClient(
+            getTokensFromRefreshToken: () async =>
+                throw const AuthNotAuthorizedException('Tokens expired'),
+          ),
+        );
+
+        await fetchAuthSession(willRefresh: true, forceRefresh: true);
+
+        expect(await secureStorage.read(key: asfDeviceIdKey), 'device-id');
+      });
+
       group('no user pool tokens (not signed in)', () {
         group('unauthorized access supported', () {
           group('fetch', () {

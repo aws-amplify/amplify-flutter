@@ -424,7 +424,11 @@ final class CredentialStoreStateMachine
 
     if (_hasUserPool) {
       final userPoolKeys = CognitoUserPoolKeys(_authOutputs.userPoolClientId!);
+      // The ASF device ID identifies the installation, not the user session,
+      // so it must survive every credential clear.
+      final asfDeviceIdKey = userPoolKeys[CognitoUserPoolKey.asfDeviceId];
       for (final key in userPoolKeys) {
+        if (key == asfDeviceIdKey) continue;
         if (shouldDelete(key)) {
           deletions.add(key);
         }
