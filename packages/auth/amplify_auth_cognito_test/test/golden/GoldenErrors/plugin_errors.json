@@ -1,0 +1,358 @@
+{
+  "auto_sign_in_without_sign_up": {
+    "description": "autoSignIn with no sign-up in progress.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "No sign up session available for auto sign in",
+          "recoverySuggestion": "Call and complete Amplify.Auth.signUp first",
+          "type": "InvalidStateException"
+        },
+        "step": "autoSignIn"
+      }
+    ]
+  },
+  "configure_twice": {
+    "description": "configure after the plugin is configured.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "Amplify has already been configured and re-configuration is not supported.",
+          "recoverySuggestion": "Check if Amplify is already configured using Amplify.isConfigured.",
+          "type": "AmplifyAlreadyConfiguredException"
+        },
+        "step": "configure"
+      }
+    ]
+  },
+  "configure_without_config": {
+    "description": "configure with no outputs.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "No Cognito plugin config detected",
+          "type": "ConfigurationError"
+        },
+        "step": "configure"
+      }
+    ]
+  },
+  "confirm_sign_in_without_sign_in": {
+    "description": "confirmSignIn with no sign-in in progress.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "Cannot call `confirmSignIn` without an active sign-in session.",
+          "recoverySuggestion": "Call `Amplify.Auth.signIn` to (re)start the sign-in flow.",
+          "type": "AuthPreconditionException"
+        },
+        "step": "confirmSignIn"
+      }
+    ]
+  },
+  "device_not_tracked": {
+    "description": "rememberDevice while signed in on a device that was never tracked.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "This device does not have an id, either it was never tracked or previously forgotten.",
+          "type": "DeviceNotTrackedException"
+        },
+        "step": "rememberDevice"
+      }
+    ]
+  },
+  "federate_while_signed_in": {
+    "description": "federateToIdentityPool while signed in to the user pool.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "Cannot federate to identity pool with active user session.",
+          "recoverySuggestion": "Call Amplify.Auth.signOut before calling Amplify.Auth.federateToIdentityPool.",
+          "type": "InvalidStateException"
+        },
+        "step": "federateToIdentityPool"
+      }
+    ]
+  },
+  "global_sign_out_failure": {
+    "description": "Global sign-out whose GlobalSignOut call fails.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "globalSignOutException": "GlobalSignOutException {\n  \"message\": \"Failed to sign out globally\",\n  \"recoverySuggestion\": \"See underlyingException for more details\",\n  \"underlyingException\": \"ServiceException {\\n  \\\"message\\\": \\\"GlobalSignOut failed.\\\"\\n}\"\n}",
+          "hostedUiException": null,
+          "invalidTokenException": null,
+          "revokeTokenException": "RevokeTokenException {\n  \"message\": \"Failed to revoke token\",\n  \"recoverySuggestion\": \"See underlyingException for more details\",\n  \"underlyingException\": \"Exception: RevokeToken not attempted because GlobalSignOut failed.\"\n}",
+          "signedOutLocally": true
+        },
+        "step": "signOut"
+      }
+    ]
+  },
+  "hosted_ui_cancelled": {
+    "description": "signInWithWebUI whose browser is closed by the user.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "The user cancelled the sign-in flow.",
+          "type": "UserCancelledException"
+        },
+        "step": "signInWithWebUI"
+      }
+    ]
+  },
+  "hosted_ui_platform_failure": {
+    "description": "signInWithWebUI whose platform fails with a generic exception.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "FormatException: No browser available",
+          "type": "FormatException"
+        },
+        "step": "signInWithWebUI"
+      }
+    ]
+  },
+  "hosted_ui_sign_out_failure": {
+    "description": "signOut of a hosted UI session whose sign-out page fails.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "exception": "UserCancelledException {\n  \"message\": \"The user cancelled the sign-out flow.\"\n}",
+          "signedOutLocally": false
+        },
+        "step": "signOut"
+      }
+    ]
+  },
+  "sign_in_custom_srp_without_password": {
+    "description": "signIn with CUSTOM_AUTH_WITH_SRP and no password.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "No password was given but customAuthWithSrp was chosen for authentication flow",
+          "recoverySuggestion": "Include a password in your call to Amplify.Auth.signIn",
+          "type": "ValidationException"
+        },
+        "step": "signIn"
+      }
+    ]
+  },
+  "sign_in_custom_without_srp_with_password": {
+    "description": "signIn with CUSTOM_AUTH_WITHOUT_SRP and a password.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "A password was given but customAuthWithoutSrp was chosen for authentication flow",
+          "recoverySuggestion": "Do not include a password in your call to Amplify.Auth.signIn",
+          "type": "ValidationException"
+        },
+        "step": "signIn"
+      }
+    ]
+  },
+  "sign_in_while_signed_in": {
+    "description": "signIn with a session stored.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "A user is already signed in.",
+          "recoverySuggestion": "Sign out the current user by calling `Amplify.Auth.signOut` and try the sign in again.",
+          "type": "InvalidStateException"
+        },
+        "step": "signIn"
+      }
+    ]
+  },
+  "signed_out_calls": {
+    "description": "Calls that need a signed-in user, made while signed out.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        },
+        "step": "getCurrentUser"
+      },
+      {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        },
+        "step": "fetchUserAttributes"
+      },
+      {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        },
+        "step": "rememberDevice"
+      },
+      {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        },
+        "step": "forgetDevice"
+      },
+      {
+        "error": {
+          "message": "No user is currently signed in",
+          "type": "SignedOutException"
+        },
+        "step": "deleteUser"
+      },
+      {
+        "result": {
+          "credentials": {
+            "value": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            }
+          },
+          "identityId": {
+            "value": "identityId"
+          },
+          "isSignedIn": false,
+          "userPoolTokens": {
+            "error": {
+              "message": "No user is currently signed in",
+              "type": "SignedOutException"
+            }
+          },
+          "userSub": {
+            "error": {
+              "message": "No user is currently signed in",
+              "type": "SignedOutException"
+            }
+          }
+        },
+        "step": "fetchAuthSession"
+      }
+    ]
+  },
+  "user_pool_only": {
+    "description": "Identity pool calls with no identity pool configured.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "error": {
+          "message": "No identity pool registered for this account",
+          "recoverySuggestion": "Register an identity pool using the CLI",
+          "type": "InvalidAccountTypeException"
+        },
+        "step": "clearFederationToIdentityPool"
+      },
+      {
+        "error": {
+          "message": "No identity pool registered for this account",
+          "recoverySuggestion": "Register an identity pool using the CLI",
+          "type": "InvalidAccountTypeException"
+        },
+        "step": "federateToIdentityPool"
+      },
+      {
+        "result": {
+          "credentials": {
+            "error": {
+              "message": "No identity pool registered for this account",
+              "recoverySuggestion": "Register an identity pool using the CLI",
+              "type": "InvalidAccountTypeException"
+            }
+          },
+          "identityId": {
+            "error": {
+              "message": "No identity pool registered for this account",
+              "recoverySuggestion": "Register an identity pool using the CLI",
+              "type": "InvalidAccountTypeException"
+            }
+          },
+          "isSignedIn": false,
+          "userPoolTokens": {
+            "error": {
+              "message": "No user is currently signed in",
+              "type": "SignedOutException"
+            }
+          },
+          "userSub": {
+            "error": {
+              "message": "No user is currently signed in",
+              "type": "SignedOutException"
+            }
+          }
+        },
+        "step": "fetchAuthSession"
+      },
+      {
+        "error": {
+          "message": "No user pool registered for this account",
+          "recoverySuggestion": "Register a user pool using the CLI",
+          "type": "InvalidAccountTypeException"
+        },
+        "step": "signInWithWebUI"
+      }
+    ]
+  }
+}

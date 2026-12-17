@@ -1,0 +1,5 @@
+{
+  "description": "Sign-out whose RevokeToken fails: a partial sign-out.",
+  "logs": [],
+  "scenario": "sign_out_partial"
+}

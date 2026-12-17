@@ -1,0 +1,22 @@
+{
+  "description": "deleteUser of a stored session.",
+  "events": [
+    {
+      "event": "SIGNED_OUT"
+    },
+    {
+      "event": "USER_DELETED"
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": null,
+      "step": "deleteUser"
+    }
+  ],
+  "scenario": "delete_user"
+}

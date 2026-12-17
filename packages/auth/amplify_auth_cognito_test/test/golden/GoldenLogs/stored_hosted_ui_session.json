@@ -1,0 +1,5 @@
+{
+  "description": "Configure with a stored hosted UI session and provider, then getCurrentUser.",
+  "logs": [],
+  "scenario": "stored_hosted_ui_session"
+}

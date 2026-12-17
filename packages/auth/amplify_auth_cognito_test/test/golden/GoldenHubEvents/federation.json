@@ -1,0 +1,58 @@
+{
+  "description": "federateToIdentityPool with a Facebook token, fetchAuthSession, then clearFederationToIdentityPool.",
+  "events": [],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "credentials": {
+          "access_key_id": "accessKeyId",
+          "expiration": "2100-01-01T00:00:00.000Z",
+          "secret_access_key": "secretAccessKey",
+          "token": "sessionToken"
+        },
+        "identityId": "identityId"
+      },
+      "step": "federateToIdentityPool"
+    },
+    {
+      "result": {
+        "credentials": {
+          "value": {
+            "access_key_id": "accessKeyId",
+            "expiration": "2100-01-01T00:00:00.000Z",
+            "secret_access_key": "secretAccessKey",
+            "token": "sessionToken"
+          }
+        },
+        "identityId": {
+          "value": "identityId"
+        },
+        "isSignedIn": true,
+        "userPoolTokens": {
+          "error": {
+            "message": "Users federated to Identity Pools do not have User Pool access.",
+            "recoverySuggestion": "Call `clearFederationToIdentityPool`, then sign in normally to access User Pool data.",
+            "type": "InvalidStateException"
+          }
+        },
+        "userSub": {
+          "error": {
+            "message": "Users federated to Identity Pools do not have User Pool access.",
+            "recoverySuggestion": "Call `clearFederationToIdentityPool`, then sign in normally to access User Pool data.",
+            "type": "InvalidStateException"
+          }
+        }
+      },
+      "step": "fetchAuthSession"
+    },
+    {
+      "result": null,
+      "step": "clearFederationToIdentityPool"
+    }
+  ],
+  "scenario": "federation"
+}

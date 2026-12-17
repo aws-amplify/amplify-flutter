@@ -1,0 +1,8 @@
+{
+  "description": "fetchAuthSession with an expired access token whose refresh is refused as not authorized: the keys are deleted and sessionExpired is sent.",
+  "scenario": "refresh_refused",
+  "storedAfter": {
+    "version": "v1"
+  },
+  "writes": []
+}

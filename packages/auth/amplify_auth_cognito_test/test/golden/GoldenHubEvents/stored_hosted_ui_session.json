@@ -1,0 +1,40 @@
+{
+  "description": "Configure with a stored hosted UI session and provider, then getCurrentUser.",
+  "events": [
+    {
+      "event": "SIGNED_IN",
+      "user": {
+        "signInDetails": {
+          "provider": {
+            "identityPoolProvider": null,
+            "name": "google"
+          },
+          "signInType": "hostedUi"
+        },
+        "userId": "userSub",
+        "username": "username"
+      }
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "signInDetails": {
+          "provider": {
+            "identityPoolProvider": null,
+            "name": "google"
+          },
+          "signInType": "hostedUi"
+        },
+        "userId": "userSub",
+        "username": "username"
+      },
+      "step": "getCurrentUser"
+    }
+  ],
+  "scenario": "stored_hosted_ui_session"
+}

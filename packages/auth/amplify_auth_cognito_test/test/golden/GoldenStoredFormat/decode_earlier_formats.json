@@ -1,0 +1,463 @@
+{
+  "device_remembered": {
+    "description": "Device secrets with a remembered status.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "apiBased",
+            "username": "username"
+          },
+          "userPoolTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "default$"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "apiBased",
+            "username": "username"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "appClientId.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+      "appClientId.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+      "appClientId.refreshToken": "refreshToken",
+      "appClientId.username.deviceGroupKey": "deviceGroupKey",
+      "appClientId.username.deviceKey": "deviceKey",
+      "appClientId.username.devicePassword": "<random base64, 14 chars>",
+      "appClientId.username.deviceStatus": "remembered",
+      "version": "v1"
+    }
+  },
+  "federated": {
+    "description": "A v1 federated session: identity pool credentials, provider and token.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "awsCredentials": {
+            "access_key_id": "accessKeyId",
+            "expiration": "2100-01-01T00:00:00.000Z",
+            "secret_access_key": "secretAccessKey",
+            "token": "sessionToken"
+          },
+          "identityId": "identityId",
+          "signInDetails": {
+            "provider": {
+              "identityPoolProvider": null,
+              "name": "facebook"
+            },
+            "signInType": "federated",
+            "token": "federatedToken"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "error": {
+          "message": "Users federated to Identity Pools do not have User Pool access.",
+          "recoverySuggestion": "Call `clearFederationToIdentityPool`, then sign in normally to access User Pool data.",
+          "type": "InvalidStateException"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "identityPoolId.accessKeyId": "accessKeyId",
+      "identityPoolId.expiration": "2100-01-01T00:00:00.000Z",
+      "identityPoolId.idToken": "federatedToken",
+      "identityPoolId.identityId": "identityId",
+      "identityPoolId.provider": "{\"name\":\"facebook\",\"identityPoolProvider\":null}",
+      "identityPoolId.secretAccessKey": "secretAccessKey",
+      "identityPoolId.sessionToken": "sessionToken",
+      "version": "v1"
+    }
+  },
+  "hosted_ui_provider_current": {
+    "description": "A v1 hosted UI session whose provider is stored as {\"name\":\"google\",\"identityPoolProvider\":null}.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "provider": {
+              "identityPoolProvider": null,
+              "name": "google"
+            },
+            "signInType": "hostedUi"
+          },
+          "userPoolTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "hostedUi"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "provider": {
+              "identityPoolProvider": null,
+              "name": "google"
+            },
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "appClientId.hostedUi.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+      "appClientId.hostedUi.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+      "appClientId.hostedUi.provider": "{\"name\":\"google\",\"identityPoolProvider\":null}",
+      "appClientId.hostedUi.refreshToken": "refreshToken",
+      "version": "v1"
+    }
+  },
+  "hosted_ui_provider_oidc": {
+    "description": "A v1 hosted UI session whose provider is stored as {\"name\":\"oidcProvider\",\"identityPoolProvider\":\"issuer.example.com\"}.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "provider": {
+              "identityPoolProvider": "issuer.example.com",
+              "name": "oidcProvider"
+            },
+            "signInType": "hostedUi"
+          },
+          "userPoolTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "hostedUi"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "provider": {
+              "identityPoolProvider": "issuer.example.com",
+              "name": "oidcProvider"
+            },
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "appClientId.hostedUi.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+      "appClientId.hostedUi.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+      "appClientId.hostedUi.provider": "{\"name\":\"oidcProvider\",\"identityPoolProvider\":\"issuer.example.com\"}",
+      "appClientId.hostedUi.refreshToken": "refreshToken",
+      "version": "v1"
+    }
+  },
+  "hosted_ui_provider_saml": {
+    "description": "A v1 hosted UI session whose provider is stored as {\"name\":\"samlProvider\",\"identityPoolProvider\":null}.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "provider": {
+              "identityPoolProvider": null,
+              "name": "samlProvider"
+            },
+            "signInType": "hostedUi"
+          },
+          "userPoolTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "hostedUi"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "provider": {
+              "identityPoolProvider": null,
+              "name": "samlProvider"
+            },
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "appClientId.hostedUi.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+      "appClientId.hostedUi.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+      "appClientId.hostedUi.provider": "{\"name\":\"samlProvider\",\"identityPoolProvider\":null}",
+      "appClientId.hostedUi.refreshToken": "refreshToken",
+      "version": "v1"
+    }
+  },
+  "hosted_ui_provider_without_identity_pool_provider": {
+    "description": "A v1 hosted UI session whose provider is stored as {\"name\":\"google\"}.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "provider": {
+              "identityPoolProvider": null,
+              "name": "google"
+            },
+            "signInType": "hostedUi"
+          },
+          "userPoolTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "hostedUi"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "provider": {
+              "identityPoolProvider": null,
+              "name": "google"
+            },
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "appClientId.hostedUi.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+      "appClientId.hostedUi.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+      "appClientId.hostedUi.provider": "{\"name\":\"google\"}",
+      "appClientId.hostedUi.refreshToken": "refreshToken",
+      "version": "v1"
+    }
+  },
+  "hosted_ui_with_removed_nonce_key": {
+    "description": "A v1 hosted UI session that still holds the hosted UI nonce key, which releases before the nonce check was removed wrote.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "hostedUi"
+          },
+          "userPoolTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "hostedUi"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "appClientId.hostedUi.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+      "appClientId.hostedUi.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+      "appClientId.hostedUi.nonce": "n",
+      "appClientId.hostedUi.refreshToken": "refreshToken",
+      "version": "v1"
+    }
+  },
+  "hosted_ui_without_provider": {
+    "description": "A v1 hosted UI session with no provider key.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "hostedUi"
+          },
+          "userPoolTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "hostedUi"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "appClientId.hostedUi.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+      "appClientId.hostedUi.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+      "appClientId.hostedUi.refreshToken": "refreshToken",
+      "version": "v1"
+    }
+  },
+  "v1_tokens_with_username_and_flow": {
+    "description": "A v1 user pool session with username and USER_SRP_AUTH flow type.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "awsCredentials": {
+            "access_key_id": "accessKeyId",
+            "expiration": "2100-01-01T00:00:00.000Z",
+            "secret_access_key": "secretAccessKey",
+            "token": "sessionToken"
+          },
+          "identityId": "identityId",
+          "signInDetails": {
+            "authFlowType": "USER_SRP_AUTH",
+            "signInType": "apiBased",
+            "username": "username"
+          },
+          "userPoolTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "default$"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "authFlowType": "USER_SRP_AUTH",
+            "signInType": "apiBased",
+            "username": "username"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "appClientId.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+      "appClientId.authFlowType": "USER_SRP_AUTH",
+      "appClientId.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+      "appClientId.refreshToken": "refreshToken",
+      "appClientId.username": "username",
+      "identityPoolId.accessKeyId": "accessKeyId",
+      "identityPoolId.expiration": "2100-01-01T00:00:00.000Z",
+      "identityPoolId.identityId": "identityId",
+      "identityPoolId.secretAccessKey": "secretAccessKey",
+      "identityPoolId.sessionToken": "sessionToken",
+      "version": "v1"
+    }
+  },
+  "v1_tokens_without_username_or_flow": {
+    "description": "A v1 user pool session with only the three tokens, as releases before sign-in details wrote it.",
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "apiBased",
+            "username": "username"
+          },
+          "userPoolTokens": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "default$"
+          }
+        },
+        "step": "loadCredentials"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "apiBased",
+            "username": "username"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ],
+    "storedAfter": {
+      "appClientId.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+      "appClientId.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+      "appClientId.refreshToken": "refreshToken",
+      "version": "v1"
+    }
+  }
+}

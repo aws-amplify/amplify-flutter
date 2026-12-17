@@ -1,0 +1,79 @@
+{
+  "description": "Hosted UI sign-in with Google and every web UI option, then sign-out, which also shows the hosted UI sign-out page.",
+  "scenario": "hosted_ui_sign_in_sign_out",
+  "storedAfter": {
+    "version": "v1"
+  },
+  "writes": [
+    {
+      "key": "version",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "v1"
+    },
+    {
+      "key": "appClientId.hostedUi.options",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "{\"isPreferPrivateSession\":true,\"browserPackageName\":\"com.example.browser\",\"nonce\":\"fixed-nonce\",\"language\":\"en\",\"loginHint\":\"user@example.com\",\"prompt\":[\"login\"],\"resource\":\"https://resource.example.com\"}"
+    },
+    {
+      "key": "appClientId.hostedUi.provider",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "{\"name\":\"google\",\"identityPoolProvider\":null}"
+    },
+    {
+      "key": "appClientId.hostedUi.state",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "<random base64url, 32 chars>"
+    },
+    {
+      "key": "appClientId.hostedUi.codeVerifier",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "<random pkce, 128 chars>"
+    },
+    {
+      "key": "appClientId.hostedUi.accessToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0."
+    },
+    {
+      "key": "appClientId.hostedUi.refreshToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "refreshToken"
+    },
+    {
+      "key": "appClientId.hostedUi.idToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0."
+    },
+    {
+      "key": "appClientId.hostedUi.provider",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "{\"name\":\"google\",\"identityPoolProvider\":null}"
+    },
+    {
+      "key": "identityPoolId.identityId",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "identityId"
+    },
+    {
+      "key": "identityPoolId.accessKeyId",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "accessKeyId"
+    },
+    {
+      "key": "identityPoolId.secretAccessKey",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "secretAccessKey"
+    },
+    {
+      "key": "identityPoolId.sessionToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "sessionToken"
+    },
+    {
+      "key": "identityPoolId.expiration",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "2100-01-01T00:00:00.000Z"
+    }
+  ]
+}

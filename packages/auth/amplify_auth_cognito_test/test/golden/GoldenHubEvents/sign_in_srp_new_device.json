@@ -1,0 +1,35 @@
+{
+  "description": "USER_SRP_AUTH sign-in that returns new device metadata, so the plugin confirms the device and stores its secrets.",
+  "events": [
+    {
+      "event": "SIGNED_IN",
+      "user": {
+        "signInDetails": {
+          "authFlowType": "USER_SRP_AUTH",
+          "signInType": "apiBased",
+          "username": "username"
+        },
+        "userId": "userSub",
+        "username": "username"
+      }
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "isSignedIn": true,
+        "nextStep": {
+          "additionalInfo": {},
+          "missingAttributes": [],
+          "signInStep": "done"
+        }
+      },
+      "step": "signIn"
+    }
+  ],
+  "scenario": "sign_in_srp_new_device"
+}

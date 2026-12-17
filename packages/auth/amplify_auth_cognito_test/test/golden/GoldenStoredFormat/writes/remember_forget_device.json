@@ -1,0 +1,37 @@
+{
+  "description": "rememberDevice, then forgetDevice, for a tracked device.",
+  "scenario": "remember_forget_device",
+  "storedAfter": {
+    "appClientId.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+    "appClientId.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+    "appClientId.refreshToken": "refreshToken",
+    "identityPoolId.accessKeyId": "accessKeyId",
+    "identityPoolId.expiration": "2100-01-01T00:00:00.000Z",
+    "identityPoolId.identityId": "identityId",
+    "identityPoolId.secretAccessKey": "secretAccessKey",
+    "identityPoolId.sessionToken": "sessionToken",
+    "version": "v1"
+  },
+  "writes": [
+    {
+      "key": "appClientId.username.deviceKey",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "deviceKey"
+    },
+    {
+      "key": "appClientId.username.deviceGroupKey",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "deviceGroupKey"
+    },
+    {
+      "key": "appClientId.username.devicePassword",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "<random base64, 14 chars>"
+    },
+    {
+      "key": "appClientId.username.deviceStatus",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "remembered"
+    }
+  ]
+}

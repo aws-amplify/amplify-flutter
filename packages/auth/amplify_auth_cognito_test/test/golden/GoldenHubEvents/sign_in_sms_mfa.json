@@ -1,0 +1,53 @@
+{
+  "description": "USER_PASSWORD_AUTH sign-in that stops on SMS_MFA, answered with confirmSignIn.",
+  "events": [
+    {
+      "event": "SIGNED_IN",
+      "user": {
+        "signInDetails": {
+          "authFlowType": "USER_PASSWORD_AUTH",
+          "signInType": "apiBased",
+          "username": "username"
+        },
+        "userId": "userSub",
+        "username": "username"
+      }
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "isSignedIn": false,
+        "nextStep": {
+          "additionalInfo": {
+            "CODE_DELIVERY_DELIVERY_MEDIUM": "SMS",
+            "CODE_DELIVERY_DESTINATION": "+1******1234"
+          },
+          "codeDeliveryDetails": {
+            "deliveryMedium": "sms",
+            "destination": "+1******1234"
+          },
+          "missingAttributes": [],
+          "signInStep": "confirmSignInWithSmsMfaCode"
+        }
+      },
+      "step": "signIn"
+    },
+    {
+      "result": {
+        "isSignedIn": true,
+        "nextStep": {
+          "additionalInfo": {},
+          "missingAttributes": [],
+          "signInStep": "done"
+        }
+      },
+      "step": "confirmSignIn"
+    }
+  ],
+  "scenario": "sign_in_sms_mfa"
+}

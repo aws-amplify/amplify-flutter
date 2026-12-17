@@ -1,0 +1,30 @@
+{
+  "version": "1",
+  "auth": {
+    "aws_region": "us-east-1",
+    "user_pool_id": "us-east-1_userPoolId",
+    "user_pool_client_id": "appClientId",
+    "identity_pool_id": "us-east-1:identityPoolId",
+    "password_policy": {
+      "min_length": 8,
+      "require_numbers": true,
+      "require_lowercase": true,
+      "require_uppercase": true,
+      "require_symbols": true
+    },
+    "oauth": {
+      "identity_providers": ["GOOGLE", "FACEBOOK", "LOGIN_WITH_AMAZON", "SIGN_IN_WITH_APPLE"],
+      "domain": "auth.example.com",
+      "scopes": ["openid", "email", "profile", "aws.cognito.signin.user.admin"],
+      "redirect_sign_in_uri": ["myapp://callback/", "http://localhost:3000/"],
+      "redirect_sign_out_uri": ["myapp://signout/", "http://localhost:3000/"],
+      "response_type": "code"
+    },
+    "standard_required_attributes": ["email", "name"],
+    "username_attributes": ["email"],
+    "user_verification_types": ["email"],
+    "unauthenticated_identities_enabled": true,
+    "mfa_configuration": "OPTIONAL",
+    "mfa_methods": ["SMS", "TOTP"]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "default": {
+    "optionsWrites": [
+      "{\"isPreferPrivateSession\":false}"
+    ],
+    "providerWrites": [],
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "isSignedIn": true,
+          "nextStep": {
+            "additionalInfo": {},
+            "missingAttributes": [],
+            "signInStep": "done"
+          }
+        },
+        "step": "signInWithWebUI"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ]
+  },
+  "every_field": {
+    "optionsWrites": [
+      "{\"isPreferPrivateSession\":true,\"browserPackageName\":\"com.example.browser\",\"nonce\":\"fixed-nonce\",\"language\":\"en\",\"loginHint\":\"user@example.com\",\"prompt\":[\"none\",\"login\",\"consent\",\"select_account\"],\"resource\":\"https://resource.example.com\"}"
+    ],
+    "providerWrites": [],
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "isSignedIn": true,
+          "nextStep": {
+            "additionalInfo": {},
+            "missingAttributes": [],
+            "signInStep": "done"
+          }
+        },
+        "step": "signInWithWebUI"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ]
+  },
+  "private_session": {
+    "optionsWrites": [
+      "{\"isPreferPrivateSession\":true}"
+    ],
+    "providerWrites": [],
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "isSignedIn": true,
+          "nextStep": {
+            "additionalInfo": {},
+            "missingAttributes": [],
+            "signInStep": "done"
+          }
+        },
+        "step": "signInWithWebUI"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ]
+  }
+}

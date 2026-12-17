@@ -1,0 +1,471 @@
+{
+  "AliasExistsException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "CodeDeliveryFailureException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "CodeMismatchException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "ConcurrentModificationException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "DeviceKeyExistsException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "EnableSoftwareTokenMFAException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "ExpiredCodeException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "ExternalServiceException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "ForbiddenException": {
+    "error": {
+      "message": "ForbiddenException message",
+      "type": "ForbiddenException",
+      "underlyingException": {
+        "message": "ForbiddenException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#ForbiddenException",
+        "statusCode": 403,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "InternalErrorException": {
+    "error": {
+      "message": "InternalErrorException message",
+      "type": "InternalErrorException",
+      "underlyingException": {
+        "message": "InternalErrorException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#InternalErrorException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "InvalidEmailRoleAccessPolicyException": {
+    "error": {
+      "message": "InvalidEmailRoleAccessPolicyException message",
+      "type": "InvalidEmailRoleAccessPolicyException",
+      "underlyingException": {
+        "message": "InvalidEmailRoleAccessPolicyException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#InvalidEmailRoleAccessPolicyException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "InvalidIdentityPoolConfigurationException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "InvalidLambdaResponseException": {
+    "error": {
+      "message": "InvalidLambdaResponseException message",
+      "type": "InvalidLambdaResponseException",
+      "underlyingException": {
+        "message": "InvalidLambdaResponseException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#InvalidLambdaResponseException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "InvalidParameterException": {
+    "error": {
+      "message": "InvalidParameterException message",
+      "type": "InvalidParameterException",
+      "underlyingException": {
+        "message": "InvalidParameterException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#InvalidParameterException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "InvalidPasswordException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "InvalidSmsRoleAccessPolicyException": {
+    "error": {
+      "message": "InvalidSmsRoleAccessPolicyException message",
+      "type": "InvalidSmsRoleAccessPolicyException",
+      "underlyingException": {
+        "message": "InvalidSmsRoleAccessPolicyException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleAccessPolicyException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "InvalidSmsRoleTrustRelationshipException": {
+    "error": {
+      "message": "InvalidSmsRoleTrustRelationshipException message",
+      "type": "InvalidSmsRoleTrustRelationshipException",
+      "underlyingException": {
+        "message": "InvalidSmsRoleTrustRelationshipException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#InvalidSmsRoleTrustRelationshipException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "InvalidUserPoolConfigurationException": {
+    "error": {
+      "message": "InvalidUserPoolConfigurationException message",
+      "type": "InvalidUserPoolConfigurationException",
+      "underlyingException": {
+        "message": "InvalidUserPoolConfigurationException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#InvalidUserPoolConfigurationException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "LimitExceededException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "MFAMethodNotFoundException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "NotAShapeCognitoReturnsException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "NotAuthorizedException": {
+    "error": {
+      "message": "NotAuthorizedException message",
+      "type": "NotAuthorizedServiceException",
+      "underlyingException": {
+        "message": "NotAuthorizedException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#NotAuthorizedException",
+        "statusCode": 403,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "PasswordHistoryPolicyViolationException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "PasswordResetRequiredException": {
+    "result": {
+      "isSignedIn": false,
+      "nextStep": {
+        "additionalInfo": {},
+        "missingAttributes": [],
+        "signInStep": "resetPassword"
+      }
+    },
+    "step": "signIn"
+  },
+  "RefreshTokenReuseException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "ResourceConflictException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "ResourceNotFoundException": {
+    "error": {
+      "message": "ResourceNotFoundException message",
+      "type": "ResourceNotFoundException",
+      "underlyingException": {
+        "message": "ResourceNotFoundException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#ResourceNotFoundException",
+        "statusCode": 404,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "SoftwareTokenMFANotFoundException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "TooManyFailedAttemptsException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "TooManyRequestsException": {
+    "error": {
+      "message": "TooManyRequestsException message",
+      "type": "TooManyRequestsException",
+      "underlyingException": {
+        "message": "TooManyRequestsException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#TooManyRequestsException",
+        "statusCode": 429,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "UnauthorizedException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "UnexpectedLambdaException": {
+    "error": {
+      "message": "UnexpectedLambdaException message",
+      "type": "UnexpectedLambdaException",
+      "underlyingException": {
+        "message": "UnexpectedLambdaException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#UnexpectedLambdaException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "UnsupportedOperationException": {
+    "error": {
+      "message": "UnsupportedOperationException message",
+      "type": "UnsupportedOperationException",
+      "underlyingException": {
+        "message": "UnsupportedOperationException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#UnsupportedOperationException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "UnsupportedTokenTypeException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  },
+  "UserLambdaValidationException": {
+    "error": {
+      "message": "UserLambdaValidationException message",
+      "type": "UserLambdaValidationException",
+      "underlyingException": {
+        "message": "UserLambdaValidationException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#UserLambdaValidationException",
+        "statusCode": 400,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "UserNotConfirmedException": {
+    "result": {
+      "isSignedIn": false,
+      "nextStep": {
+        "additionalInfo": {},
+        "missingAttributes": [],
+        "signInStep": "confirmSignUp"
+      }
+    },
+    "step": "signIn"
+  },
+  "UserNotFoundException": {
+    "error": {
+      "message": "UserNotFoundException message",
+      "type": "UserNotFoundException",
+      "underlyingException": {
+        "message": "UserNotFoundException message",
+        "shape": "com.amazonaws.cognitoidentityprovider#UserNotFoundException",
+        "statusCode": 404,
+        "type": "SmithyException"
+      }
+    },
+    "step": "signIn"
+  },
+  "UsernameExistsException": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "UnknownServiceException",
+      "underlyingException": {
+        "message": "An unknown error occurred",
+        "statusCode": 400,
+        "type": "UnknownSmithyHttpException"
+      }
+    },
+    "step": "signIn"
+  }
+}
