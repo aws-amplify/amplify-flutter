@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:amplify_api_dart/src/graphql/web_socket/blocs/web_socket_bloc.dart';
 import 'package:amplify_api_dart/src/graphql/web_socket/state/web_socket_state.dart';
+import 'package:amplify_api_dart/src/graphql/web_socket/state/ws_subscriptions_state.dart';
 import 'package:amplify_api_dart/src/graphql/web_socket/types/connectivity_platform.dart';
 import 'package:amplify_api_dart/src/graphql/web_socket/types/process_life_cycle.dart';
 import 'package:amplify_api_dart/src/graphql/web_socket/types/web_socket_types.dart';
@@ -116,6 +117,40 @@ void main() {
 
         await dataCompleter.future;
       });
+
+      test(
+        'ignores a duplicate start_ack for a listening subscription',
+        () async {
+          final dataCompleter = Completer<String>();
+          var establishedCount = 0;
+          final subscribeEvent = SubscribeEvent(subscriptionRequest, () {
+            establishedCount++;
+            service!.channel.sink
+              ..add(jsonEncode(startAck(subscriptionRequest.id)))
+              ..add(mockDataString);
+          });
+
+          final bloc = getWebSocketBloc();
+          bloc
+              .subscribe(subscribeEvent)
+              .listen(
+                expectAsync1((event) {
+                  expect(event.data, json.encode(mockSubscriptionData));
+                  dataCompleter.complete(event.data);
+                }),
+              );
+
+          await dataCompleter.future;
+
+          final subscriptionBloc =
+              bloc.currentState.subscriptionBlocs[subscriptionRequest.id]!;
+          expect(
+            subscriptionBloc.currentState,
+            isA<SubscriptionListeningState<Object?>>(),
+          );
+          expect(establishedCount, 1);
+        },
+      );
 
       test('should return a subscription stream with default connectivity (empty stream)', () async {
         final dataCompleter = Completer<String>();

@@ -119,13 +119,17 @@ class SubscriptionBloc<T>
   Stream<WsSubscriptionState<T>> _startAck(
     SubscriptionStartAckEvent event,
   ) async* {
-    assert(
-      _currentState is SubscriptionPendingState,
-      'State should always be pending while waiting for start ack.',
-    );
+    final state = _currentState;
+    if (state is! SubscriptionPendingState<T>) {
+      logger.verbose(
+        'Ignoring start ack message for ${event.subscriptionId}, '
+        'subscription is not pending: $state',
+      );
+      return;
+    }
     logger.verbose('start ack message received for ${event.subscriptionId}');
-    _currentState.onEstablished?.call();
-    yield (_currentState as SubscriptionPendingState<T>).ready();
+    state.onEstablished?.call();
+    yield state.ready();
   }
 
   Stream<WsSubscriptionState<T>> _data(SubscriptionDataEvent event) async* {
