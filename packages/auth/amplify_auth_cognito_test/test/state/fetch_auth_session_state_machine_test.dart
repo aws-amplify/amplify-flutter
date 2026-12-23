@@ -972,8 +972,7 @@ void main() {
       });
 
       group('device key', () {
-        // The name typed at sign-in, which is stored with the session and can
-        // differ from the Cognito username in the tokens.
+        // Stored with the session and may differ from the token username.
         const signInName = 'user@example.com';
         GetTokensFromRefreshTokenRequest? refreshRequest;
         late DeviceMetadataRepository deviceRepo;
