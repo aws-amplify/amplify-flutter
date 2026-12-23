@@ -1,0 +1,48 @@
+{
+  "description": "CUSTOM_AUTH without SRP: one custom challenge, answered with confirmSignIn.",
+  "events": [
+    {
+      "event": "SIGNED_IN",
+      "user": {
+        "signInDetails": {
+          "authFlowType": "CUSTOM_AUTH",
+          "signInType": "apiBased",
+          "username": "username"
+        },
+        "userId": "userSub",
+        "username": "username"
+      }
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "isSignedIn": false,
+        "nextStep": {
+          "additionalInfo": {
+            "question": "answer?"
+          },
+          "missingAttributes": [],
+          "signInStep": "confirmSignInWithCustomChallenge"
+        }
+      },
+      "step": "signIn"
+    },
+    {
+      "result": {
+        "isSignedIn": true,
+        "nextStep": {
+          "additionalInfo": {},
+          "missingAttributes": [],
+          "signInStep": "done"
+        }
+      },
+      "step": "confirmSignIn"
+    }
+  ],
+  "scenario": "sign_in_custom_auth"
+}

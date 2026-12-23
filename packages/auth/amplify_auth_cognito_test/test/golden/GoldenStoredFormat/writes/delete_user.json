@@ -1,0 +1,8 @@
+{
+  "description": "deleteUser of a stored session.",
+  "scenario": "delete_user",
+  "storedAfter": {
+    "version": "v1"
+  },
+  "writes": []
+}

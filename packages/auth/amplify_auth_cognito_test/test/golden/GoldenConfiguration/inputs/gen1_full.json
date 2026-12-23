@@ -1,0 +1,43 @@
+{
+  "UserAgent": "aws-amplify-cli/2.0",
+  "Version": "1.0",
+  "auth": {
+    "plugins": {
+      "awsCognitoAuthPlugin": {
+        "UserAgent": "aws-amplify-cli/0.1.0",
+        "Version": "0.1.0",
+        "IdentityManager": {"Default": {}},
+        "CredentialsProvider": {
+          "CognitoIdentity": {
+            "Default": {"PoolId": "us-east-1:identityPoolId", "Region": "us-east-1"}
+          }
+        },
+        "CognitoUserPool": {
+          "Default": {"PoolId": "us-east-1_userPoolId", "AppClientId": "appClientId", "Region": "us-east-1"}
+        },
+        "Auth": {
+          "Default": {
+            "OAuth": {
+              "WebDomain": "auth.example.com",
+              "AppClientId": "appClientId",
+              "SignInRedirectURI": "myapp://callback/,http://localhost:3000/",
+              "SignOutRedirectURI": "myapp://signout/,http://localhost:3000/",
+              "Scopes": ["openid", "email", "profile", "aws.cognito.signin.user.admin"]
+            },
+            "authenticationFlowType": "USER_SRP_AUTH",
+            "socialProviders": ["GOOGLE", "FACEBOOK"],
+            "usernameAttributes": ["EMAIL"],
+            "signupAttributes": ["EMAIL", "NAME"],
+            "passwordProtectionSettings": {
+              "passwordPolicyMinLength": 8,
+              "passwordPolicyCharacters": ["REQUIRES_NUMBERS", "REQUIRES_LOWERCASE", "REQUIRES_UPPERCASE", "REQUIRES_SYMBOLS"]
+            },
+            "mfaConfiguration": "OPTIONAL",
+            "mfaTypes": ["SMS", "TOTP"],
+            "verificationMechanisms": ["EMAIL"]
+          }
+        }
+      }
+    }
+  }
+}

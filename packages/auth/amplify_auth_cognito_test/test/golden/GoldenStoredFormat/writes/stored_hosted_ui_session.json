@@ -1,0 +1,17 @@
+{
+  "description": "Configure with a stored hosted UI session and provider, then getCurrentUser.",
+  "scenario": "stored_hosted_ui_session",
+  "storedAfter": {
+    "appClientId.hostedUi.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+    "appClientId.hostedUi.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+    "appClientId.hostedUi.provider": "{\"name\":\"google\",\"identityPoolProvider\":null}",
+    "appClientId.hostedUi.refreshToken": "refreshToken",
+    "identityPoolId.accessKeyId": "accessKeyId",
+    "identityPoolId.expiration": "2100-01-01T00:00:00.000Z",
+    "identityPoolId.identityId": "identityId",
+    "identityPoolId.secretAccessKey": "secretAccessKey",
+    "identityPoolId.sessionToken": "sessionToken",
+    "version": "v1"
+  },
+  "writes": []
+}

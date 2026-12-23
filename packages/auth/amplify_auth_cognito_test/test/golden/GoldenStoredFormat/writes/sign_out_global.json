@@ -1,0 +1,8 @@
+{
+  "description": "Global sign-out of a stored session: GlobalSignOut and RevokeToken succeed.",
+  "scenario": "sign_out_global",
+  "storedAfter": {
+    "version": "v1"
+  },
+  "writes": []
+}

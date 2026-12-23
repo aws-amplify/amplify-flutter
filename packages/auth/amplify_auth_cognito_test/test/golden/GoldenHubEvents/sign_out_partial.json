@@ -1,0 +1,25 @@
+{
+  "description": "Sign-out whose RevokeToken fails: a partial sign-out.",
+  "events": [
+    {
+      "event": "SIGNED_OUT"
+    }
+  ],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "globalSignOutException": null,
+        "hostedUiException": null,
+        "invalidTokenException": null,
+        "revokeTokenException": "RevokeTokenException {\n  \"message\": \"Failed to revoke token\",\n  \"recoverySuggestion\": \"See underlyingException for more details\",\n  \"underlyingException\": \"ServiceException {\\n  \\\"message\\\": \\\"RevokeToken failed.\\\"\\n}\"\n}",
+        "signedOutLocally": true
+      },
+      "step": "signOut"
+    }
+  ],
+  "scenario": "sign_out_partial"
+}

@@ -1,0 +1,316 @@
+{
+  "description": "Global sign-out of a stored session: GlobalSignOut and RevokeToken succeed.",
+  "ops": [
+    {
+      "key": "version",
+      "op": "read",
+      "result": "hit",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.accessToken",
+      "op": "read",
+      "result": "hit",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.refreshToken",
+      "op": "read",
+      "result": "hit",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.idToken",
+      "op": "read",
+      "result": "hit",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.username",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.authFlowType",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.accessToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.refreshToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.idToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.provider",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.identityId",
+      "op": "read",
+      "result": "hit",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.accessKeyId",
+      "op": "read",
+      "result": "hit",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.secretAccessKey",
+      "op": "read",
+      "result": "hit",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.sessionToken",
+      "op": "read",
+      "result": "hit",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.expiration",
+      "op": "read",
+      "result": "hit",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.provider",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.idToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.state",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.codeVerifier",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.accessToken",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.refreshToken",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.idToken",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.username",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.authFlowType",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.asfDeviceId",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.accessToken",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.refreshToken",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.idToken",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.state",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.codeVerifier",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.options",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.provider",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.accessKeyId",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.secretAccessKey",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.sessionToken",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.expiration",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.identityId",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.provider",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.idToken",
+      "op": "delete",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.accessToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.refreshToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.idToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.username",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.authFlowType",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.accessToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.refreshToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.idToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.hostedUi.provider",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.identityId",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.accessKeyId",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.secretAccessKey",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.sessionToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.expiration",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.provider",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "identityPoolId.idToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    }
+  ],
+  "scenario": "sign_out_global"
+}

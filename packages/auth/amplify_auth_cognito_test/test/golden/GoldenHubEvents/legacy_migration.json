@@ -1,0 +1,39 @@
+{
+  "description": "Configure with no version key and a session held by the legacy native SDK: the session moves into the plugin keys.",
+  "events": [],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": {
+        "credentials": {
+          "value": {
+            "access_key_id": "accessKeyId",
+            "expiration": "2100-01-01T00:00:00.000Z",
+            "secret_access_key": "secretAccessKey",
+            "token": "sessionToken"
+          }
+        },
+        "identityId": {
+          "value": "identityId"
+        },
+        "isSignedIn": true,
+        "userPoolTokens": {
+          "value": {
+            "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+            "idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+            "refreshToken": "refreshToken",
+            "signInMethod": "default$"
+          }
+        },
+        "userSub": {
+          "value": "userSub"
+        }
+      },
+      "step": "fetchAuthSession"
+    }
+  ],
+  "scenario": "legacy_migration"
+}

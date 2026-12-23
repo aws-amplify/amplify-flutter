@@ -1,0 +1,44 @@
+{
+  "description": "fetchAuthSession while signed out: guest credentials from the identity pool.",
+  "scenario": "fetch_auth_session_guest",
+  "storedAfter": {
+    "identityPoolId.accessKeyId": "accessKeyId",
+    "identityPoolId.expiration": "2100-01-01T00:00:00.000Z",
+    "identityPoolId.identityId": "identityId",
+    "identityPoolId.secretAccessKey": "secretAccessKey",
+    "identityPoolId.sessionToken": "sessionToken",
+    "version": "v1"
+  },
+  "writes": [
+    {
+      "key": "version",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "v1"
+    },
+    {
+      "key": "identityPoolId.identityId",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "identityId"
+    },
+    {
+      "key": "identityPoolId.accessKeyId",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "accessKeyId"
+    },
+    {
+      "key": "identityPoolId.secretAccessKey",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "secretAccessKey"
+    },
+    {
+      "key": "identityPoolId.sessionToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "sessionToken"
+    },
+    {
+      "key": "identityPoolId.expiration",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "2100-01-01T00:00:00.000Z"
+    }
+  ]
+}

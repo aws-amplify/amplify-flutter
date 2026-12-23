@@ -1,0 +1,5 @@
+{
+  "description": "federateToIdentityPool with a Facebook token, fetchAuthSession, then clearFederationToIdentityPool.",
+  "logs": [],
+  "scenario": "federation"
+}

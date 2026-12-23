@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "auth": {
+    "aws_region": "us-east-1",
+    "user_pool_id": "us-east-1_userPoolId",
+    "user_pool_client_id": "appClientId",
+    "oauth": {
+      "identity_providers": [],
+      "domain": "auth.example.com",
+      "scopes": ["openid"],
+      "redirect_sign_in_uri": ["myapp://callback/"],
+      "redirect_sign_out_uri": ["myapp://signout/"],
+      "response_type": "token"
+    },
+    "unauthenticated_identities_enabled": false
+  }
+}

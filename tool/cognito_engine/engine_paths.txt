@@ -1,0 +1,26 @@
+# Files of amplify_auth_cognito_dart that move to the Dart engine, from
+# Section 2.3 of the engine separation design. One glob per line, relative to
+# the repository root; a line starting with "!" excludes what it matches.
+# Used by bin/exception_type_tests.dart (G10).
+packages/auth/amplify_auth_cognito_dart/lib/src/sdk/src/**
+packages/auth/amplify_auth_cognito_dart/lib/src/sdk/sdk_bridge.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/sdk/cognito_identity.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/sdk/cognito_identity_provider.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/state/**
+packages/auth/amplify_auth_cognito_dart/lib/src/flows/**
+packages/auth/amplify_auth_cognito_dart/lib/src/asf/**
+packages/auth/amplify_auth_cognito_dart/lib/src/credentials/**
+packages/auth/amplify_auth_cognito_dart/lib/src/crypto/**
+packages/auth/amplify_auth_cognito_dart/lib/src/platform/**
+packages/auth/amplify_auth_cognito_dart/lib/src/workers/**
+packages/auth/amplify_auth_cognito_dart/lib/src/jwt/**
+!packages/auth/amplify_auth_cognito_dart/lib/src/jwt/src/cognito.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/model/hosted_ui/oauth_parameters.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/model/cognito_device_secrets.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/model/cognito_user.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/model/sign_in_parameters.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/model/sign_up_parameters.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/model/session/cognito_user_pool_tokens.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/util/credentials_providers.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/exception/srp_error.dart
+packages/auth/amplify_auth_cognito_dart/lib/src/exception/auth_precondition_exception.dart

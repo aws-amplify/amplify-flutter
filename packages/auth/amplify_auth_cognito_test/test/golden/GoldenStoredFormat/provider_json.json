@@ -1,0 +1,620 @@
+{
+  "amazon": {
+    "federation": {
+      "providerWrites": [
+        "{\"name\":\"amazon\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "credentials": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            },
+            "identityId": "identityId"
+          },
+          "step": "federateToIdentityPool"
+        }
+      ]
+    },
+    "hostedUi": {
+      "optionsWrites": [
+        "{\"isPreferPrivateSession\":false}"
+      ],
+      "providerWrites": [
+        "{\"name\":\"amazon\",\"identityPoolProvider\":null}",
+        "{\"name\":\"amazon\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "isSignedIn": true,
+            "nextStep": {
+              "additionalInfo": {},
+              "missingAttributes": [],
+              "signInStep": "done"
+            }
+          },
+          "step": "signInWithWebUI"
+        },
+        {
+          "result": {
+            "signInDetails": {
+              "provider": {
+                "identityPoolProvider": null,
+                "name": "amazon"
+              },
+              "signInType": "hostedUi"
+            },
+            "userId": "userSub",
+            "username": "username"
+          },
+          "step": "getCurrentUser"
+        }
+      ]
+    }
+  },
+  "apple": {
+    "federation": {
+      "providerWrites": [
+        "{\"name\":\"apple\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "credentials": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            },
+            "identityId": "identityId"
+          },
+          "step": "federateToIdentityPool"
+        }
+      ]
+    },
+    "hostedUi": {
+      "optionsWrites": [
+        "{\"isPreferPrivateSession\":false}"
+      ],
+      "providerWrites": [
+        "{\"name\":\"apple\",\"identityPoolProvider\":null}",
+        "{\"name\":\"apple\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "isSignedIn": true,
+            "nextStep": {
+              "additionalInfo": {},
+              "missingAttributes": [],
+              "signInStep": "done"
+            }
+          },
+          "step": "signInWithWebUI"
+        },
+        {
+          "result": {
+            "signInDetails": {
+              "provider": {
+                "identityPoolProvider": null,
+                "name": "apple"
+              },
+              "signInType": "hostedUi"
+            },
+            "userId": "userSub",
+            "username": "username"
+          },
+          "step": "getCurrentUser"
+        }
+      ]
+    }
+  },
+  "cognito": {
+    "federation": {
+      "providerWrites": [
+        "{\"name\":\"cognito\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "credentials": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            },
+            "identityId": "identityId"
+          },
+          "step": "federateToIdentityPool"
+        }
+      ]
+    },
+    "hostedUi": {
+      "optionsWrites": [
+        "{\"isPreferPrivateSession\":false}"
+      ],
+      "providerWrites": [
+        "{\"name\":\"cognito\",\"identityPoolProvider\":null}",
+        "{\"name\":\"cognito\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "isSignedIn": true,
+            "nextStep": {
+              "additionalInfo": {},
+              "missingAttributes": [],
+              "signInStep": "done"
+            }
+          },
+          "step": "signInWithWebUI"
+        },
+        {
+          "result": {
+            "signInDetails": {
+              "provider": {
+                "identityPoolProvider": null,
+                "name": "cognito"
+              },
+              "signInType": "hostedUi"
+            },
+            "userId": "userSub",
+            "username": "username"
+          },
+          "step": "getCurrentUser"
+        }
+      ]
+    }
+  },
+  "custom": {
+    "federation": {
+      "providerWrites": [
+        "{\"name\":\"customProvider\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "credentials": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            },
+            "identityId": "identityId"
+          },
+          "step": "federateToIdentityPool"
+        }
+      ]
+    },
+    "hostedUi": {
+      "optionsWrites": [
+        "{\"isPreferPrivateSession\":false}"
+      ],
+      "providerWrites": [
+        "{\"name\":\"customProvider\",\"identityPoolProvider\":null}",
+        "{\"name\":\"customProvider\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "isSignedIn": true,
+            "nextStep": {
+              "additionalInfo": {},
+              "missingAttributes": [],
+              "signInStep": "done"
+            }
+          },
+          "step": "signInWithWebUI"
+        },
+        {
+          "result": {
+            "signInDetails": {
+              "provider": {
+                "identityPoolProvider": null,
+                "name": "customProvider"
+              },
+              "signInType": "hostedUi"
+            },
+            "userId": "userSub",
+            "username": "username"
+          },
+          "step": "getCurrentUser"
+        }
+      ]
+    }
+  },
+  "facebook": {
+    "federation": {
+      "providerWrites": [
+        "{\"name\":\"facebook\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "credentials": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            },
+            "identityId": "identityId"
+          },
+          "step": "federateToIdentityPool"
+        }
+      ]
+    },
+    "hostedUi": {
+      "optionsWrites": [
+        "{\"isPreferPrivateSession\":false}"
+      ],
+      "providerWrites": [
+        "{\"name\":\"facebook\",\"identityPoolProvider\":null}",
+        "{\"name\":\"facebook\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "isSignedIn": true,
+            "nextStep": {
+              "additionalInfo": {},
+              "missingAttributes": [],
+              "signInStep": "done"
+            }
+          },
+          "step": "signInWithWebUI"
+        },
+        {
+          "result": {
+            "signInDetails": {
+              "provider": {
+                "identityPoolProvider": null,
+                "name": "facebook"
+              },
+              "signInType": "hostedUi"
+            },
+            "userId": "userSub",
+            "username": "username"
+          },
+          "step": "getCurrentUser"
+        }
+      ]
+    }
+  },
+  "google": {
+    "federation": {
+      "providerWrites": [
+        "{\"name\":\"google\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "credentials": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            },
+            "identityId": "identityId"
+          },
+          "step": "federateToIdentityPool"
+        }
+      ]
+    },
+    "hostedUi": {
+      "optionsWrites": [
+        "{\"isPreferPrivateSession\":false}"
+      ],
+      "providerWrites": [
+        "{\"name\":\"google\",\"identityPoolProvider\":null}",
+        "{\"name\":\"google\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "isSignedIn": true,
+            "nextStep": {
+              "additionalInfo": {},
+              "missingAttributes": [],
+              "signInStep": "done"
+            }
+          },
+          "step": "signInWithWebUI"
+        },
+        {
+          "result": {
+            "signInDetails": {
+              "provider": {
+                "identityPoolProvider": null,
+                "name": "google"
+              },
+              "signInType": "hostedUi"
+            },
+            "userId": "userSub",
+            "username": "username"
+          },
+          "step": "getCurrentUser"
+        }
+      ]
+    }
+  },
+  "hostedUi_none": {
+    "optionsWrites": [
+      "{\"isPreferPrivateSession\":false}"
+    ],
+    "providerWrites": [],
+    "steps": [
+      {
+        "result": null,
+        "step": "configure"
+      },
+      {
+        "result": {
+          "isSignedIn": true,
+          "nextStep": {
+            "additionalInfo": {},
+            "missingAttributes": [],
+            "signInStep": "done"
+          }
+        },
+        "step": "signInWithWebUI"
+      },
+      {
+        "result": {
+          "signInDetails": {
+            "signInType": "hostedUi"
+          },
+          "userId": "userSub",
+          "username": "username"
+        },
+        "step": "getCurrentUser"
+      }
+    ]
+  },
+  "oidc": {
+    "federation": {
+      "providerWrites": [
+        "{\"name\":\"oidcProvider\",\"identityPoolProvider\":\"issuer.example.com\"}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "credentials": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            },
+            "identityId": "identityId"
+          },
+          "step": "federateToIdentityPool"
+        }
+      ]
+    },
+    "hostedUi": {
+      "optionsWrites": [
+        "{\"isPreferPrivateSession\":false}"
+      ],
+      "providerWrites": [
+        "{\"name\":\"oidcProvider\",\"identityPoolProvider\":\"issuer.example.com\"}",
+        "{\"name\":\"oidcProvider\",\"identityPoolProvider\":\"issuer.example.com\"}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "isSignedIn": true,
+            "nextStep": {
+              "additionalInfo": {},
+              "missingAttributes": [],
+              "signInStep": "done"
+            }
+          },
+          "step": "signInWithWebUI"
+        },
+        {
+          "result": {
+            "signInDetails": {
+              "provider": {
+                "identityPoolProvider": "issuer.example.com",
+                "name": "oidcProvider"
+              },
+              "signInType": "hostedUi"
+            },
+            "userId": "userSub",
+            "username": "username"
+          },
+          "step": "getCurrentUser"
+        }
+      ]
+    }
+  },
+  "saml": {
+    "federation": {
+      "providerWrites": [
+        "{\"name\":\"samlProvider\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "credentials": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            },
+            "identityId": "identityId"
+          },
+          "step": "federateToIdentityPool"
+        }
+      ]
+    },
+    "hostedUi": {
+      "optionsWrites": [
+        "{\"isPreferPrivateSession\":false}"
+      ],
+      "providerWrites": [
+        "{\"name\":\"samlProvider\",\"identityPoolProvider\":null}",
+        "{\"name\":\"samlProvider\",\"identityPoolProvider\":null}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "isSignedIn": true,
+            "nextStep": {
+              "additionalInfo": {},
+              "missingAttributes": [],
+              "signInStep": "done"
+            }
+          },
+          "step": "signInWithWebUI"
+        },
+        {
+          "result": {
+            "signInDetails": {
+              "provider": {
+                "identityPoolProvider": null,
+                "name": "samlProvider"
+              },
+              "signInType": "hostedUi"
+            },
+            "userId": "userSub",
+            "username": "username"
+          },
+          "step": "getCurrentUser"
+        }
+      ]
+    }
+  },
+  "saml_with_arn": {
+    "federation": {
+      "providerWrites": [
+        "{\"name\":\"samlProvider\",\"identityPoolProvider\":\"arn:aws:iam::123456789012:saml-provider/samlProvider\"}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "credentials": {
+              "access_key_id": "accessKeyId",
+              "expiration": "2100-01-01T00:00:00.000Z",
+              "secret_access_key": "secretAccessKey",
+              "token": "sessionToken"
+            },
+            "identityId": "identityId"
+          },
+          "step": "federateToIdentityPool"
+        }
+      ]
+    },
+    "hostedUi": {
+      "optionsWrites": [
+        "{\"isPreferPrivateSession\":false}"
+      ],
+      "providerWrites": [
+        "{\"name\":\"samlProvider\",\"identityPoolProvider\":\"arn:aws:iam::123456789012:saml-provider/samlProvider\"}",
+        "{\"name\":\"samlProvider\",\"identityPoolProvider\":\"arn:aws:iam::123456789012:saml-provider/samlProvider\"}"
+      ],
+      "steps": [
+        {
+          "result": null,
+          "step": "configure"
+        },
+        {
+          "result": {
+            "isSignedIn": true,
+            "nextStep": {
+              "additionalInfo": {},
+              "missingAttributes": [],
+              "signInStep": "done"
+            }
+          },
+          "step": "signInWithWebUI"
+        },
+        {
+          "result": {
+            "signInDetails": {
+              "provider": {
+                "identityPoolProvider": "arn:aws:iam::123456789012:saml-provider/samlProvider",
+                "name": "samlProvider"
+              },
+              "signInType": "hostedUi"
+            },
+            "userId": "userSub",
+            "username": "username"
+          },
+          "step": "getCurrentUser"
+        }
+      ]
+    }
+  }
+}

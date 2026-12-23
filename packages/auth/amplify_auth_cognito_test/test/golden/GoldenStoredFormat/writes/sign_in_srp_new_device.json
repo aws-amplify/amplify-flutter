@@ -1,0 +1,104 @@
+{
+  "description": "USER_SRP_AUTH sign-in that returns new device metadata, so the plugin confirms the device and stores its secrets.",
+  "scenario": "sign_in_srp_new_device",
+  "storedAfter": {
+    "appClientId.accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0.",
+    "appClientId.asfDeviceId": "<uuid>:<timestamp>",
+    "appClientId.authFlowType": "USER_SRP_AUTH",
+    "appClientId.idToken": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0.",
+    "appClientId.refreshToken": "refreshToken",
+    "appClientId.username": "username",
+    "appClientId.username.deviceGroupKey": "deviceGroupKey",
+    "appClientId.username.deviceKey": "deviceKey",
+    "appClientId.username.devicePassword": "<random base64, 56 chars>",
+    "appClientId.username.deviceStatus": "remembered",
+    "identityPoolId.accessKeyId": "accessKeyId",
+    "identityPoolId.expiration": "2100-01-01T00:00:00.000Z",
+    "identityPoolId.identityId": "identityId",
+    "identityPoolId.secretAccessKey": "secretAccessKey",
+    "identityPoolId.sessionToken": "sessionToken",
+    "version": "v1"
+  },
+  "writes": [
+    {
+      "key": "version",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "v1"
+    },
+    {
+      "key": "appClientId.asfDeviceId",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "<uuid>:<timestamp>"
+    },
+    {
+      "key": "appClientId.accessToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjQxMDI0NDQ4MDAsInN1YiI6InVzZXJTdWIiLCJ1c2VybmFtZSI6InVzZXJuYW1lIn0."
+    },
+    {
+      "key": "appClientId.refreshToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "refreshToken"
+    },
+    {
+      "key": "appClientId.idToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "eyJhbGciOiJIUzI1NiJ9.eyJjb2duaXRvOnVzZXJuYW1lIjoidXNlcm5hbWUiLCJzdWIiOiJ1c2VyU3ViIn0."
+    },
+    {
+      "key": "appClientId.username",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "username"
+    },
+    {
+      "key": "appClientId.authFlowType",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "USER_SRP_AUTH"
+    },
+    {
+      "key": "identityPoolId.identityId",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "identityId"
+    },
+    {
+      "key": "identityPoolId.accessKeyId",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "accessKeyId"
+    },
+    {
+      "key": "identityPoolId.secretAccessKey",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "secretAccessKey"
+    },
+    {
+      "key": "identityPoolId.sessionToken",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "sessionToken"
+    },
+    {
+      "key": "identityPoolId.expiration",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "2100-01-01T00:00:00.000Z"
+    },
+    {
+      "key": "appClientId.username.deviceKey",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "deviceKey"
+    },
+    {
+      "key": "appClientId.username.deviceGroupKey",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "deviceGroupKey"
+    },
+    {
+      "key": "appClientId.username.devicePassword",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "<random base64, 56 chars>"
+    },
+    {
+      "key": "appClientId.username.deviceStatus",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "remembered"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+name: cognito_engine_tool
+description: >-
+  Checks used while the Cognito auth engine is separated from the Auth
+  plugin: the exported API snapshot (G1), the golden fixture lock (G8) and
+  the list of Amplify auth exception type tests in engine-bound code (G10).
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  # Pinned: the snapshot is the analyzer's rendering of each signature, which
+  # may change between analyzer releases.
+  analyzer: 14.7.0
+  args: ^2.4.0
+  glob: ^2.1.0
+  path: ^1.9.0
+
+dev_dependencies:
+  amplify_lints:
+    path: ../../packages/amplify_lints

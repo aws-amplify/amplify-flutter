@@ -1,0 +1,5 @@
+{
+  "description": "rememberDevice, then forgetDevice, for a tracked device.",
+  "logs": [],
+  "scenario": "remember_forget_device"
+}

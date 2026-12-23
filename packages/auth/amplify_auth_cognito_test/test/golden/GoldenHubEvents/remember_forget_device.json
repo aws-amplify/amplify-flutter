@@ -1,0 +1,19 @@
+{
+  "description": "rememberDevice, then forgetDevice, for a tracked device.",
+  "events": [],
+  "results": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "result": null,
+      "step": "rememberDevice"
+    },
+    {
+      "result": null,
+      "step": "forgetDevice"
+    }
+  ],
+  "scenario": "remember_forget_device"
+}

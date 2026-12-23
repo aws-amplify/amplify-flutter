@@ -1,0 +1,5 @@
+{
+  "description": "fetchAuthSession with an expired access token: the tokens are refreshed and stored.",
+  "logs": [],
+  "scenario": "refresh"
+}

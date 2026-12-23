@@ -1,0 +1,144 @@
+{
+  "authOutputs": {
+    "aws_region": "us-east-1",
+    "unauthenticated_identities_enabled": true,
+    "user_pool_client_id": "appClientId",
+    "user_pool_id": "us-east-1_userPoolId"
+  },
+  "hostedUiSignInUrls": [],
+  "initiateAuthRequests": [
+    {
+      "authFlow": "USER_SRP_AUTH",
+      "authParameterKeys": [
+        "SRP_A",
+        "USERNAME"
+      ],
+      "clientId": "appClientId"
+    }
+  ],
+  "parsedBy": "gen1",
+  "steps": [
+    {
+      "result": null,
+      "step": "configure"
+    },
+    {
+      "error": {
+        "message": "Recorded the request.",
+        "type": "NotAuthorizedException"
+      },
+      "step": "signIn"
+    },
+    {
+      "result": {
+        "credentials": {
+          "error": {
+            "message": "No identity pool registered for this account",
+            "recoverySuggestion": "Register an identity pool using the CLI",
+            "type": "InvalidAccountTypeException"
+          }
+        },
+        "identityId": {
+          "error": {
+            "message": "No identity pool registered for this account",
+            "recoverySuggestion": "Register an identity pool using the CLI",
+            "type": "InvalidAccountTypeException"
+          }
+        },
+        "isSignedIn": false,
+        "userPoolTokens": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        },
+        "userSub": {
+          "error": {
+            "message": "No user is currently signed in",
+            "type": "SignedOutException"
+          }
+        }
+      },
+      "step": "fetchAuthSession"
+    }
+  ],
+  "storageOps": [
+    {
+      "key": "version",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "version",
+      "op": "write",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.accessToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.refreshToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.idToken",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.username",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.authFlowType",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.username.deviceKey",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.username.deviceGroupKey",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.username.devicePassword",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.username.deviceStatus",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.asfDeviceId",
+      "op": "read",
+      "result": "miss",
+      "scope": "awsCognitoAuthPlugin"
+    },
+    {
+      "key": "appClientId.asfDeviceId",
+      "op": "write",
+      "scope": "awsCognitoAuthPlugin"
+    }
+  ],
+  "uncaughtErrors": []
+}

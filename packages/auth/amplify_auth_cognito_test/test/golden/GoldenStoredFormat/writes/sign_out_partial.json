@@ -1,0 +1,8 @@
+{
+  "description": "Sign-out whose RevokeToken fails: a partial sign-out.",
+  "scenario": "sign_out_partial",
+  "storedAfter": {
+    "version": "v1"
+  },
+  "writes": []
+}

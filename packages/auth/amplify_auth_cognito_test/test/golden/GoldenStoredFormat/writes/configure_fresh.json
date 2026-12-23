@@ -1,0 +1,14 @@
+{
+  "description": "Configure with nothing stored.",
+  "scenario": "configure_fresh",
+  "storedAfter": {
+    "version": "v1"
+  },
+  "writes": [
+    {
+      "key": "version",
+      "scope": "awsCognitoAuthPlugin",
+      "value": "v1"
+    }
+  ]
+}

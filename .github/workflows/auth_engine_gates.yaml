@@ -1,0 +1,126 @@
+# Gates for the separation of the Cognito auth engine from the Auth plugin
+# (tool/cognito_engine/README.md):
+#
+# - G8, golden lock: the golden fixtures under
+#   packages/auth/amplify_auth_cognito_test/test/golden/ match the tree hashes
+#   pinned in tool/cognito_engine/golden_lock.txt. It runs the base branch's
+#   copy of the lock script when there is one, so a pull request cannot weaken
+#   the script that judges it. GitHub runs a pull request's own copy of this
+#   workflow, so a change to this file is caught by the script's self-file
+#   check and by the review CODEOWNERS requires for it.
+# - G1, API snapshot: the exported API of amplify_core, amplify_auth_cognito_dart
+#   and amplify_auth_cognito matches tool/cognito_engine/api/.
+# - G10, report only: the type tests on Amplify exceptions in engine-bound code.
+#
+# The golden fixtures themselves (G2 to G7) are compared by the
+# amplify_auth_cognito_test unit tests, in amplify_auth_cognito_test.yaml.
+#
+# There is no paths filter, so the jobs can be made required checks.
+
+name: Auth | Engine separation gates
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches:
+      - main
+      - stable
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  golden-lock:
+    name: Golden fixtures unchanged (G8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Git Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # 7.0.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check the fixtures against their pinned tree hashes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          lock=tool/cognito_engine/check_golden_lock.sh
+          base=""
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2> /dev/null; then
+            base="$BASE_SHA"
+          fi
+          # Prefer the base branch's copy of the script; fall back to the
+          # head's on the change that adds it.
+          runner="$RUNNER_TEMP/check_golden_lock.sh"
+          if [ -n "$base" ] && git cat-file -e "$base:$lock" 2> /dev/null; then
+            git show "$base:$lock" > "$runner"
+          elif [ -f "$lock" ]; then
+            cp "$lock" "$runner"
+          else
+            echo "No golden lock on this branch."
+            exit 0
+          fi
+          mkdir -p tool/cognito_engine
+          cp "$runner" tool/cognito_engine/.check_golden_lock.run.sh
+          bash tool/cognito_engine/.check_golden_lock.run.sh "$HEAD_SHA" $base
+
+      - name: Test the lock script
+        run: bash tool/cognito_engine/test_check_golden_lock.sh
+
+  api-snapshot:
+    name: Exported API unchanged (G1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Git Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # 7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Git Submodules
+        run: git submodule update --init
+
+      # amplify_auth_cognito is a Flutter package. Setting up Flutter before
+      # Dart keeps the `dart` set up by "Setup Dart" first in PATH.
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # 2.23.0
+        with:
+          cache: true
+          channel: stable
+
+      - name: Setup Dart
+        uses: dart-lang/setup-dart@7654d458321ee25acccccfdb86cd48bd95768ff1 # main
+        with:
+          sdk: stable
+
+      - name: Setup aft
+        run: dart pub global activate -spath packages/aft
+
+      - name: Bootstrap
+        timeout-minutes: 20
+        run: >-
+          aft bootstrap --fail-fast --no-example
+          --include=amplify_core
+          --include=amplify_auth_cognito_dart
+          --include=amplify_auth_cognito
+
+      - name: Get tool packages
+        working-directory: tool/cognito_engine
+        run: dart pub get
+
+      - name: Compare the exported API with the snapshots
+        run: dart run tool/cognito_engine/bin/api_snapshot.dart
+
+      - name: List exception type tests in engine-bound code (G10, report only)
+        run: dart run tool/cognito_engine/bin/exception_type_tests.dart

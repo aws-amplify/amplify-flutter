@@ -1,0 +1,11 @@
+{
+  "version": "1",
+  "auth": {
+    "aws_region": "us-east-1",
+    "user_pool_id": "us-east-1_userPoolId",
+    "user_pool_client_id": "appClientId",
+    "unauthenticated_identities_enabled": false,
+    "mfa_configuration": "REQUIRED",
+    "mfa_methods": ["TOTP"]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "description": "deleteUser of a stored session.",
+  "logs": [],
+  "scenario": "delete_user"
+}
