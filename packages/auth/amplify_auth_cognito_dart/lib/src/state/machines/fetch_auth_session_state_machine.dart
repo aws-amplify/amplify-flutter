@@ -376,6 +376,10 @@ final class FetchAuthSessionStateMachine
         try {
           userPoolTokens = await _refreshUserPoolTokens(
             userPoolTokens,
+            signInUsername: switch (result.signInDetails) {
+              CognitoSignInDetailsApiBased(:final username) => username,
+              _ => null,
+            },
             pluginOptions: event.pluginOptions,
           );
           userPoolTokensResult = AuthResult.success(userPoolTokens);
@@ -507,12 +511,19 @@ final class FetchAuthSessionStateMachine
 
   Future<CognitoUserPoolTokens> _refreshUserPoolTokens(
     CognitoUserPoolTokens userPoolTokens, {
+    String? signInUsername,
     CognitoFetchAuthSessionPluginOptions pluginOptions =
         const CognitoFetchAuthSessionPluginOptions(),
   }) async {
-    final deviceSecrets = await getOrCreate<DeviceMetadataRepository>().get(
-      userPoolTokens.username,
-    );
+    final deviceRepo = getOrCreate<DeviceMetadataRepository>();
+    // Direct-token sign-ins may store device secrets under the provided username,
+    // which can differ from the token username.
+    final tokenUsername = userPoolTokens.username;
+    final deviceSecrets =
+        await deviceRepo.get(tokenUsername) ??
+        (signInUsername == null || signInUsername == tokenUsername
+            ? null
+            : await deviceRepo.get(signInUsername));
 
     final deviceKey = deviceSecrets?.deviceKey;
     // ignore: invalid_use_of_internal_member
