@@ -147,9 +147,8 @@ void main() {
           authProviderRepo: testAuthRepo,
         );
 
-        // With USER_PASSWORD_AUTH, InitiateAuth returns the tokens directly.
-        // The `cognito:username` claim of the mock ID token differs from the
-        // email address the user types in the test below.
+        // This mock returns tokens without a challenge and uses a token username
+        // that differs from the sign-in email below.
         final mockIdp = MockCognitoIdentityProviderClient(
           initiateAuth: (request) async {
             expect(request.authFlow, AuthFlowType.userPasswordAuth);
