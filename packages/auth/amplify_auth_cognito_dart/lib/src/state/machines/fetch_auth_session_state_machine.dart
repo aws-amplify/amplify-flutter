@@ -516,10 +516,8 @@ final class FetchAuthSessionStateMachine
         const CognitoFetchAuthSessionPluginOptions(),
   }) async {
     final deviceRepo = getOrCreate<DeviceMetadataRepository>();
-    // Sign-in flows that return tokens without a challenge, such as
-    // USER_PASSWORD_AUTH, store the device secrets under the name the user
-    // typed, which can differ from the username in the tokens (for example an
-    // email address).
+    // Direct-token sign-ins may store device secrets under the provided username,
+    // which can differ from the token username.
     final tokenUsername = userPoolTokens.username;
     final deviceSecrets =
         await deviceRepo.get(tokenUsername) ??
