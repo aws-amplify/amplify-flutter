@@ -1,6 +1,6 @@
 name: amplify_event_enrichment_dart
 description: A standalone Dart client that enriches analytics events with device, app, and session context, producing a structured JSON envelope.
-version: 0.1.0
+version: 0.1.1
 homepage: https://docs.amplify.aws/lib/q/platform/flutter/
 repository: https://github.com/aws-amplify/amplify-flutter/tree/main/packages/amplify_event_enrichment/amplify_event_enrichment_dart
 issue_tracker: https://github.com/aws-amplify/amplify-flutter/issues
