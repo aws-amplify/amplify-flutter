@@ -1,3 +1,9 @@
+## 0.11.28
+
+### Fixes
+- fix(auth): Preserve ASF device ID across sign-out and refresh failure ([#7711](https://github.com/aws-amplify/amplify-flutter/pull/7711))
+- fix(auth): send the device key when refreshing tokens ([#7560](https://github.com/aws-amplify/amplify-flutter/pull/7560))
+
 ## 0.11.27
 
 - Minor bug fixes and improvements

@@ -1,3 +1,8 @@
+## 2.17.1
+
+### Fixes
+- fix(auth): Read actual ANDROID_ID for ASF thirdPartyDeviceId ([#7704](https://github.com/aws-amplify/amplify-flutter/pull/7704))
+
 ## 2.17.0
 
 - Minor bug fixes and improvements

@@ -1,3 +1,9 @@
+## 0.5.26
+
+### Fixes
+- fix(api): Ignore a duplicate start_ack for a listening subscription ([#7673](https://github.com/aws-amplify/amplify-flutter/pull/7673))
+- fix(api): Ignore messages for completed subscriptions ([#7554](https://github.com/aws-amplify/amplify-flutter/pull/7554))
+
 ## 0.5.25
 
 - Minor bug fixes and improvements
